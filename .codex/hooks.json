@@ -1,0 +1,29 @@
+{
+  "description": "Unity project · remind at start, check an unfinished Writing marker once at Stop. Run from the project root.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node Studio/memory.cjs hook",
+            "timeout": 5,
+            "statusMessage": "加载项目交接约定"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node Studio/memory.cjs hook",
+            "timeout": 5,
+            "statusMessage": "检查交接标记"
+          }
+        ]
+      }
+    ]
+  }
+}

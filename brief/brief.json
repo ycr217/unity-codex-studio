@@ -1,0 +1,44 @@
+{
+  "name": "新游戏",
+  "mode": "待定",
+  "date": "待更新",
+  "summary": "从一次玩家选择开始，明确行动的代价与后果",
+  "goal": "确定目标玩家、一次有意义的取舍和继续游玩的理由。",
+  "changes": [],
+  "try": "用一段具体场景演示两种选择及其可见结果。",
+  "next": "先交一页设计与首个实验建议，确认范围后再实施。",
+  "time": null,
+  "areas": [],
+  "stage": 1,
+  "version": "未构建",
+  "asks": [],
+  "history": [],
+  "reviews": [],
+  "workflow": {
+    "track": "minimal",
+    "result": "未评估",
+    "signed": "尚无本轮签收",
+    "target": "-",
+    "output": "一页游戏设计",
+    "gate": "制作人能复述一轮并解释为何重玩，确定最小实验、停止条件和不做项。",
+    "report": "先用一页和一个反例评审方向。",
+    "docs": [
+      {
+        "ref": "gdd",
+        "title": "一页游戏设计",
+        "path": "Docs/Design/GDD.md",
+        "direct": true,
+        "detail": "尚未创建"
+      }
+    ],
+    "reasons": [
+      "请先明确本次评审的修订或构建编号",
+      "一页游戏设计 · 尚未创建",
+      "负责人尚未完成证据核对"
+    ],
+    "limits": [],
+    "mult": null,
+    "scale": null,
+    "events": []
+  }
+}

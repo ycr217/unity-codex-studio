@@ -1,0 +1,16 @@
+* text=auto
+*.md text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.html text eol=lf
+*.cs text
+*.shader text
+*.png binary
+*.jpg binary
+*.fbx binary
+*.blend binary
+*.wav binary
+# Confirm actual serialization before adding Unity YAML rules. No LFS in the template.

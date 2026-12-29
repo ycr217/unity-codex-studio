@@ -1,0 +1,5 @@
+# Unity 工作室 · 仅本工程。主会话档位沿用客户端选择。
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+default_subagent_reasoning_effort = "medium"

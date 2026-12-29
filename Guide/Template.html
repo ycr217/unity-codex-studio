@@ -1,0 +1,1627 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Unity × Codex 模板使用手册 · V1.2</title><style>:root{--key:#0c655d}*{box-sizing:border-box}
+:root{--ink:#1b2d3c;--grey:#536776;--line:#d8e1e5;--paper:#fff;--pale:color-mix(in srgb,var(--key) 6%,white);--bar:67px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--key);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #da8a2a;outline-offset:2px}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}
+button:hover{color:var(--key);background:var(--pale)}
+[hidden]{display:none!important}.skip{position:absolute;top:-10rem}.skip:focus{top:0;background:white;z-index:10}
+header{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}
+.top,.layout{max-width:1370px;margin:auto;padding:0 clamp(22px,4vw,65px)}
+.top{height:var(--bar);display:flex;align-items:center;gap:18px;font-size:14px;white-space:nowrap}
+.top a{text-decoration:none;color:var(--grey)}.top .brand{display:flex;align-items:center;font:700 18px "Segoe UI",sans-serif;letter-spacing:-.6px;color:var(--ink);gap:10px;margin-right:5%}
+.brand svg{color:var(--key)}.top nav{display:flex;align-self:stretch;gap:clamp(10px,2.5vw,36px)}
+.top nav a{display:flex;align-items:center;border-bottom:3px solid transparent;padding:3px 0 0}
+.top nav a:hover,.top nav a[aria-current]{font-weight:700;border-color:var(--key);color:var(--key)}
+.top .brief{margin-left:auto;color:var(--key);font-weight:600}.top button{border:1px solid var(--line);padding:2px 13px;border-radius:6px}
+.layout{display:grid;grid-template-columns:clamp(242px,20vw,285px) minmax(0,1fr);gap:clamp(35px,5vw,75px)}
+aside{min-width:0;border-right:1px solid var(--line);padding-right:17px}
+.side{display:flex;flex-direction:column;position:sticky;top:calc(var(--bar) + 1px);max-height:calc(100vh - var(--bar) - 1px);padding:32px 0 18px;font-size:14px;line-height:1.55}
+.search{position:relative}#query{padding:10px 28px 10px 12px;width:100%;border:1px solid #b9c8d2;border-radius:7px;background:#fbfcfd}#query::-webkit-search-cancel-button{display:none}
+#clear{position:absolute;top:2px;right:2px;font-size:22px;line-height:34px}
+.toclabel{margin:22px 0 10px;padding:0 6px;color:var(--grey);font-size:13px;display:flex;align-items:center;justify-content:space-between}#show{display:none}
+.side nav{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d1dde0 transparent;padding-right:7px}
+.side a{display:flex;align-items:baseline;text-decoration:none;color:var(--grey);padding:6px 8px;border-radius:5px;gap:6px}.side a:hover,.side .active{background:var(--pale);color:var(--key)}
+.side a.lev2{font-weight:700;color:var(--ink);margin-top:6px}.side a b{font-size:12px;font-variant-numeric:tabular-nums;color:var(--key);flex-shrink:0;min-width:19px}
+.side .lev3{padding:4px 8px 5px 17px;font-size:13px}.side .lev3 b{min-width:25px;font-weight:400}
+#results a{display:block;border-bottom:1px solid var(--line);padding:10px 5px;font-size:13px}#results b{display:block}
+main{min-width:0;padding:44px 0 36px}.meta,footer{display:flex;align-items:center;gap:16px;color:var(--grey);font-size:13px}
+.meta strong{color:var(--key);letter-spacing:.09em}.meta span{margin-left:auto;font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.45;margin:0;letter-spacing:-.025em;text-wrap:pretty}
+h1{font-size:clamp(27px,3.1vw,40px);margin:8px 0 18px}
+h2,h3,[id^=hit-]{scroll-margin-top:calc(var(--bar) + 24px)}
+h2{padding-top:21px;border-top:2px solid var(--key);font-size:26px;margin:53px 0 16px}
+h3{font-size:20px;margin:31px 0 13px}
+h2 a,h3 a{color:inherit;text-decoration:none}h2 a:hover,h3 a:hover{color:var(--key)}
+h2 span,h3 span{font-size:.86em;color:var(--key);font-variant-numeric:tabular-nums;margin-right:.65em}
+.quick,.stage{display:flex;flex-wrap:wrap;gap:7px 9px;font-size:14px;line-height:1.65}
+.quick{margin-bottom:19px}.quick a,.stage a{text-decoration:none;border-radius:5px;background:var(--pale);padding:5px 11px;font-weight:600}
+.stage{gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:0 0 24px}
+.stage a{flex:1;white-space:nowrap;color:var(--ink);padding:8px 4px;text-align:center;background:#fff;font-weight:500;border-radius:0}
+.stage a b{font-size:11px;margin-right:4px;color:var(--key)}
+.quick a:hover,.stage a:hover,.stage a:hover b{background:var(--key);color:#fff}
+p,ol,ul{margin:12px 0 16px}ol,ul{padding-left:1.4em}li{margin:.35em 0}li::marker{color:var(--key);font-weight:600}
+article>p>strong:first-child{color:var(--key)}.tab{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0 22px}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.7;width:100%}
+th,td{padding:11px 13px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--pale);color:var(--key);font-weight:700}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#fafcfc}tbody tr:hover{background:#fcf9ef}td:first-child{font-weight:600}
+.t2 td:first-child{width:25%}.t3 td:first-child{width:23%}.t4 td:first-child{width:24%}.t5 td:first-child{width:25%}.t5 td:last-child{width:12%}
+.book0 td:first-child{width:29%}.book0 td:first-child a{font-size:16px}.book2 td:first-child:has(code){width:30%}
+code,pre{font: .91em/1.65 Consolas,"Cascadia Mono","Microsoft YaHei",monospace}
+code{color:var(--key);background:var(--pale);border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+td code{padding:0;background:none;font-size:13.5px}.spec{display:inline-block;margin-left:4px;font-size:12px;white-space:nowrap;font-weight:500}
+.code{position:relative;margin:15px 0 23px}pre{overflow:auto;border-radius:8px;background:#152d3c;color:#f1f6f7;padding:20px 70px 20px 20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font-size:1em;color:inherit;background:none;padding:0}.copy{color:#fff;border:1px solid #667781;border-radius:5px;padding:1px 9px;position:absolute;top:11px;right:10px;font-size:13px}
+mark,.found{background:#fff0a8!important;color:#1a2b3a}.found{outline:2px solid #ce9b22;outline-offset:-2px}
+footer{border-top:1px solid var(--line);padding-top:19px;margin-top:40px}footer a:first-child{margin-right:auto}
+@media(max-width:1000px){.top .brand{margin-right:0}.layout{gap:27px;grid-template-columns:210px minmax(0,1fr)}aside{padding-right:10px}td,th{padding:9px}.t4 table,.t5 table{min-width:650px}.stage a{flex-basis:24%}}
+@media(max-width:850px){:root{--bar:0px}header{position:static}.top{height:auto;flex-wrap:wrap;gap:4px 11px;padding-top:12px}.top nav{order:3;flex-basis:100%;justify-content:space-between}.top nav a{padding:8px 0}.layout{display:block}aside{border:0;padding:0}.side{position:static;max-height:68vh;padding:18px 0 0}#show{display:block;color:var(--key);border:1px solid var(--line);border-radius:5px;padding:2px 7px}.toclabel{margin:9px 0 0;padding:0}.side #toc:not(.open){display:none}main{padding-top:25px}h2{font-size:23px;margin-top:34px}.t3 table{min-width:535px}.t5 table{min-width:750px}.tab{border-radius:5px}.meta{font-size:12px}.side:has(#results:not([hidden])) #show{display:none}}
+@media(max-width:500px){.top,.layout{padding-left:16px;padding-right:16px}.top nav{font-size:13px;gap:5px}.top .brand{font-size:16px}.top .brief{font-size:12px}.top button{padding:1px 8px}main{font-size:15.5px}h1{font-size:25px}h3{font-size:18px}.quick{gap:6px}.quick a{font-size:13px}.meta{letter-spacing:0}.meta strong{letter-spacing:0}.book0 .t3 table{min-width:0}.book0 .t3 tr,.book0 .t3 td{display:block;width:auto}.book0 .t3 tr{padding:12px;border-bottom:1px solid var(--line)}.book0 .t3 td{padding:3px;border:0}.book0 .t3 thead{display:none}pre{padding:50px 12px 15px}footer{gap:11px}}
+@media screen and (max-width:660px){
+body .tab{border:none;border-radius:0;overflow:visible}
+body .tab table,body .tab tbody,body .tab tbody tr,body .tab tbody td{display:block;min-width:0!important;width:100%!important}
+body .tab thead{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+body .tab tbody tr{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+body .tab tbody td{padding:5px 0;border:0}
+body .tab tbody td:first-child{color:var(--key);font-size:15px;font-weight:700;border-bottom:1px solid var(--line);margin-bottom:4px}
+body .tab tbody td:not(:first-child)::before{display:block;content:attr(data-col);font-size:12px;font-weight:600;color:var(--grey)}
+body .tab tbody td code{font-size:14px}
+}
+@media print{@page{margin:15mm}body{font:10pt/1.55 "Microsoft YaHei",sans-serif}header,aside,.quick,.stage,.copy,footer,.spec,.skip{display:none!important}.layout{display:block;max-width:100%;padding:0}main{padding:0}h1{font-size:21pt}h2,h3{break-after:avoid}h2{margin:22px 0 10px;font-size:16pt}h3{font-size:13pt}tr,.code{break-inside:avoid}thead{display:table-header-group}.tab,pre{overflow:visible}table,.t3 table,.t4 table,.t5 table{min-width:0!important;font-size:9pt}td,th{padding:5px}td code{font-size:8pt}pre{border:1px solid #aaa;color:#111;background:none;padding:10px}.found{background:transparent!important;outline:0}}
+</style></head><body class="book2" id="top"><a class="skip" href="#main">跳至正文</a><header><div class="top"><a class="brand" href="Handbook.html"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7v14M29 9l-13 7M9 6l13 7v8"/></svg>Unity × Codex</a><nav aria-label="手册切换"><a href="Handbook.html" >手册总览</a><a href="Methodology.html" >开发方法论</a><a href="Template.html" aria-current="page">模板使用手册</a><a href="Reference.html" >技术参考手册</a></nav><a href="../brief/Brief.html" class="brief">项目简报 ↗</a><button id="print">打印</button></div></header><div class="layout"><aside><div class="side"><div class="search"><input type="search" id="query" autocomplete="off" aria-label="搜索本册" placeholder="搜索本册 · 文件、命令、术语"><button id="clear" aria-label="清空搜索" hidden>×</button></div><div class="toclabel"><b id="count" aria-live="polite">本册目录</b><button id="show" aria-expanded="false">展开目录</button></div><nav id="toc" aria-label="目录"><a href="#ch01" class="lev2"><b>01</b><span>从空白模板开始</span></a><a href="#s1-1" class="lev3"><b>1.1</b><span>选择一条建立路径</span></a><a href="#s1-2" class="lev3"><b>1.2</b><span>打开正确的目录</span></a><a href="#s1-3" class="lev3"><b>1.3</b><span>首次会话</span></a><a href="#s1-4" class="lev3"><b>1.4</b><span>以后怎样继续</span></a><a href="#s1-5" class="lev3"><b>1.5</b><span>按需连接本机 Art Studio</span></a><a href="#ch02" class="lev2"><b>02</b><span>制作人与 Agent 如何协作</span></a><a href="#s2-1" class="lev3"><b>2.1</b><span>每轮的责任边界</span></a><a href="#s2-2" class="lev3"><b>2.2</b><span>哪些事由工具完成</span></a><a href="#s2-3" class="lev3"><b>2.3</b><span>怎样控制决定数量</span></a><a href="#s2-4" class="lev3"><b>2.4</b><span>哪些事需要明确许可</span></a><a href="#ch03" class="lev2"><b>03</b><span>七阶段操作指南</span></a><a href="#s3-1" class="lev3"><b>3.1</b><span>先选择当前要评审的成果</span></a><a href="#s3-2" class="lev3"><b>3.2</b><span>01 概念与方向</span></a><a href="#s3-3" class="lev3"><b>3.3</b><span>02 系统设计</span></a><a href="#s3-4" class="lev3"><b>3.4</b><span>03 技术准备</span></a><a href="#s3-5" class="lev3"><b>3.5</b><span>04 预制作</span></a><a href="#s3-6" class="lev3"><b>3.6</b><span>05 正式生产</span></a><a href="#s3-7" class="lev3"><b>3.7</b><span>06 收敛与打磨</span></a><a href="#s3-8" class="lev3"><b>3.8</b><span>07 发布与维护</span></a><a href="#s3-9" class="lev3"><b>3.9</b><span>多人项目的额外判断</span></a><a href="#ch04" class="lev2"><b>04</b><span>用制作人简报管理进度</span></a><a href="#s4-1" class="lev3"><b>4.1</b><span>从打开页面到作出判断</span></a><a href="#s4-2" class="lev3"><b>4.2</b><span>如何读状态</span></a><a href="#s4-3" class="lev3"><b>4.3</b><span>一次实际的阅读练习</span></a><a href="#s4-4" class="lev3"><b>4.4</b><span>一次答复如何留档</span></a><a href="#ch05" class="lev2"><b>05</b><span>模板自带的 53 个文件</span></a><a href="#s5-1" class="lev3"><b>5.1</b><span>根目录的 9 个文件</span></a><a href="#s5-2" class="lev3"><b>5.2</b><span>执行规则与工具的 12 个文件</span></a><a href="#s5-3" class="lev3"><b>5.3</b><span>制作人简报的 4 个文件</span></a><a href="#s5-4" class="lev3"><b>5.4</b><span>阅读资料的 9 个文件</span></a><a href="#s5-5" class="lev3"><b>5.5</b><span>19 个专业岗位配置</span></a><a href="#ch06" class="lev2"><b>06</b><span>开发中按需增加的 21 类记录</span></a><a href="#s6-1" class="lev3"><b>6.1</b><span>识别一份新记录</span></a><a href="#s6-2" class="lev3"><b>6.2</b><span>贯穿项目的两类记录</span></a><a href="#s6-3" class="lev3"><b>6.3</b><span>设计与生产的八类主要资料</span></a><a href="#s6-4" class="lev3"><b>6.4</b><span>由风险触发的十一类专业资料</span></a><a href="#s6-5" class="lev3"><b>6.5</b><span>目录会如何增长</span></a><a href="#ch07" class="lev2"><b>07</b><span>工程、资源与启动包中还会看到什么</span></a><a href="#s7-1" class="lev3"><b>7.1</b><span>Unity 工程实际增加的内容</span></a><a href="#s7-2" class="lev3"><b>7.2</b><span>仓库之外的交付物与本地数据</span></a><a href="#s7-3" class="lev3"><b>7.3</b><span>仅离线启动包附带的材料</span></a><a href="#s7-4" class="lev3"><b>7.4</b><span>两份教学快照的文件对照</span></a><a href="#ch08" class="lev2"><b>08</b><span>接手、改向与常见异常</span></a><a href="#s8-1" class="lev3"><b>8.1</b><span>交接是否合格</span></a><a href="#s8-2" class="lev3"><b>8.2</b><span>何时停下排查</span></a><a href="#s8-3" class="lev3"><b>8.3</b><span>怎样判断一轮工作已经交付</span></a><a href="#ch09" class="lev2"><b>09</b><span>与 Art Studio 协作</span></a><a href="#s9-1" class="lev3"><b>9.1</b><span>两个项目怎样摆放</span></a><a href="#s9-2" class="lev3"><b>9.2</b><span>第一次完整委托</span></a><a href="#s9-3" class="lev3"><b>9.3</b><span>从游戏简报判断下一步</span></a><a href="#s9-4" class="lev3"><b>9.4</b><span>开发中增添的文件</span></a><a href="#s9-5" class="lev3"><b>9.5</b><span>独立、暂停、断开和换机</span></a><a href="#s9-6" class="lev3"><b>9.6</b><span>解绑、证据和个人设置</span></a></nav><nav id="results" aria-label="搜索结果" hidden></nav></div></aside><main id="main"><div class="meta"><strong>第二册  /  项目操作与文件</strong><span>V1.2　·　2026.12</span></div><h1>Unity × Codex 模板使用手册</h1><div class="quick"><a href="#s1-3" >首次启动</a><a href="#ch04" >简报操作</a><a href="#ch05" >初始文件</a><a href="#ch06" >新增记录</a><a href="#ch07" >Unity 文件</a><a href="#ch08" >恢复现场</a><a href="#ch09" >Art Studio</a></div><nav class="stage" aria-label="七阶段跳转"><a href="#s3-2" ><b>01</b>概念</a><a href="#s3-3" ><b>02</b>系统</a><a href="#s3-4" ><b>03</b>技术</a><a href="#s3-5" ><b>04</b>预制作</a><a href="#s3-6" ><b>05</b>生产</a><a href="#s3-7" ><b>06</b>打磨</a><a href="#s3-8" ><b>07</b>发布</a><a href="#s3-9" >多人</a></nav><article><p><strong>日常入口只有两处</strong>　制作人在 Codex 主会话交代目标、讨论取舍并确认范围，在本地浏览器打开 <code>brief/Brief.html</code> 查收成果。第一次使用读第 1、2 章。以后按阶段查第 3 章，验收时看第 4 章。第 5 至 7 章可按文件名检索。第 8 章处理异常和交接。仅使用游戏项目时可跳过第 9 章。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>当前需要</th>
+<th>去哪里</th>
+<th>读完应能做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从空白模板开始</td>
+<td>第 1 章</td>
+<td>创建独立游戏，提交首轮指令</td>
+</tr>
+<tr>
+<td>判断哪些事需要本人处理</td>
+<td>第 2 章</td>
+<td>授权一项工作，保留必要决定</td>
+</tr>
+<tr>
+<td>判断本周应等到什么</td>
+<td>第 3 章</td>
+<td>按当前阶段检查成果并决定是否继续</td>
+</tr>
+<tr>
+<td>了解进展、安排个人时间</td>
+<td>第 4 章</td>
+<td>从简报找出实测缺口、待办、预计投入和外部等待</td>
+</tr>
+<tr>
+<td>查一个仓库自带文件</td>
+<td>第 5 章</td>
+<td>定位 53 个文件及 19 个专业岗位各自的用途</td>
+</tr>
+<tr>
+<td>查开发过程中出现的记录</td>
+<td>第 6 章</td>
+<td>判断 21 类记录何时建立、复用、更新或保留</td>
+</tr>
+<tr>
+<td>查 Unity 工程、模型、缓存与启动包示例</td>
+<td>第 7 章</td>
+<td>区分需要提交、另行备份和可重新生成的内容</td>
+</tr>
+<tr>
+<td>更换会话、改向或发现记录不对</td>
+<td>第 8 章</td>
+<td>发起核查并恢复当前工作</td>
+</tr>
+<tr>
+<td>连接工作室、发单、收货或断开</td>
+<td>第 1.5 节和第 9 章</td>
+<td>选择工作方式，跟踪两类可选单据与在游戏中的验收结果</td>
+</tr>
+</tbody></table></div>
+<h2 id="ch01"><a href="#ch01"><span>01</span>从空白模板开始</a></h2>
+<h3 id="s1-1"><a href="#s1-1"><span>1.1</span>选择一条建立路径</a></h3>
+<p><strong>从 GitHub 开始</strong>　在<a href="https://github.com/ycr217/unity-codex-studio">模板仓库</a>选择 <strong>Use this template → Create a new repository</strong>，为游戏单独命名，核对所属账号，建议新游戏选 Private。克隆生成的游戏仓库，在新目录工作。模板仓库留作下一个项目的起点。每款游戏拥有独立历史。</p>
+<p><strong>从离线包开始</strong>　先完整解压。把 <code>project/</code> 内的全部内容复制到新游戏目录，包含以点开头的文件和文件夹。压缩包最外层的说明和 <code>examples/</code> 留在游戏目录之外。若要使用 Git，在这个新根目录建立一次仓库。初始提交、远程推送按实际授权处理。</p>
+<p><strong>已有工程</strong>　先只读对照当前游戏及未提交文件。按差异引入需要的模板资料，保留原来的游戏、版本、素材和决定。重新立项时单独建仓，未明确沿用的旧决定、资产和授权不带入新项目。</p>
+<p><strong>启动选择</strong>　GitHub 自动提供的 Source code 与模板工作树对应。Release 中的游戏 ZIP 另带两份虚构教学快照。独立工作室位于 Art Studio ZIP。游戏设计可以先进行，只有连接工作室或独立管理素材时才需要 Python。只使用工作室的开发者直接阅读其 <code>GameAssets/Guide/Studio.html</code>。</p>
+<p><strong>第一次应当看到什么</strong>　审阅工具后，在游戏根运行 <code>node Studio/memory.cjs check</code> 和 <code>node Studio/memory.cjs next</code>。空模板应处于概念阶段，能看到下一项工作。<code>review</code> 返回 2 表示尚缺评审依据。没有 <code>Game/</code>、<code>Docs/</code> 或制作订单符合初始状态。空模板不含可直接打开的 Unity 游戏。</p>
+<h3 id="s1-2"><a href="#s1-2"><span>1.2</span>打开正确的目录</a></h3>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">新游戏/                    ← Git 根目录，也是 Codex 打开的目录
+  README.md
+  LICENSE     THIRD_PARTY_NOTICES.md     SECURITY.md
+  AGENTS.md
+  PROJECT.md
+  Team.md
+  .agents/    .codex/     ← 项目技能和岗位配置
+  .gitattributes   .gitignore
+  Guide/      Studio/     ← 三册手册和本地工具
+  brief/Brief.html        ← 当前制作人简报
+  Docs/                   ← 第一份项目记录出现时才建立
+  Game/                   ← 按需创建 Unity 工程后才出现
+</code></pre></div>
+<ol>
+<li>用 Codex 打开包含 <code>AGENTS.md</code> 和 <code>PROJECT.md</code> 的目录。若只看到 <code>project/</code> 和 <code>examples/</code>，向下进入 <code>project/</code>。若只看到 Assets、Packages、ProjectSettings，返回游戏仓库根。</li>
+<li>核对模板来源及项目配置。仅在信任该副本时启用客户端支持的本地配置和钩子。工具使用 Node.js 内置模块，建议选用受维护的 LTS 版本，无需安装 npm 依赖。模板不安装 Unity、联网服务或美术工具。</li>
+<li>双击 <code>Guide/Handbook.html</code> 打开离线总览，双击 <code>brief/Brief.html</code> 查看空白简报。GitHub 网页直接阅读 Markdown。离线阅读保留原目录结构，便于三册相互跳转。</li>
+<li>技术准备时再用 Unity Hub 打开或建立 <code>Game/</code>。确认工程放在这个目录内，避免嵌套第二个同名文件夹或另建 Git 仓库。已有工程根路径不同，记录实际位置并调整忽略规则。</li>
+</ol>
+<h3 id="s1-3"><a href="#s1-3"><span>1.3</span>首次会话</a></h3>
+<p>下列指令适用于新游戏。可在末尾补一条已知限制，例如仅支持两人同机或每局不超过五分钟。没有具体玩法时，先说明希望玩家经历的时刻即可。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">请从项目根接手，使用项目工作流。先核实模板是否完整，说明当前阶段和可用能力。
+本轮只做设计，允许维护项目记录和制作人简报。每次只讨论一个会改变方向的问题。
+从玩家的一次具体选择开始，写清代价、可见结果、重玩理由、反例和最小实验。
+完成一页设计草案后停下，等待我确认实验范围。暂不创建工程、实现玩法或推送。
+</code></pre></div>
+<p><strong>初次检查的预期</strong>　全新副本处在 01 概念与方向，采用轻量路径，尚未构建、尚未评估，没有活动任务或待决决定。最初没有 Docs 和 Game 很正常。工具能够检查结构时，主 Agent 应报告检查结果。当前没有可运行版本，无需为得到通过标志而补造资料。</p>
+<p><strong>首次交付的预期</strong>　形成可描述的循环后，主 Agent 建立 <code>Docs/Design/GDD.md</code>，更新项目索引与简报。若第一轮事实仍不足，应只列已确认事项、分歧及下一个问题。出现可暂停后独立继续的工作才需要 T，重大取舍才需要 D。</p>
+<h3 id="s1-4"><a href="#s1-4"><span>1.4</span>以后怎样继续</a></h3>
+<p>无需重复启动指令。回到同一个游戏仓库，给出本次目标和结束条件即可。更换会话时可以直接说以下内容。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">继续上次已批准的任务。先核对当前版本、保留文件和最后一项失败。
+只完成原定范围。到可试玩、遇到阻断或用尽授权额度时停下汇报。
+</code></pre></div>
+<p>只想了解情况时，明确说“只读核对，不修改项目”。只读问答不会更新快照。若刚在编辑器手动调整过内容，说明已改路径和期望保留的结果。Agent 应自行核对工作区实际差异。</p>
+<h3 id="s1-5"><a href="#s1-5"><span>1.5</span>按需连接本机 Art Studio</a></h3>
+<p><strong>只做游戏时直接进入第 2 章。</strong> 模板默认独立使用。没有工作室、未装 Python、没有美术平台账号，都可以做设计、开发和项目检查。以后随时可连接。只使用工作室时，直接打开 GameAssets 项目，无需创建游戏。</p>
+<p><strong>已安装工作室时</strong>　每款游戏只需从 GitHub 模板创建一个新仓库，将它克隆到与 GameAssets 彼此独立的目录。用 Codex 打开新游戏根目录，确认这是日常集成的主副本。把下面这段交给游戏主 Agent。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">把这款游戏接入本机 Art Studio。先核对游戏根目录、稳定的项目代号和工作室位置。
+只绑定并告诉我实际连接结果、项目代号及是否已有订单。不要发单、生成素材或导入。
+如果已有冲突，保留原绑定并说明原因。
+</code></pre></div>
+<p><strong>预期结果</strong>　Agent 返回 <code>connected</code>、项目代号和已有单据情况。新游戏应没有订单。连接本身不会建立设计、任务或美术目录。游戏端工具已随模板提供，工作室仍使用本机独立安装。首次使用，先在工作室会话说“请核实当前工作室，将它登记为本机游戏的查找位置，不绑定任何游戏”。主 Agent 在受信的工作室根执行 <code>python -B Tools/workflow.py register</code>，随后回到游戏提出绑定。若已登记则跳过。临时更换可用 <code>ART_STUDIO_ROOT</code>。接驳需要 Python 3.11 或以上。平台及建模工具留在工作室项目。</p>
+<p><strong>停止条件</strong>　返回 <code>available</code> 代表工作室可用但尚未绑定，<code>standalone</code> 代表此处暂时找不到工作室。若遇到同名项目或目录冲突，先核对哪个目录应当接单。可继续独立开发。工作室不可达时无法凭此判断旧绑定是否仍存在。首次委托和切换项目见第 9 章。</p>
+<h2 id="ch02"><a href="#ch02"><span>02</span>制作人与 Agent 如何协作</a></h2>
+<h3 id="s2-1"><a href="#s2-1"><span>2.1</span>每轮的责任边界</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>制作人负责</th>
+<th>主 Agent 在获准任务中主动完成</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>接手</td>
+<td>说明目标、约束、不可改路径、投入上限</td>
+<td>读取规则和索引，核对分支、当前提交、暂存、未暂存及未跟踪改动、现有版本和中断写入</td>
+</tr>
+<tr>
+<td>开工</td>
+<td>确认影响体验或范围的关键选择</td>
+<td>确定当期资料，复用原件，必要时建任务，写明目标、反例、演示、恢复办法和停止条件</td>
+</tr>
+<tr>
+<td>执行</td>
+<td>处理需要判断的例外，完成本人保留工作</td>
+<td>检查依赖和开工条件，安排必要专业岗位，控制文件归属，集成并在可用环境复测</td>
+</tr>
+<tr>
+<td>出现变化</td>
+<td>决定预算、方向、不可逆操作或外部承诺</td>
+<td>主动报告严重风险，更新依据、失败尝试与未测项，暂停受影响部分</td>
+</tr>
+<tr>
+<td>交付</td>
+<td>打开简报，按入口试玩或复查样件</td>
+<td>核实证据，整理正式记录，刷新简报，说明检查结果、限制和下一停点</td>
+</tr>
+<tr>
+<td>验收后</td>
+<td>明确本版接受范围与下一项许可</td>
+<td>保存原始确认的来源和边界，更新签收历史或决定，重新同步简报。无许可的部分停下</td>
+</tr>
+</tbody></table></div>
+<p>“主动完成”指项目工作流对一次实际、可写任务的要求。客户端、工具和权限可能限制执行。若无法完成，主 Agent 应报告未做的部分、影响和恢复办法。结束会话后没有常驻服务继续工作，也没有后台监控 Unity 的进程。</p>
+<h3 id="s2-2"><a href="#s2-2"><span>2.2</span>哪些事由工具完成</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>执行者</th>
+<th>实际作用</th>
+<th>不会自动发生的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主 Agent</td>
+<td>判断需要哪些资料，读取原件，撰写结果，依据实际测试评估，调用工具</td>
+<td>未观察到的试玩、成本与签收不能推断</td>
+</tr>
+<tr>
+<td>专业 Agent</td>
+<td>按派工返回分析、候选文件或指定补丁及证据</td>
+<td>不改正式记录、共享场景、Prefab、包和项目设置，不自行发布或继续派工</td>
+</tr>
+<tr>
+<td>本地脚本</td>
+<td>被调用后建立骨架，检查引用与评审条件，计算任务和决定列表，生成简报</td>
+<td>不会主动读懂游戏、估算工期、跑 Unity、替人判断好玩或推进阶段</td>
+</tr>
+<tr>
+<td>可选钩子</td>
+<td>从项目根开始会话时提示接手，发现登记中但未收尾的写入时可提醒一次</td>
+<td>无法捕获未登记的改动，突然断电或强制结束时不能保证保存</td>
+</tr>
+</tbody></table></div>
+<p>日常由一个主 Agent 负责一项交付。可委派且有必要时，通常使用 0 至 2 位专业 Agent。一个问题只给足够的上下文、可写路径、禁止路径和验收标准。共享文件由主 Agent 统一修改。岗位不可用时要说明实际执行者和缺少的独立复核。</p>
+<h3 id="s2-3"><a href="#s2-3"><span>2.3</span>怎样控制决定数量</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>发生的事</th>
+<th>主 Agent 应写到哪里</th>
+<th>是否需要单独决定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>确认一次普通操作或已有规则的含义</td>
+<td>现行 GDD 或对应规则页，必要时补反例用例</td>
+<td>通常无需</td>
+</tr>
+<tr>
+<td>某次试验失败、修正数值、换一种实现</td>
+<td>当前任务 T 的变更、验证和时间线</td>
+<td>沿用同一张 T</td>
+</tr>
+<tr>
+<td>对本阶段某版本表示接受、暂停或退回</td>
+<td>PROJECT 的阶段历史及简报</td>
+<td>一般无需新建 D</td>
+</tr>
+<tr>
+<td>多系统共用的长期取舍、昂贵反转、批量或特定交付许可</td>
+<td>一项提案一个 D，确认时更新原编号，规则页引用有效结论</td>
+<td>需要可追溯依据</td>
+</tr>
+<tr>
+<td>尚未决定的不同意见</td>
+<td>记录选项、建议、影响和需要决定的时点</td>
+<td>重大问题保留 proposed，沉默不生效</td>
+</tr>
+</tbody></table></div>
+<p><strong>T 是一项可恢复的工作。D 是一项需要追溯的决定。</strong> 文件名中的数字只是唯一编号。短问题无需一问一档。分歧已解决时，把结论放进现行规则，保留旧证据即可。</p>
+<h3 id="s2-4"><a href="#s2-4"><span>2.4</span>哪些事需要明确许可</a></h3>
+<p>制作人保留创作方向、取舍、风险、费用、体验与美术签收、批量投入和对外交付决定。外部传输、付费、破坏性操作、推送、上传、提审和发布均须在授权范围内。一次许可可覆盖明确的一组操作，主 Agent 需核对原范围和剩余额度。编辑、验证、提交、推送与公开发布分开说明。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">本轮目标是让新局不再接收上一局的计分请求。只处理这一项。
+计分规则模块由我编写。请保留该路径，准备边界测试、集成和简报。
+允许本地验证。若需要更改协议、迁移存档或动用外部服务，先停下说明影响。
+</code></pre></div>
+<p>技术参与可以从编写一条核心规则、定义正常与异常输入或审查一处数据归属开始。主 Agent 负责整合与复测。自己编写的模块仍需在最终环境检查。</p>
+<h2 id="ch03"><a href="#ch03"><span>03</span>七阶段操作指南</a></h2>
+<h3 id="s3-1"><a href="#s3-1"><span>3.1</span>先选择当前要评审的成果</a></h3>
+<p>新游戏默认轻量路径 <code>minimal</code>。当另一个实现者无法从一页设计判断正确结果，或修改已经频繁牵动多个系统时，补充必要规则并考虑标准路径 <code>standard</code>。由主 Agent 说明切换原因、缺少的资料和成本。验证强度按风险单独确定。</p>
+<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>制作人当期应收到的东西</th>
+<th>轻量的主要依据</th>
+<th>标准的主要依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 概念与方向</td>
+<td>一页能复述的玩法和最小实验</td>
+<td>GDD</td>
+<td>GDD</td>
+</tr>
+<tr>
+<td>02 系统设计</td>
+<td>正常、边界、失败各一次推演</td>
+<td>更新原 GDD</td>
+<td>Systems</td>
+</tr>
+<tr>
+<td>03 技术准备</td>
+<td>可重复的启动、检查和恢复步骤</td>
+<td>PROJECT 的 Baseline</td>
+<td>Architecture，另记基线</td>
+</tr>
+<tr>
+<td>04 预制作</td>
+<td>一局原型或一段代表性样件</td>
+<td>T、试玩或切片三选一</td>
+<td>试玩或切片，另加路线图</td>
+</tr>
+<tr>
+<td>05 正式生产</td>
+<td>本批可玩差异和旧路径复测</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>06 收敛与打磨</td>
+<td>范围冻结、完整路径和遗留风险</td>
+<td>T 或打磨清单</td>
+<td>打磨清单</td>
+</tr>
+<tr>
+<td>07 发布与维护</td>
+<td>可定位、可验证、可恢复的候选</td>
+<td>候选记录</td>
+<td>候选记录</td>
+</tr>
+</tbody></table></div>
+<p>表中列本次评审的核心材料。正文沿用既有设计和技术基线，发生重大决定、独立实施或额外风险时再增加专项页。即使以试玩或切片作为评审对象，可独立恢复的实施工作仍用 T 交接。每阶段均由主 Agent 更新 <code>PROJECT.md</code> 及简报，下文只列新增或重点变化。</p>
+<p>轻量项目确认 01 后可将 02、03 的检查合并到第一次获准的原型工作中，在 04 一起交付。无需为每一项额外开会或补造签收。已存在的阻断、暂停及失败仍须处理。标准路径按顺序核对资料和前序确认。</p>
+<h3 id="s3-2"><a href="#s3-2"><span>3.2</span>01 概念与方向</a></h3>
+<p><strong>制作人提供</strong>　想让哪类玩家在什么场景下做出什么选择。说明一项必须保留的体验、一项希望避免的体验和已知限制。暂时不确定的内容可以直接标明。</p>
+<p><strong>主 Agent 主动完成</strong>　先读当前方向和已确认的限制。每轮只追问一个会改变设计的问题。对照两种行动的代价、反馈与下一步，提炼一页 GDD，记录本轮不做项、反例、验证方法和停止条件。简报说明尚无可玩版本。</p>
+<p><strong>制作人检查</strong>　离开文档能否复述第一分钟、为何愿意重来，以及什么现象会推翻当前想法。只有题材或系统名称时，继续推演。确认方向后再授权实验。</p>
+<p><strong>答复示例</strong>　“接受 G1 中的等待与绕路选择。先在纸上验证等待代价，暂不做关卡和角色模型。”</p>
+<h3 id="s3-3"><a href="#s3-3"><span>3.3</span>02 系统设计</a></h3>
+<p><strong>制作人提供</strong>　对胜负、失败代价、公平性及不能改变的行为排序。对会直接影响玩家结果的歧义作出选择。</p>
+<p><strong>主 Agent 主动完成</strong>　读 GDD 及有效决定，推演一次正常流程、一次边界、一次失败。列出隐藏依赖，例如重开、重复提交、奖励归属。轻量直接修订 GDD，标准建立 <code>Docs/Design/Systems.md</code>。多处共用的规则才抽出单独系统页。需独立重复的试验另建 X 记录。</p>
+<p><strong>制作人检查</strong>　给两次相同输入，能否推演出一致结果。若每次总有一条最优路线，返回 01 调整选择。若只是缺少引擎或网络证据，定义 03 的实验即可。</p>
+<p><strong>答复示例</strong>　“同一件物品在同一局只计一次。重开后新物品可重新计分。先验证重发和跨局迟到，不增加奖励系统。”</p>
+<h3 id="s3-4"><a href="#s3-4"><span>3.4</span>03 技术准备</a></h3>
+<p><strong>本阶段的可见成果</strong>　主 Agent 按第 7.1 节建立最少的实际目录，运行 <code>node Studio/layout.cjs Game</code>，将已核实的路径、测试和例外记到 <code>PROJECT.md</code> 的 Baseline。缺少工程时说明尚未核实的事项。无需另建目录规划文档。</p>
+<p><strong>制作人提供</strong>　目标设备、共用技术限制、允许安装或调用的工具、预算和本人保留的代码模块。必要时提供实际测试设备。</p>
+<p><strong>主 Agent 主动完成</strong>　核实实际工程与编辑器版本、包锁、入口和恢复点。在获准范围内准备 <code>Game/</code>，把可复现步骤写入 Baseline。标准路径建立架构页，解释一项操作从输入到裁决、显示和重置的过程。联网、存档等边界按风险前置。验证编译、启停和最小断言，分开报告未运行项目。</p>
+<p><strong>制作人检查</strong>　是否知道 Unity 打开哪个目录、进入哪个场景、怎样验证和退回。无法启动时优先处理环境或缩小试验。纸面规则推演可继续，Unity 实测保留为未测。</p>
+<p><strong>答复示例</strong>　“接受本机启动和空场景重开的基线。下一轮只实现一局原型，允许使用占位资源，不接入付费服务。”</p>
+<h3 id="s3-5"><a href="#s3-5"><span>3.5</span>04 预制作</a></h3>
+<p><strong>制作人提供</strong>　首轮要验证的一个主要问题、最低可读性、可用试玩者与设备、试作上限。决定是否值得制作一段接近最终品质的代表性样件。</p>
+<p><strong>主 Agent 主动完成</strong>　核对 GDD、基线、规则及最近失败。实现或组织进入、选择、反馈、结束、重开的最短闭环，保留可复现入口。小型项目可用原 T 交付。若要独立记录试玩，在 play 中分开写行为与解释。切片 slice 还要写目标机位、品质、性能、工时、返工和单位成本。标准路径另建 Roadmap，只细化当前与下一项。</p>
+<p><strong>制作人检查</strong>　亲自连续完成两轮，观察选择是否发生。分清操作不清、规则失效、缺真人与品质不达标。可选择继续、改向、搁置或补测。批量前还要检查代表性样件、实际成本及范围上限。</p>
+<p><strong>答复示例</strong>　“V0.5 只接受本机双端计分和重开。真人协作尚未判断。允许一次双人换位试验，完成后停下，不增加第二间房。”</p>
+<h3 id="s3-6"><a href="#s3-6"><span>3.6</span>05 正式生产</a></h3>
+<p><strong>制作人提供</strong>　批准一项能在游戏中观察的改动、验收条件及不做项。批量时给出样件版本、数量、成本或返工上限和停点。</p>
+<p><strong>主 Agent 主动完成</strong>　核对前序签收、有效范围、依赖和剩余额度。建立或继续 T，分派互不冲突的路径，集成后测试新行为、旧主路径和反例。任务中记录数量、变化、返工、证据、缺口及下一步。规则、资源和缺陷有变化时同步对应原件。</p>
+<p><strong>制作人检查</strong>　先体验新变化，再复查一条以前可玩的路径。单项验收不自动增加下一批额度。回归失败时先修或退回，样件标准改变回 04。进入 06 前应能从头玩到结束并重新开始。</p>
+<p><strong>答复示例</strong>　“接受 B3 新房间的流程。旧房重开后提示消失，先修复并复测两个入口。暂停增加内容。”</p>
+<h3 id="s3-7"><a href="#s3-7"><span>3.7</span>06 收敛与打磨</a></h3>
+<p><strong>制作人提供</strong>　冻结必留项，逐项裁定可删范围，明确目标设备和允许保留的非阻断问题。新玩法转入下一版本候选清单。</p>
+<p><strong>主 Agent 主动完成</strong>　对照原承诺和可玩版本，先列删减建议，再按严重程度修复。轻量可用 T，正式打磨用 polish。记录启动、完整路径、重开、退出、性能及适用的兼容性检查。保留缺陷复现和未测原因，多人游戏补齐目标规模实测。</p>
+<p><strong>制作人检查</strong>　从一次全新启动连续玩到结尾。关键阻断未清不能签收。实现缺陷回 05，玩法偏差回 02 或 04。确认剩余问题、影响和处理人后再准许生成候选。</p>
+<p><strong>答复示例</strong>　“F1 保留两间房和倒计时，删除未开工的装饰主题。目标设备完整路径通过后，只生成内部候选。”</p>
+<h3 id="s3-8"><a href="#s3-8"><span>3.8</span>07 发布与维护</a></h3>
+<p><strong>制作人提供</strong>　明确目标为内部归档、指定人测试还是公开发行。按版本、渠道、操作和时间范围给出授权。确认支持责任和回退条件。</p>
+<p><strong>主 Agent 主动完成</strong>　每个不可变候选建立一份 release，绑定源码、依赖、构建、位置、校验值和恢复办法。记录新装、升级、兼容、启动、完整游玩与恢复演练。若有实际渠道要求则维护 Distribution。仅对发生过的交付记录回执。热修开任务，内容变化换候选号并复验。</p>
+<p><strong>制作人检查</strong>　能找到最终包，知道如何恢复、由谁处理遗留问题。内部项目完成可以停在归档。上传、商店提审和公开发布分别核对权限与回执。</p>
+<p><strong>答复示例</strong>　“接受 RC1 内部归档。保留本次构建和恢复步骤，不上传、不向他人分发、不提交商店。”</p>
+<h3 id="s3-9"><a href="#s3-9"><span>3.9</span>多人项目的额外判断</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>可以继续做什么</th>
+<th>应保留的限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有一名真人</td>
+<td>纸面推演、单人分控、机器人、双进程技术验证</td>
+<td>保留实际真人数和缺失角色。不能据此判断真实合作、竞争和乐趣</td>
+</tr>
+<tr>
+<td>可以完成最小真人组合</td>
+<td>让不同真人承担关键角色，换位，再对照实际选择和等待</td>
+<td>核对同版本技术结果、真人数、有效局数、角色覆盖和原始观察。早期小样本只支持本轮判断</td>
+</tr>
+<tr>
+<td>准备切片评审、扩量或进入 05</td>
+<td>补齐多人规则页、技术与真人记录。量产另核样件和 D</td>
+<td>缺最小组合时保持已授权的可撤回试作，保留未评估，不扩量</td>
+</tr>
+<tr>
+<td>进入 06 和 07</td>
+<td>用目标人数和目标环境复验完整路径</td>
+<td>不把多次分开的双人试验相加为四人局。换版复核旧观察是否仍有效</td>
+</tr>
+</tbody></table></div>
+<p>例如计划四人、最小有效组合两人。暂时只有一名试玩者时，可完成重发、换局和双端一致性检查，保留试玩邀请条件。找到第二人后先观察最小互动。四人节奏和设备负载继续保留为未测。目标人数验证与批准制作多少关是两项独立结论。</p>
+<h2 id="ch04"><a href="#ch04"><span>04</span>用制作人简报管理进度</a></h2>
+<h3 id="s4-1"><a href="#s4-1"><span>4.1</span>从打开页面到作出判断</a></h3>
+<p>本地打开 <code>brief/Brief.html</code>。这是最近一次成功生成的快照。Agent 报告已更新后刷新浏览器。新项目先显示首轮交付与制作人评审，有真实工作后再显示变化、决定、区域和历史。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>阅读顺序</th>
+<th>在界面上的动作</th>
+<th>应得出的判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1　确认对象</td>
+<td>核对日期、修订或构建、当前阶段。点击顶部任一阶段</td>
+<td>这一版应交付什么。点击只展示要求，不修改阶段</td>
+</tr>
+<tr>
+<td>2　看限制</td>
+<td>展开“查看依据与边界”。空白页中为“查看本阶段文档”</td>
+<td>哪些证据已有、缺失或过期，能否开始评审</td>
+</tr>
+<tr>
+<td>3　核对成果</td>
+<td>查看“本轮变化”和“验证入口”，按给出的场景、设备与步骤实际操作</td>
+<td>新增行为是否可复现，旧路径是否退化</td>
+</tr>
+<tr>
+<td>4　按区域检查</td>
+<td>在“各区域进展”选择“受阻和待验收”，点击“展开证据”。最后切回“全部”</td>
+<td>每个区域的负责者、结果、证据、缺口和下一项。未列出的模块不能默认为完成</td>
+</tr>
+<tr>
+<td>5　查看多人结论</td>
+<td>多人项目展开“多人验证”</td>
+<td>技术、最小真人组合和目标人数分别验证到哪一步</td>
+</tr>
+<tr>
+<td>6　裁定分歧</td>
+<td>展开“待制作人决定”中的备选与取舍，核实“已决定与影响”</td>
+<td>现在要选什么，延后会影响什么，何时必须复查</td>
+</tr>
+<tr>
+<td>7　安排参与时间</td>
+<td>阅读“制作人投入”、外部等待和下一停点</td>
+<td>现在能做的事、需要他人到场的事、等待条件，移入个人日历</td>
+</tr>
+<tr>
+<td>8　查旧结论</td>
+<td>展开“阶段成果与签收”及存在时的“签收与退回记录”</td>
+<td>当前签收是否仍有效，哪次改动触发了复查</td>
+</tr>
+</tbody></table></div>
+<p>“复制回复”只把可用草稿复制到剪贴板，或显示可选文字。编辑并发送给主 Agent 后才构成实际答复。页面上的展开、切换和复制不会修改游戏记录，也不会触发构建或发布。</p>
+<h3 id="s4-2"><a href="#s4-2"><span>4.2</span>如何读状态</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>看到的状态</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未通过</td>
+<td>先核对失败版本与复现，决定返修、回退或终止</td>
+</tr>
+<tr>
+<td>未评估</td>
+<td>找出未测项、缺失资料或旧证据。只允许边界清楚的有限试作</td>
+</tr>
+<tr>
+<td>有保留</td>
+<td>确认风险和覆盖范围，安排解除条件。不要忽略受阻区域</td>
+</tr>
+<tr>
+<td>可送审</td>
+<td>主 Agent 已提交本次依据，轮到制作人复现并作出判断</td>
+</tr>
+<tr>
+<td>已记录签收</td>
+<td>查明具体版本与范围。核对是否另有下一项许可</td>
+</tr>
+</tbody></table></div>
+<p>区域有待开始、进行中、受阻、待验收、已验收五种状态。例如“计分已验收”与“真人协作待验收”可以同时成立。单个区域已验收无法替代整阶段评审。阶段 04 也不代表总工期已完成七分之四。</p>
+<h3 id="s4-3"><a href="#s4-3"><span>4.3</span>一次实际的阅读练习</a></h3>
+<p>启动包的 <code>examples/Multiplayer.html</code> 展示虚构项目《电池快递员》V0.5。先看本轮变化，重复交付只加一次分。再看多人验证，只有一名真人分控，无法判断双人体验。最后看投入，确定试玩目标需 5 分钟，搭档就绪后试玩与复盘需 15 至 25 分钟。因此可在日历中分别留出两个时段，共计 20 至 30 分钟，招募等待另算。</p>
+<p>第二份 <code>examples/Delivery/Delivery.html</code> 展示同一虚构项目的 RC1。查看阶段记录、样件与既有决定，可以追溯一次有限扩量和内部归档。此时已记录内部签收，仍没有公开发布许可。两份快照均为教学材料，GitHub 模板用户可直接按本节与第一册第 9 章理解结果。</p>
+<p><strong>联动项目的阅读方法</strong>　先看美术区域的单号和下一位负责人，再判断是否轮到本人。显示“工作室已交付，游戏机位未测”时，可等主 Agent 完成接入验证。出现“待验收”且已有构建和查看入口时，再安排看样。简报按游戏会话最后一次核实的结果生成，打开页面不会主动读取工作室。详见第 9.3 节。</p>
+<h3 id="s4-4"><a href="#s4-4"><span>4.4</span>一次答复如何留档</a></h3>
+<p>答复尽量包括版本、接受范围、未测或拒绝项、下一项许可与停止点。主 Agent 负责将自然语言整理为对应记录。</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>制作人答复</th>
+<th>主 Agent 随后应做的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“接受 G1 的核心方向。下一轮只做纸面试验。”</td>
+<td>追加签收 accepted，写明允许的下一项。若无重大取舍，无需新增 D</td>
+</tr>
+<tr>
+<td>“V0.5 只接受分控，不接受合作体验结论。”</td>
+<td>记有限结论 limited，保留真人缺口和补测条件，继续停在相应试作范围</td>
+</tr>
+<tr>
+<td>“暂停这批，等设备到场。”</td>
+<td>记录 hold，保留当前 T 的现场、等待和恢复步骤</td>
+</tr>
+<tr>
+<td>“重开系统设计，原有物品身份规则作废。”</td>
+<td>记录 reopen，核对旧签收、已有许可和依赖，标出需要重测的版本</td>
+</tr>
+<tr>
+<td>“同意按样件 S2 的 V0.5b 新做一个布局，达到返工上限即停。”</td>
+<td>核对样件、数量和实际阈值，登记可追溯的扩量决定。阈值尚未确定时解决缺口后再开工</td>
+</tr>
+</tbody></table></div>
+<p>任何一项确有改变时，主 Agent 应同步原始来源、索引与简报。若新旧结论冲突，先确认哪个版本适用，保留旧的判断依据。</p>
+<h2 id="ch05"><a href="#ch05"><span>05</span>模板自带的 53 个文件</a></h2>
+<h3 id="s5-1"><a href="#s5-1"><span>5.1</span>根目录的 9 个文件</a></h3>
+<p>以下路径相对于新游戏仓库根。清单按 V1.2 干净副本统计，含隐藏配置与离线页面，不含 Git 自身数据、外层包装、教学示例和随后创建的游戏内容。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>做什么，谁负责</th>
+<th>制作人何时需要看或改</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>README.md</code></td>
+<td>模板入口，列首次会话、检查和升级路径。模板维护者更新</td>
+<td>新建或升级时看一次。游戏建立后可补真实的启动说明</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>主 Agent 的长期操作规则，覆盖语言、权限、验证、交接和停止条件</td>
+<td>只在改变长期规则或同类失误反复出现时审定。日常进度不写这里</td>
+</tr>
+<tr>
+<td><code>PROJECT.md</code> <a href="Reference.html#s3-2" class="spec">字段 ↗</a></td>
+<td>主 Agent 维护当前阶段、版本、工作范围、基线、资料入口和签收历史</td>
+<td>日常读简报。接手不一致、查原始签收或升级时核对此文件</td>
+</tr>
+<tr>
+<td><code>Team.md</code></td>
+<td>人能阅读的专业岗位清单、调度示范、档位和返回要求</td>
+<td>想调整分工、理解某位专家为何被调用或核对成本时看</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Git 排除常见缓存、临时构建、本地目录与部分敏感文件</td>
+<td>更换 Unity 根、增加模型目录或设定备份时检查。已跟踪文件不会因新增忽略规则而自动移除</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>本模板的 MIT 许可全文与版权声明</td>
+<td>决定项目发布方式时查阅。保留需要的声明，区分新增游戏代码</td>
+</tr>
+<tr>
+<td><code>THIRD_PARTY_NOTICES.md</code></td>
+<td>参考项目、第三方工具及资源权利边界</td>
+<td>引入新依赖时核对是否要补充声明与许可证</td>
+</tr>
+<tr>
+<td><code>SECURITY.md</code></td>
+<td>本机敏感文件、报告问题时的脱敏要求和私密渠道</td>
+<td>首次信任模板或发现泄露时阅读</td>
+</tr>
+<tr>
+<td><code>.gitattributes</code></td>
+<td>Git 统一部分文本行尾，标记常见图片、模型和声音为二进制</td>
+<td>遇到跨平台行尾、资源合并或引入大文件管理时才调整。未启用 Git LFS</td>
+</tr>
+</tbody></table></div>
+<h3 id="s5-2"><a href="#s5-2"><span>5.2</span>执行规则与工具的 12 个文件</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>负责什么</th>
+<th>何时需要关注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.agents/skills/unity-studio-workflow/SKILL.md</code></td>
+<td>主 Agent 执行程序，规定接手、选择材料、开工、验收和收尾顺序</td>
+<td>客户端找不到技能时可要求主 Agent 直接读本页。流程改变再维护</td>
+</tr>
+<tr>
+<td><code>.codex/config.toml</code></td>
+<td>项目级子 Agent 的默认档位和并发上限</td>
+<td>调整子任务资源或排查配置未加载时。主会话沿用客户端选择</td>
+</tr>
+<tr>
+<td><code>.codex/hooks.json</code></td>
+<td>可选的会话开始和停止钩子，调用本地交接检查</td>
+<td>在可信客户端启用前检查。不开启仍可按工作流手动调用工具</td>
+</tr>
+<tr>
+<td><code>Studio/layout.cjs</code></td>
+<td>主 Agent 在有 Unity 工程后只读检查根目录、忽略规则和已跟踪缓存</td>
+<td>第一次试作、更换根目录、调整 Git 规则时复核。不会启动编辑器</td>
+</tr>
+<tr>
+<td><code>Studio/catalog.json</code></td>
+<td>七阶段要求和 23 类记录的格式、触发、排除项及示例</td>
+<td>自定义文档或调整阶段要求时由维护者同步修改，日常无需填写</td>
+</tr>
+<tr>
+<td><code>Studio/memory.cjs</code></td>
+<td>主 Agent 调用的命令入口，读写任务与决定、组织评估、同步简报</td>
+<td>保存、恢复或引用报错时由主 Agent 定位。无需双击运行</td>
+</tr>
+<tr>
+<td><code>Studio/workflow.cjs</code></td>
+<td>计算资料需求、历史有效性、多人条件、版本关联和评审缺口</td>
+<td>怀疑判定与记录不符时按第三册排查。不会启动 Unity</td>
+</tr>
+<tr>
+<td><code>Studio/workflow.test.cjs</code></td>
+<td>用隔离样例回归测试以上工作流</td>
+<td>模板升级和工具变更后运行。它覆盖模板行为，游戏玩法另测</td>
+</tr>
+<tr>
+<td><code>Studio/ArtStudio.md</code></td>
+<td>游戏主 Agent 的美术交接规程，规定何时读、何时发单、怎样回填</td>
+<td>仅连接、断开、委托和处理工作室订单时读取。制作人看第 9 章即可</td>
+</tr>
+<tr>
+<td><code>Studio/art.ps1</code></td>
+<td>Windows 接驳入口，选择本机 Python 并传递参数</td>
+<td>可选工具。缺少解释器时由 Agent 核对本机环境，不影响游戏主流程</td>
+</tr>
+<tr>
+<td><code>Studio/art_bridge.py</code></td>
+<td>核对绑定、写需求单、认领原单、检查交付并生成回执</td>
+<td>不随游戏启动，不运行建模或收费服务。实际接入仍须在 Unity 验证</td>
+</tr>
+<tr>
+<td><code>Studio/test_art_bridge.py</code></td>
+<td>在临时目录测试独立使用、冲突、单据保护、路径和解绑</td>
+<td>接驳工具升级后运行。不会连接真实工作室或为游戏发单</td>
+</tr>
+</tbody></table></div>
+<h3 id="s5-3"><a href="#s5-3"><span>5.3</span>制作人简报的 4 个文件</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途和维护者</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>brief/Brief.html</code></td>
+<td>最新离线简报，主 Agent 调用工具生成，随仓库保存</td>
+<td><strong>每次交付直接打开</strong>。刷新后读，不在页面改进度</td>
+</tr>
+<tr>
+<td><code>brief/brief.json</code> <a href="Reference.html#s3-5" class="spec">字段 ↗</a></td>
+<td>输入和派生结果。主 Agent 更新叙述、实际日期、入口、区域、时间及多人证据</td>
+<td>简报遗漏时说明缺失事实，让主 Agent 修原始记录并重新生成</td>
+</tr>
+<tr>
+<td><code>brief/README.md</code></td>
+<td>维护简报的字段约定、格式和输入样例</td>
+<td>需要定制数据时查，日常制作人无需阅读</td>
+</tr>
+<tr>
+<td><code>brief/render.cjs</code></td>
+<td>把经过检查的输入转换为离线页面，含布局和交互</td>
+<td>确认要改显示方式时才调整。手动修改成品 HTML 会被重新生成覆盖</td>
+</tr>
+</tbody></table></div>
+<h3 id="s5-4"><a href="#s5-4"><span>5.4</span>阅读资料的 9 个文件</a></h3>
+<p>Markdown 和 HTML 是同一内容的两种阅读形式。前者便于 GitHub 阅读、比较和维护，后者便于本机检索和打印。更新正文时同步对应的离线版。<code>finish</code> 只刷新制作人简报。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>使用时点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Guide/Handbook.md</code></td>
+<td>GitHub 三册总览，保留旧入口</td>
+<td>初次选择阅读路线</td>
+</tr>
+<tr>
+<td><code>Guide/Handbook.html</code></td>
+<td>本地三册总览，沿用原手册地址</td>
+<td>解压后首次打开或从旧书签进入</td>
+</tr>
+<tr>
+<td><code>Guide/Methodology.md</code></td>
+<td>第一册正文，解释从创意到交付的判断方法</td>
+<td>制订流程、代码质量和验收原则时</td>
+</tr>
+<tr>
+<td><code>Guide/Methodology.html</code></td>
+<td>第一册离线版</td>
+<td>分章学习、查案例或打印</td>
+</tr>
+<tr>
+<td><code>Guide/Template.md</code></td>
+<td>第二册正文，即本使用手册</td>
+<td>在 GitHub 查看阶段、文件与职责</td>
+</tr>
+<tr>
+<td><code>Guide/Template.html</code></td>
+<td>第二册离线版</td>
+<td>日常按阶段跳转、检索文件或复制指令</td>
+</tr>
+<tr>
+<td><code>Guide/Reference.md</code></td>
+<td>第三册正文，列配置、命令、字段、示例及故障处理</td>
+<td>技术负责人审阅和维护时</td>
+</tr>
+<tr>
+<td><code>Guide/Reference.html</code></td>
+<td>第三册离线版</td>
+<td>按键名、资料类型或命令查找</td>
+</tr>
+<tr>
+<td><code>Guide/Research.md</code></td>
+<td>调研日期、样本、固定版本、原始链接与选用理由</td>
+<td>追溯方法来源或评估是否更新时，属于参考附录</td>
+</tr>
+</tbody></table></div>
+<h3 id="s5-5"><a href="#s5-5"><span>5.5</span>19 个专业岗位配置</a></h3>
+<p>每个 TOML 文件描述一个岗位的职责、推理档位、可写范围和交付要求。文件存在只表示岗位可供选择。日常无需逐个打开、逐个启动或向岗位转述项目历史。</p>
+<div class="tab t5" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>岗位与档位</th>
+<th>何时调用</th>
+<th>应收到的返回物</th>
+<th>操作范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.codex/agents/<wbr>game_designer.toml</code></td>
+<td>核心玩法设计 · High</td>
+<td>立项、玩法改向或试玩发现核心选择失效</td>
+<td>一页设计建议、明确不做项和一个可证伪问题</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>systems_designer.toml</code></td>
+<td>系统与数值设计 · High</td>
+<td>规则耦合、成长节奏、奖励经济或对抗平衡</td>
+<td>公式、边界样本、可调参数及下一次单变量对照</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>level_designer.toml</code></td>
+<td>关卡与新手引导 · High</td>
+<td>布局影响路线、引导、出生公平或合作分工</td>
+<td>一段灰盒布置说明、可观测行为和失败后改动一项</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>architect.toml</code></td>
+<td>技术架构 · Extra High</td>
+<td>跨模块边界、重大依赖、存档兼容或难以回退的技术决策</td>
+<td>推荐方案、否决理由、验证实验、重评条件和两张近期卡的先后关系</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>netcode_engineer.toml</code></td>
+<td>多人联网工程 · High</td>
+<td>联网原型、同步、重连、异步提交或房主退出</td>
+<td>状态表、故障处理与多端复现步骤。改动时交付约定目录的补丁和验证缺口</td>
+<td>指定网络源码和测试</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>gameplay_engineer.toml</code></td>
+<td>玩法程序 · Medium</td>
+<td>规则已确认、接口清楚的玩法功能或局部修复</td>
+<td>补丁和回归用例、需负责人完成的场景绑定</td>
+<td>指定玩法代码和测试</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>ui_engineer.toml</code></td>
+<td>界面与交互 · Medium</td>
+<td>已有线框或交互约定，需要实现 HUD、菜单或反馈</td>
+<td>界面补丁、需接入的事件和实际机位检查项</td>
+<td>指定界面源码和样式</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>art_director.toml</code></td>
+<td>美术指导 · High</td>
+<td>首次定风格、标杆样件验收或实际画面偏离目标</td>
+<td>一套标杆规格、最严重的偏差与一项修正。不代制作人签收</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>model_artist.toml</code></td>
+<td>建模与贴图 · Medium</td>
+<td>样件规格已批准，需制作或调整单件模型</td>
+<td>可编辑源稿、候选导出、预览及面数、材质槽、来源与成本</td>
+<td>Assets 外的指定候选文件</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>technical_artist.toml</code></td>
+<td>技术美术与动画 · High</td>
+<td>绑定变形、动画过渡、着色器或渲染开销异常</td>
+<td>最小修正、重现条件和目标设备检查点</td>
+<td>指定候选源文件或独立着色器</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>audio_designer.toml</code></td>
+<td>声音与反馈设计 · Medium</td>
+<td>需要定义交互音效、混音层级或排查重复播放</td>
+<td>事件到声音映射、素材需求、听感对照步骤和来源缺口</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>asset_manager.toml</code></td>
+<td>资产检查 · Light</td>
+<td>批量查命名、引用、尺寸、预算和元数据</td>
+<td>异常清单、规则、路径及建议修复顺序，禁止批量改名或移动</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>slice_scout.toml</code></td>
+<td>依赖调查 · Medium</td>
+<td>开工前不清楚调用链、状态归属或写入冲突</td>
+<td>最多五条发现、最小改动范围和验证办法</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>test_runner.toml</code></td>
+<td>测试执行 · Light</td>
+<td>已有明确测试脚本或需要整理已有测试报告</td>
+<td>环境与版本、实际通过、失败、未运行、最小复现</td>
+<td>只写指定临时测试输出</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>playtest_lead.toml</code></td>
+<td>真人试玩研究 · High</td>
+<td>缺少真人、实验设计、试玩复盘或决定是否量产</td>
+<td>试玩脚本、证据范围、尚不能判断的事项和下一轮单变量调整</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>slice_reviewer.toml</code></td>
+<td>独立质量审查 · High</td>
+<td>跨模块、多人裁决、重开、存档、重要合并或候选发布</td>
+<td>按严重度列位置、影响、复现和最小验证。无阻断也列未测项</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>performance_engineer.toml</code></td>
+<td>性能诊断 · High</td>
+<td>设备卡顿、网络拥塞、内存或资源预算超标</td>
+<td>一项优先实验、预期收益、回退条件和复测口径</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>build_engineer.toml</code></td>
+<td>构建与发布检查 · Medium</td>
+<td>出试玩包、跨平台验证或候选版审查</td>
+<td>构建检查表、阻断项和回退建议，不执行上传或发布</td>
+<td>只读</td>
+</tr>
+<tr>
+<td><code>.codex/agents/<wbr>report_editor.toml</code></td>
+<td>交接与汇报整理 · Light</td>
+<td>多张卡需要压缩成简报或交接摘要</td>
+<td>可粘贴的增量草稿、冲突项和待决策编号，禁止写入正式记录</td>
+<td>只读</td>
+</tr>
+</tbody></table></div>
+<p><strong>档位与使用</strong>　发行包沿用当前环境可用的模型，不固定模型名称。Light、Medium、High、Extra High 分别对应 low、medium、high、xhigh。未指定岗位的子任务默认 Medium，同一会话的项目配置上限为 3 个子线程。主会话选择 Ultra 时，岗位仍有各自的设定。实际加载取决于客户端、模型可用性及权限。变更岗位时连同 Team 和本表复核。</p>
+<p><strong>节约上下文</strong>　调查只给一个问题和相关位置。测试传命令和验收条件。建模先发尺寸、轴向、三角面预算、标杆和固定机位，先验一件。从低成本预览开始，连续两次没有改善时带证据返回。模型本体、整段日志和全部历史留在文件中，交接只携带差异和定位。</p>
+<h2 id="ch06"><a href="#ch06"><span>06</span>开发中按需增加的 21 类记录</a></h2>
+<p><strong>联动时另有两类 JSON 单据。</strong> 首次委托或认领生成 <code>Docs/Art/Requests/&lt;单号&gt;.json</code>，在游戏验证成功后生成 <code>Docs/Art/Receipts/&lt;单号&gt;.json</code>。两者是证据附件，按一单一份保存，不列入 23 类项目记录，不进入 <code>Also</code>。独立项目不需要空文件。字段和保管方式见第 9.4 节。</p>
+<h3 id="s6-1"><a href="#s6-1"><span>6.1</span>识别一份新记录</a></h3>
+<p><code>PROJECT.md</code> 和 <code>brief/brief.json</code> 在空白模板中已经存在。另有 21 类记录在 <code>Docs/</code> 下按工作需要建立，包括任务、决定和 19 种专业资料。两者合计是工具支持的 23 类记录。项目可能只用其中几类，也可能有几十张任务而只有一两条正式决定。</p>
+<p><strong>如何读表</strong>　不带 <code>{id}</code> 的路径通常整项目复用一份。带 <code>{id}</code> 的路径按对象、试验、批次或版本区分。实际文件名替换占位符，例如 <code>Docs/Handoffs/T3.md</code>。表内的短名用于工具和交接定位，制作人直接描述需求即可。</p>
+<p><strong>谁负责</strong>　由主 Agent 读取适用资料、建立或继续原件、登记到索引、根据事实填写和更新。各岗位只提供所需内容，制作人核对取舍、体验、风险和授权。专业页注明适用版本和更新日期，T 与 D 保留状态、来源与过程。字段和排除项详见<a href="Reference.html">第三册第 3 章</a>。</p>
+<h3 id="s6-2"><a href="#s6-2"><span>6.2</span>贯穿项目的两类记录</a></h3>
+<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>示例</th>
+<th>首次出现与更新规则</th>
+<th>制作人可据此确认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Docs/Handoffs/{id}.md</code> <a href="Reference.html#s3-3" class="spec">字段 ↗</a></td>
+<td><code>T3</code></td>
+<td>工作能独立暂停、复验或派工时开一张。写目标、反例、负责人与保留路径、版本、改动、实测、失败和恢复。重试及受阻沿用原件</td>
+<td>交接能否继续，任务实际做了多少，何处必须停</td>
+</tr>
+<tr>
+<td><code>Docs/Decisions/{id}.md</code> <a href="Reference.html#s3-4" class="spec">字段 ↗</a></td>
+<td><code>D01</code></td>
+<td>重大取舍或专项授权时建立。记录选项、理由、影响、来源、版本、范围和复查条件。提案、确认或否决沿用同号，完整替代保留旧链</td>
+<td>谁在何种依据下批准了什么，何时失效，是否仍有额度</td>
+</tr>
+</tbody></table></div>
+<h3 id="s6-3"><a href="#s6-3"><span>6.3</span>设计与生产的八类主要资料</a></h3>
+<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>示例</th>
+<th>何时建立和更新</th>
+<th>主要内容与判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Docs/Design/GDD.md</code> <a href="Reference.html#s3-6" class="spec">字段 ↗</a></td>
+<td><code>gdd</code></td>
+<td>01 能描述一轮时建立，方向改变时修订，02 轻量复用</td>
+<td>玩家选择、成本、循环、结果、保留与排除、最小实验。技术日志另放</td>
+</tr>
+<tr>
+<td><code>Docs/Design/Systems.md</code> <a href="Reference.html#s3-7" class="spec">字段 ↗</a></td>
+<td><code>map</code></td>
+<td>标准 02 或系统开始共享状态时建立。依赖、顺序、权属变化时改</td>
+<td>系统之间谁影响谁，先实现什么。具体公式归规则页</td>
+</tr>
+<tr>
+<td><code>Docs/Technical/Architecture.md</code> <a href="Reference.html#s3-8" class="spec">字段 ↗</a></td>
+<td><code>arch</code></td>
+<td>标准 03 或出现跨模块高返工风险时建立。技术边界或依赖变更时改</td>
+<td>操作流、状态唯一写入者、接口、恢复和验证办法。无需枚举所有类</td>
+</tr>
+<tr>
+<td><code>Docs/Development/Playtests/{id}.md</code> <a href="Reference.html#s3-9" class="spec">字段 ↗</a></td>
+<td><code>play/P1</code></td>
+<td>04 或后续独立试玩时建立。相同对象补测保留条件，独立版本另编号</td>
+<td>谁在什么条件下做了什么，观察与解释分开。机器人不计入真人</td>
+</tr>
+<tr>
+<td><code>Docs/Development/Roadmap.md</code> <a href="Reference.html#s3-10" class="spec">字段 ↗</a></td>
+<td><code>roadmap</code></td>
+<td>标准 04 需有。范围、顺序、依赖或删减改变时更新</td>
+<td>可玩里程碑、最近两项、依赖和可删顺序。个人日程另管</td>
+</tr>
+<tr>
+<td><code>Docs/Development/Slices/{id}.md</code> <a href="Reference.html#s3-11" class="spec">字段 ↗</a></td>
+<td><code>slice/S1</code></td>
+<td>04 需核实代表性样件或计划量产时建立。更换样件基线保留旧版</td>
+<td>品质、成本、实机表现、返工与复用条件。切片成功还需批准批量</td>
+</tr>
+<tr>
+<td><code>Docs/Development/Polish/{id}.md</code> <a href="Reference.html#s3-12" class="spec">字段 ↗</a></td>
+<td><code>polish/F1</code></td>
+<td>标准 06 或需多项冻结、删减时建立。逐项决定与复测后更新</td>
+<td>必留与建议删减、风险、性能和完整路径结果。新增玩法另行处理</td>
+</tr>
+<tr>
+<td><code>Docs/Release/{id}.md</code> <a href="Reference.html#s3-13" class="spec">字段 ↗</a></td>
+<td><code>release/RC1</code></td>
+<td>07 每个候选一份。交付与回退按事实追加，构建内容变化换编号</td>
+<td>包、源码、校验值、复验、兼容、恢复、各渠道许可与实际回执</td>
+</tr>
+</tbody></table></div>
+<h3 id="s6-4"><a href="#s6-4"><span>6.4</span>由风险触发的十一类专业资料</a></h3>
+<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>示例</th>
+<th>首次出现与更新规则</th>
+<th>可据此检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Docs/Technical/Experiments/{id}.md</code> <a href="Reference.html#s3-14" class="spec">字段 ↗</a></td>
+<td><code>trial/X1</code></td>
+<td>需要独立复现实验时建。改变一个变量补一轮，换假设另建</td>
+<td>预设阈值、控制变量、结果和结论边界</td>
+</tr>
+<tr>
+<td><code>Docs/Design/Systems/{id}.md</code> <a href="Reference.html#s3-15" class="spec">字段 ↗</a></td>
+<td><code>system/scoring</code></td>
+<td>规则被多处复用、影响胜负或有复杂边界时建。修订同一规则页</td>
+<td>输入、公式、单位、例外、可复算样例和反例</td>
+</tr>
+<tr>
+<td><code>Docs/Technical/Multiplayer.md</code> <a href="Reference.html#s3-16" class="spec">字段 ↗</a></td>
+<td><code>multi</code></td>
+<td>多人状态出现时建，04 切片或扩量、05 起须有。角色、协议或异常处理变化时更新</td>
+<td>输入归属、权威状态、离开、重连或重复提交。真人观察另记</td>
+</tr>
+<tr>
+<td><code>Docs/Art/ArtBible.md</code> <a href="Reference.html#s3-17" class="spec">字段 ↗</a></td>
+<td><code>art</code></td>
+<td>首次约定风格或样件标准时建。机位、管线、风格约束变化时更新</td>
+<td>正反例、比例、可读性、预算、实机验样办法</td>
+</tr>
+<tr>
+<td><code>Docs/Art/Assets.md</code> <a href="Reference.html#s3-18" class="spec">字段 ↗</a></td>
+<td><code>assets</code></td>
+<td>素材涉及来源、授权、交付或替换时建。导入和改版逐件登记</td>
+<td>源稿与导出位置、许可、版本、GUID、接入状态和成本</td>
+</tr>
+<tr>
+<td><code>Docs/Design/Interaction.md</code> <a href="Reference.html#s3-19" class="spec">字段 ↗</a></td>
+<td><code>ux</code></td>
+<td>多种输入、焦点、导航、辅助操作或错误反馈需统一时建。交互改变时改</td>
+<td>怎么进退、断开后怎样恢复、不同屏幕如何验证</td>
+</tr>
+<tr>
+<td><code>Docs/Technical/Save.md</code> <a href="Reference.html#s3-20" class="spec">字段 ↗</a></td>
+<td><code>save</code></td>
+<td>开始保存持久数据或出现兼容风险时建。结构、版本或迁移策略改变时改</td>
+<td>字段、版本、升级、坏档、备份与恢复用例</td>
+</tr>
+<tr>
+<td><code>Docs/Design/Content/{id}.md</code> <a href="Reference.html#s3-21" class="spec">字段 ↗</a></td>
+<td><code>content/room</code></td>
+<td>关卡、房间或可重复内容有独立制作要求时建。按对象修订</td>
+<td>教学目的、布局约束、变化范围和回归入口</td>
+</tr>
+<tr>
+<td><code>Docs/Development/KnownIssues.md</code> <a href="Reference.html#s3-22" class="spec">字段 ↗</a></td>
+<td><code>issues</code></td>
+<td>缺陷跨任务或延期时建。复现、修复、复测、关闭时更新</td>
+<td>严重度、受影响版本、复现、负责人、遗留影响和复查条件</td>
+</tr>
+<tr>
+<td><code>Docs/Development/Verification/{id}.md</code> <a href="Reference.html#s3-23" class="spec">字段 ↗</a></td>
+<td><code>qa/Q1</code></td>
+<td>涉及多设备、平台、输入或环境组合，单张 T 无法清楚表达时建</td>
+<td>各版本与环境的通过、失败、跳过、证据和空白项</td>
+</tr>
+<tr>
+<td><code>Docs/Release/Distribution.md</code> <a href="Reference.html#s3-24" class="spec">字段 ↗</a></td>
+<td><code>delivery</code></td>
+<td>选定渠道、外部服务、数据处理或运营要求时提前建。渠道和条件变化时更新</td>
+<td>平台约束、支持、授权和验证清单。每个候选的实绩仍归 release</td>
+</tr>
+</tbody></table></div>
+<h3 id="s6-5"><a href="#s6-5"><span>6.5</span>目录会如何增长</a></h3>
+<p><strong>单人短局示例</strong>　第一次设计后只有 GDD。技术准备复用索引。原型、生产与打磨各有一张任务。内部归档加一份候选记录。没有需要追溯的重大取舍时，可以始终没有 Decisions 目录。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">Docs/
+  Design/GDD.md
+  Handoffs/T4.md
+  Handoffs/T5.md
+  Handoffs/T6.md
+  Release/RC1.md
+</code></pre></div>
+<p><strong>标准多人示例</strong>　系统共享计分状态时建立 Systems 和 Architecture，识别多人状态后增加 Multiplayer。第一次独立试玩开 P1，代表段开 S1，近期生产顺序写进 Roadmap。第二次换位试玩开 P2，扩量许可放入 D02。新房间用 T6 交接，收敛用 F1，内部归档用 RC1。两份教学快照展示了其中两个时间点。</p>
+<p><strong>复用与保存</strong>　同一规则更新规则页。同一任务更新 T。同一提案解决时更新 D。跨版本实验保留原环境和结果。不能因任务结束就删除 T、失败样本或被替代的 D。旧记录保留但只按相关性读取，无需把全部历史装入新会话。</p>
+<h2 id="ch07"><a href="#ch07"><span>07</span>工程、资源与启动包中还会看到什么</a></h2>
+<h3 id="s7-1"><a href="#s7-1"><span>7.1</span>Unity 工程实际增加的内容</a></h3>
+<p><strong>从入口区分职责</strong>　Git 和 Codex 打开仓库根。Unity Hub 打开 <code>Game/</code>。<code>_Project</code> 是本模板建议的名称。已有工程按现状指定，主 Agent 核对路径后记录例外。下面是位置索引，按首次使用创建。没有内容的目录可以不存在。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">Game/
+├── Assets/
+│   ├── _Project/
+│   │   ├── Runtime/
+│   │   │   ├── Features/&lt;Feature&gt;/  功能代码、专属配置和预制体
+│   │   │   └── Shared/              多个实际功能共用的接口与实现
+│   │   ├── Scenes/                  入口、关卡和验证场景
+│   │   ├── Art/                     跨功能共用的已验收美术资源
+│   │   ├── Audio/                   共用声音
+│   │   ├── UI/                      共用控件、字体、图标
+│   │   ├── Editor/                  仅在编辑器运行的工具
+│   │   └── Tests/
+│   │       ├── EditMode/            规则与编辑器测试
+│   │       └── PlayMode/            运行和集成测试
+│   └── ThirdParty/                  可迁移的第三方资源
+├── Packages/                        依赖清单、锁文件和嵌入包
+└── ProjectSettings/                 共享工程设置
+</code></pre></div>
+<p><strong>实际分工</strong>　制作人确认变更范围与验收画面。主 Agent 指派可写路径并维护共享场景、预制体与工程设置。专业 Agent 在获准模块内工作。首次实验只需一个功能和一个验证场景时，就只建立相关目录。主 Agent 在简报里报告能否启动、测试是否被发现、剩余风险与下一项决定。</p>
+<p><strong>例外</strong>　包管理器依赖、插件指定路径、Unity 保留目录和已存在的项目结构均按真实要求处理。原稿留在独立工作室或仓库外层 <code>ArtSource/</code>，后者默认忽略且需要另行备份。游戏内仅放获准导入的运行资源。不要把压缩包、服务密钥或原始授权证明放入 Assets。</p>
+<p>下表是常见路径示例。实际文件由 Unity 版本、创建模板、已选包和游戏决定。它们不计入初始 53 个文件或 21 类项目记录。新工程默认位于 <code>Game/</code>，已有工程按实际根目录解释。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>路径或类型</th>
+<th>谁创建，为什么出现</th>
+<th>通常怎样管理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Game/Assets/</code> 下的 <code>*.cs</code>、<code>*.asmdef</code> 和测试</td>
+<td>开发者或获准 Agent 创建玩法、模块边界、测试</td>
+<td>作为源码提交。目录按工程约定组织，测试由主 Agent 在适用环境核实</td>
+</tr>
+<tr>
+<td><code>*.unity</code>、<code>*.prefab</code>、<code>*.asset</code></td>
+<td>场景、可复用对象、配置或数据资源</td>
+<td>与依赖和元数据一起保存。指定一位集成者，重新打开检验引用</td>
+</tr>
+<tr>
+<td><code>*.mat</code>、<code>*.shader</code>、<code>*.anim</code>、<code>*.controller</code>、模型、贴图和音频</td>
+<td>样件通过后接入的运行资源和表现文件</td>
+<td>记录来源、版本与预算，核对实际机位。大型二进制先确定可恢复的版本管理方式</td>
+</tr>
+<tr>
+<td><code>*.meta</code></td>
+<td>Unity 为 Assets 中的文件和目录生成的元数据，保存 GUID 和导入设置</td>
+<td>与对应资源一起提交、移动或恢复。单独删除可能破坏场景引用</td>
+</tr>
+<tr>
+<td><code>Game/Packages/manifest.json</code></td>
+<td>工程直接包依赖和相关配置</td>
+<td>审核变更后提交，避免夹带私密凭据</td>
+</tr>
+<tr>
+<td><code>Game/Packages/packages-lock.json</code></td>
+<td>包管理器解析后的依赖版本</td>
+<td>生成后通常随项目提交，复现依赖时一起核对</td>
+</tr>
+<tr>
+<td><code>Game/ProjectSettings/ProjectVersion.txt</code></td>
+<td>所用编辑器版本线索</td>
+<td>作为工程设置提交。接手时先读，升级前保留恢复点</td>
+</tr>
+<tr>
+<td><code>Game/ProjectSettings/</code> 其余项目设置及必要的内嵌包</td>
+<td>输入、物理、渲染、平台等项目行为</td>
+<td>审阅必要改动后提交。避免各岗位同时修改全局设置</td>
+</tr>
+<tr>
+<td><code>Game/Library/</code>、<code>Temp/</code>、<code>Obj/</code>、<code>Logs/</code>、<code>UserSettings/</code></td>
+<td>本机缓存、中间文件、日志和个人设置</td>
+<td>默认忽略。需保留的日志摘取有效证据并单独保存</td>
+</tr>
+<tr>
+<td><code>Game/Build/</code>、<code>Game/Builds/</code>、<code>MemoryCaptures/</code>、<code>Recordings/</code></td>
+<td>导出的构建、分析快照或录像</td>
+<td>默认忽略。被引用的包和报告应另有受控归档及定位</td>
+</tr>
+<tr>
+<td><code>*.csproj</code>、<code>*.sln</code>、<code>*.slnx</code>、<code>.vs/</code>、<code>.idea/</code></td>
+<td>本地开发环境生成的工程和用户状态</td>
+<td>默认忽略。共享配置按项目实际需要另行审定</td>
+</tr>
+</tbody></table></div>
+<h3 id="s7-2"><a href="#s7-2"><span>7.2</span>仓库之外的交付物与本地数据</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>路径或类型</th>
+<th>为什么出现</th>
+<th>制作人需要确认什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.git/</code> 或工作树中的 <code>.git</code> 文件</td>
+<td>克隆、初始化或建立工作树后由 Git 管理</td>
+<td>离线包不包含它。不要在 Game 内重复初始化或拿别的项目的历史覆盖</td>
+</tr>
+<tr>
+<td><code>ArtSource/</code></td>
+<td>可选的模型、贴图、动画源稿和候选导出区</td>
+<td>模板默认忽略根目录下此路径。指定独立素材库或其他受控备份，记录源稿版本</td>
+</tr>
+<tr>
+<td><code>Artifacts/</code></td>
+<td>可选的包、日志、测试结果、验证截图和录像</td>
+<td>默认忽略。重要证据需另行保存，不能只留一个同事打不开的本机路径</td>
+</tr>
+<tr>
+<td><code>.local/</code></td>
+<td>本机工具和私人工作资料</td>
+<td>默认忽略。影响复现的非机密参数写明，私密值独立管理</td>
+</tr>
+<tr>
+<td><code>.env</code>、<code>.env.*</code>、签名密钥、证书、<code>.codex/auth.json</code>、<code>.codex/sessions/</code></td>
+<td>外部服务、签名或客户端可能使用的本地资料</td>
+<td>常见类型已忽略。<code>.env.example</code> 是例外，只放空值或假值。提交前仍要查实际差异</td>
+</tr>
+<tr>
+<td><code>*.studio-*-*</code></td>
+<td>本地工具替换文件时暂存新内容</td>
+<td>正常写完即消失。出现残留时先核对并发写入和原文件，避免盲目覆盖</td>
+</tr>
+<tr>
+<td>额外的 <code>AGENTS.md</code>、构建配置、CI 流程或第三方插件</td>
+<td>团队需要局部约束、自动构建或外部能力时人工配置</td>
+<td>非默认内容。先审阅作用范围、费用、数据传输和运行权限</td>
+</tr>
+</tbody></table></div>
+<p><strong>独立美术项目</strong>　可以单独保存大型源稿。游戏侧先给出资产编号、用途、单位、轴向、枢轴、机位、材质与性能预算。素材侧返回可编辑源稿、候选导出、预览、来源和成本。主 Agent 在 Unity 中集成并核实引用，制作人按实际镜头验样，再决定是否量产。资源台账同时记录源稿版本和游戏中使用的版本。</p>
+<p><strong>备份判断</strong>　能够重新生成的缓存可排除。无法重新制作的源稿、已验收包、证据和必要依赖必须有明确位置、版本与恢复人。忽略规则只改变 Git 的默认收集方式，不能提供备份。模板没有默认启用外部存储、Git LFS 或自动构建服务。</p>
+<h3 id="s7-3"><a href="#s7-3"><span>7.3</span>仅离线启动包附带的材料</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>用途</th>
+<th>是否带入新游戏</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>外层 <code>LICENSE</code>、<code>THIRD_PARTY_NOTICES.md</code></td>
+<td>说明本包和教学内容适用的许可和第三方范围</td>
+<td>与 <code>project/</code> 内副本一致。重新分发时保留适用声明</td>
+</tr>
+<tr>
+<td>最外层 <code>README.md</code></td>
+<td>说明压缩包结构与使用入口</td>
+<td>留在包外层</td>
+</tr>
+<tr>
+<td><code>project/</code></td>
+<td>与 GitHub 模板同一版的完整内容，含本手册和空白简报</td>
+<td>仅复制此目录内的全部文件和目录</td>
+</tr>
+<tr>
+<td><code>examples/README.md</code></td>
+<td>两个虚构时间点的背景及注意事项</td>
+<td>仅教学</td>
+</tr>
+<tr>
+<td><code>examples/Multiplayer.html</code> 和 <code>examples/Multiplayer.json</code></td>
+<td>预制作简报及生成它的示例输入</td>
+<td>打开 HTML 即可，JSON 用于对照</td>
+</tr>
+<tr>
+<td><code>examples/PROJECT.md</code> 和 <code>examples/Docs/</code></td>
+<td>预制作时的项目索引及各份原始资料</td>
+<td>需要追溯示例时按第 6 章查</td>
+</tr>
+<tr>
+<td><code>examples/Delivery/Delivery.html</code> 和 <code>examples/Delivery/Delivery.json</code></td>
+<td>内部交付简报及生成它的示例输入</td>
+<td>与第一份比较审批和实测的变化</td>
+</tr>
+<tr>
+<td><code>examples/Delivery/PROJECT.md</code> 和 <code>examples/Delivery/Docs/</code></td>
+<td>内部交付时的项目索引与累积资料，包括后续试玩、样件、扩量、打磨与候选</td>
+<td>仅教学。文件与正式项目同名，严禁覆盖游戏记录</td>
+</tr>
+</tbody></table></div>
+<h3 id="s7-4"><a href="#s7-4"><span>7.4</span>两份教学快照的文件对照</a></h3>
+<p>第一份的记录位于 <code>examples/Docs/</code>，第二份位于 <code>examples/Delivery/Docs/</code>。沿用同一文件名时，两个目录分别保存当时状态。对照时先看各自的 <code>PROJECT.md</code>，再找下表中的文件。以下均为示例，不代表模板预先确定了游戏内容。</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件名</th>
+<th>示例中记录的内容</th>
+<th>看简报时可回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GDD.md</code>、<code>Systems.md</code></td>
+<td>一人搬运、一人开闸的选择和系统依赖</td>
+<td>为何要安排两个真人换位</td>
+</tr>
+<tr>
+<td><code>X1.md</code></td>
+<td>直路 4 步加等待，绕路 7 步，比较等待 0 步与 5 步</td>
+<td>两种时序能否改变路线选择</td>
+</tr>
+<tr>
+<td><code>Architecture.md</code>、<code>Multiplayer.md</code></td>
+<td>交付由谁裁决，各端看见什么，换局后如何处理旧消息</td>
+<td>为什么单看一端的动画无法判断结算是否正确</td>
+</tr>
+<tr>
+<td><code>Roadmap.md</code>、<code>D00.md</code></td>
+<td>首轮只做一个房间，先测角色分工</td>
+<td>为什么没有直接做第二张地图</td>
+</tr>
+<tr>
+<td><code>ArtBible.md</code>、后加入的 <code>Assets.md</code></td>
+<td>电池的轮廓、机位、面数限制，以及 A1 样件的来源与用途</td>
+<td>成品怎样验样，允许用到哪里</td>
+</tr>
+<tr>
+<td><code>P1.md</code>、<code>T3.md</code>、<code>S1.md</code></td>
+<td>分控循环、重复计分技术验证和 V0.5 单房样件</td>
+<td>技术正确后仍缺哪类体验证据</td>
+</tr>
+<tr>
+<td><code>D01.md</code></td>
+<td>从等待选择到确定优先验证双人分工</td>
+<td>下一次试玩要回答哪个问题</td>
+</tr>
+<tr>
+<td><code>P2.md</code>、<code>S2.md</code></td>
+<td>V0.5b 两名真人换位两局及代表段复核</td>
+<td>允许有限扩量之前增加了哪些依据</td>
+</tr>
+<tr>
+<td><code>D02.md</code>、<code>T6.md</code></td>
+<td>只准新增一个布局，返工超过半小时即停。任务记录新旧布局回归</td>
+<td>本批投入是否越界，额度是否用完</td>
+</tr>
+<tr>
+<td><code>F1.md</code>、<code>RC1.md</code></td>
+<td>冻结两间房，候选包内部归档与恢复验证</td>
+<td>项目能否收尾，还有哪些外部动作没有获准</td>
+</tr>
+</tbody></table></div>
+<p><strong>一次追溯练习</strong>　从 RC1 的内部归档倒查 F1 的冻结范围、T6 的实际产量、D02 的数量限制、S2 的品质依据，再查 P2 的真人观察。任一环节若换了版本，需要说明衔接依据。旧的 S1 和 P1 仍可用来解释为什么最初没有扩大制作。</p>
+<h2 id="ch08"><a href="#ch08"><span>08</span>接手、改向与常见异常</a></h2>
+<h3 id="s8-1"><a href="#s8-1"><span>8.1</span>交接是否合格</a></h3>
+<p>无需逐页读历史。新会话应能从索引找到当前任务、规则、决定与证据，复述当前能玩到哪里、哪一次尝试失败、谁保留什么文件、哪些结论不能下、下一步怎样复验以及何时停下。以下指令用于抽查。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">只读接手。请对照实际工作区、项目索引、当前任务及必要证据。
+按本版可体验内容、已验证、已签收、未测、保留路径和下一项授权分别报告。
+指出记录与现场不一致的地方。如缺资料，列出最小恢复步骤，不修改文件。
+</code></pre></div>
+<p>如果报告与实际体验不符，先指出一条具体差异，要求主 Agent 核对版本和来源。允许修正后再更新原件、索引及简报。</p>
+<h3 id="s8-2"><a href="#s8-2"><span>8.2</span>何时停下排查</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>遇到的情况</th>
+<th>正常处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空白项目没有 Docs、Game 或决定记录</td>
+<td>正常。完成相应工作后才按需建立</td>
+</tr>
+<tr>
+<td>明明讨论了很多，简报没有变化</td>
+<td>确认是否仅咨询、只读或尚未获准写入。核对当前仓库、最后成功同步和浏览器刷新</td>
+</tr>
+<tr>
+<td>Agent 提示 Writing、索引被其他会话更新或出现临时文件</td>
+<td>暂停同一文件的并发编辑。核对归属、差异和真实进度，由原写入者保存现场。避免手动清空标记</td>
+</tr>
+<tr>
+<td>简报显示未评估，实际已经有人玩过</td>
+<td>核对构建、实际参与者、测试条件、证据定位和负责人评估。补原始信息后复核</td>
+</tr>
+<tr>
+<td>上次已签收，本版又要求复查</td>
+<td>检查是否换版、证据或决定已修改、曾退回更早阶段。旧版结论保留，按影响范围复验</td>
+</tr>
+<tr>
+<td>没有 Node、Unity、专业角色或必要设备</td>
+<td>能做的部分继续。缺 Node 时人工保留源记录并标出简报过期，缺 Unity 时不声称实机通过，缺专家时注明实际执行人</td>
+</tr>
+<tr>
+<td>想改变一个已确认的核心玩法</td>
+<td>给出现有与期望行为各一个例子。主 Agent 找出受影响的规则、实现、资产、用例与授权，先保留可恢复版本</td>
+</tr>
+<tr>
+<td>看到模板仓库更新</td>
+<td>已创建的游戏保持原状。先在副本比较通用文件，保留真实进度、签收和本地改动</td>
+</tr>
+</tbody></table></div>
+<h3 id="s8-3"><a href="#s8-3"><span>8.3</span>怎样判断一轮工作已经交付</a></h3>
+<ul>
+<li>版本和验证入口明确，无法运行时列出原因。</li>
+<li>制作人能看出本次实际变化、失败、未测和历史差异。</li>
+<li>重要决定附来源、影响和范围，待决定事项写明需要回答什么。</li>
+<li>下一个会话能恢复现场并知道停止条件。</li>
+<li>下一项投入、外部动作和发布许可都有独立边界。没有授权时停在本次交付。</li>
+</ul>
+<h2 id="ch09"><a href="#ch09"><span>09</span>与 Art Studio 协作</a></h2>
+<h3 id="s9-1"><a href="#s9-1"><span>9.1</span>两个项目怎样摆放</a></h3>
+<p>游戏和工作室各自用 Codex 打开一个项目。每个游戏一个根目录，多个游戏共用同一套工作室。游戏里的 <code>Studio/</code> 只是项目工具目录。工作室使用现有的 GameAssets 项目。无需为模型、贴图和技术美术分别开仓库。日常制作技能留在工作室项目内。</p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">工作目录/
+  Games/Forest/      游戏甲，主会话管理玩法、委托和接入
+  Games/Harbor/      游戏乙，有独立的记录与资产版本
+  GameAssets/        共享工作室，管理源稿、制作与交付
+</code></pre></div>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>使用方式</th>
+<th>实际操作</th>
+<th>是否需要绑定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独立游戏</td>
+<td>直接做设计、灰盒和程序。需要时在游戏内完成美术</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>独立工作室</td>
+<td>在工作室项目整理、制作、验证和登记通用资源</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>偶尔委托一件</td>
+<td>游戏写一份需求，让工作室按该文件接收。接入后也按单份文件回填</td>
+<td>不需要长期绑定，双方仍需能访问交接文件</td>
+</tr>
+<tr>
+<td>长期协作</td>
+<td>在游戏里按第 1.5 节绑定一次。之后通过单号交接</td>
+<td>每个游戏指定一个主副本</td>
+</tr>
+</tbody></table></div>
+<p><strong>工作方式可以改变。</strong> 今天用占位物，不影响明天委托正式资源。暂停联动期间，已经正确导入的游戏内容可继续使用。任何运行时依赖工作室绝对路径的资源都应在交付前修正。</p>
+<p><strong>在工作室换工具</strong>　打开工作室的 <code>Dashboard/Flow.html</code>。只想看一次方案就选“仅本单”，希望一款游戏持续使用就选“指定游戏”。调整单个环节后复制指令到工作室会话。只更改未来的选择，已有订单保留开工时的工具。Hunyuan3D 和 Tripo 都是可选项。未安装工作室时整个步骤都可跳过。</p>
+<h3 id="s9-2"><a href="#s9-2"><span>9.2</span>第一次完整委托</a></h3>
+<p>以下示例假设游戏代号为 <code>Forest</code>。实际使用时沿用 Agent 返回的代号与单号。每段指令对应不同时间点。工作室与游戏通过本地文件交换信息。切换项目后，通常只需给出单号和本轮目标，无需复述设计。</p>
+<p><strong>第一步　在游戏主会话说明需求</strong></p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">为当前任务委托一个箱子样件。斜俯视下要能分辨是否开启。
+请读取已确认的机位和预算，补齐验收条件后只发一单给 Art Studio。
+工作室先评估现有资源，暂不制作、不外传、不付费。给我单号和转交用的一句话。
+</code></pre></div>
+<p>游戏主 Agent 核实当前任务、代号与规格，缺少关键事实时只提影响结果的问题。它负责创建需求单、把单号写入任务并更新美术区域。假设返回 <code>Forest-A001</code>。此时文件在游戏中，尚需工作室接收。</p>
+<p><strong>第二步　切到 Art Studio 会话收单</strong></p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">核对并接收 Forest-A001，只处理这一单。先查可复用版本和许可，
+给出一条推荐路线、样品成本和风险。到评估为止。
+</code></pre></div>
+<p>工作室主 Agent 检查收件箱，按授权范围接收，核对是否已有同号记录。若有别的游戏待处理，本次只接收对应文件。工作室给出方案后，制作人确定是否制作及允许的投入。后续审样、返工和交付沿用该单号。上传、付费和扩大制作量分别按实际授权执行。</p>
+<p><strong>第三步　交付后回到游戏会话</strong></p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">检查 Forest-A001 的交付范围、来源和内容。确认可回退后，只在测试场景接入获准文件。
+用实际机位检查辨认、尺寸、材质和引用。通过后记录回执，失败就保留问题。
+在简报里给出查看入口和我需要判断的那一项。不要批量替换。
+</code></pre></div>
+<p>游戏主 Agent 先核对原单和交付，再验证实际导入结果。若尚未交付、无权导入、编辑器不可用或测试失败，任务保持待处理，并明确缺少哪项证据。制作人看实际画面后决定保留或返工。</p>
+<p><strong>第四步　回到工作室核销回执</strong></p>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">只核对并回填 Forest-A001 的接入回执，确认所用资源版本和实际接入构建，更新工作室看板。
+</code></pre></div>
+<p>工作室核验后保存接入记录。下次游戏主 Agent 继续该任务时核对结果并更新简报。工作室没有后台监听，打开简报不会触发同步。若工作室已在一次获准的同步中回填，主 Agent 只需核对现有结果。</p>
+<h3 id="s9-3"><a href="#s9-3"><span>9.3</span>从游戏简报判断下一步</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>看到的事实</th>
+<th>下一位负责人</th>
+<th>可以作出的判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需求只保存在游戏中</td>
+<td>工作室主 Agent</td>
+<td>待收单，尚未投入制作</td>
+</tr>
+<tr>
+<td>已收单或制作中</td>
+<td>工作室主 Agent</td>
+<td>看当前停止点、预算和阻断，等待明确的看样请求</td>
+</tr>
+<tr>
+<td>候选待审</td>
+<td>制作人或指定审核者</td>
+<td>比较约定的正反例，确认能否交付或只改一处</td>
+</tr>
+<tr>
+<td>已交付，游戏尚未验证</td>
+<td>游戏主 Agent</td>
+<td>先核对许可、导入范围和测试入口</td>
+</tr>
+<tr>
+<td>游戏实测通过，回执待收</td>
+<td>工作室主 Agent</td>
+<td>实测结果已保存，跨项目使用记录尚未核销</td>
+</tr>
+<tr>
+<td>工作室已登记接入</td>
+<td>游戏主 Agent 与制作人</td>
+<td>技术记录齐备。依据具体构建决定体验签收与后续投入</td>
+</tr>
+</tbody></table></div>
+<p><strong>简报示例</strong>　“美术 · Forest-A001 · B12。测试场景已接入，近景开合可辨，远景遮挡未测。游戏主 Agent 负责补测。请在 B12 仓库入口看两种距离，预计 5 分钟。”外部等待和本人投入分开记录。只有需要本人判断时才列出选择，详细制作过程保留在工作室。</p>
+<h3 id="s9-4"><a href="#s9-4"><span>9.4</span>开发中增添的文件</a></h3>
+<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>文件所在位置</th>
+<th>由谁建立</th>
+<th>保留哪些信息</th>
+<th>无需放入的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>游戏 <code>Docs/Art/ArtBible.md</code></td>
+<td>游戏主 Agent，首次确定可复用的风格或样件标准时</td>
+<td>机位、正反例、尺寸和验样办法</td>
+<td>整个生产日志</td>
+</tr>
+<tr>
+<td>游戏 <code>Docs/Art/Assets.md</code></td>
+<td>游戏主 Agent，首次涉及保留、替换或许可时</td>
+<td>来源、用途、授权依据位置、版本、导入路径、GUID、成本和回退</td>
+<td>账号信息、私有授权原件</td>
+</tr>
+<tr>
+<td>游戏 <code>Docs/Art/Requests/&lt;单号&gt;.json</code></td>
+<td>发单时由游戏生成，或按工作室原单认领</td>
+<td>代号、单号、标题、目标、运行条件、验收标准、预算、停止点</td>
+<td>素材大文件、访问密钥、未经确认的许可</td>
+</tr>
+<tr>
+<td>游戏 <code>Docs/Art/Receipts/&lt;单号&gt;.json</code></td>
+<td>游戏验证成功后由工具生成</td>
+<td>构建、核验者、实测结果、交付指纹、实际文件与来源映射</td>
+<td>伪造通过、未执行测试、主观签收</td>
+</tr>
+<tr>
+<td>工作室 <code>Production/Sources/</code> 与 <code>Disconnected/</code></td>
+<td>明确连接或断开时</td>
+<td>本机游戏目录绑定及归档</td>
+<td>不复制到游戏仓库</td>
+</tr>
+<tr>
+<td>工作室 <code>Production/Jobs/</code>、<code>Rights/</code>、<code>Deliveries/</code></td>
+<td>工作室按真实进展维护</td>
+<td>工单、权限依据、交付快照和已核验的回执</td>
+<td>不复制整套工作室到游戏</td>
+</tr>
+</tbody></table></div>
+<p>游戏侧两份 Markdown 已在第 6 章说明。两类 JSON 为只增的附件。发布新要求时另开单并关联旧单。普通收发沿用同一个任务，不为每件模型建立正式决定。按仓库可见性审查游戏侧附件后再纳入版本管理。未获准披露的材料仅保留受控引用。</p>
+<h3 id="s9-5"><a href="#s9-5"><span>9.5</span>独立、暂停、断开和换机</a></h3>
+<ul>
+<li><strong>一次性交接</strong>　未绑定也可交付一份指定的需求文件。若工作室先建立订单，游戏主 Agent 核对项目和任务后认领相同原单。游戏保留原单和回执的实际位置，工作室核对时需要读取导入结果。完全没有工作室时走游戏内验收与台账流程。</li>
+<li><strong>暂时不用</strong>　不再发新单即可。绑定仍有效，后续工作室同步可能处理已存在的单据。若需停止后续扫描，明确断开。</li>
+<li><strong>断开</strong>　在原游戏主目录发送以下指令。工作室需要可访问，断开只归档该游戏的本机绑定，不取消旧工单，不删除资源、许可和回执。</li>
+</ul>
+<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">核对当前游戏代号与尚未处理的订单。只断开本游戏的 Art Studio 绑定并验证结果。
+保留全部任务、交付和使用记录。不要处理其他游戏。
+</code></pre></div>
+<ul>
+<li><strong>更换目录或电脑</strong>　能访问原副本时先断开。工作室换机需按其手册另行迁移素材与历史。恢复游戏仓库和工作室后，在新的主副本沿用原代号核对并绑定，先查未处理的单号。原目录丢失时由工作室负责人保留旧绑定备份后核实归属，避免直接覆盖。</li>
+<li><strong>已有游戏升级</strong>　GitHub 模板变更不会写入旧游戏。在副本比较第 5.2 节四个接驳文件和相应项目规则，保留真实记录、设置与本地改动。细节见<a href="Reference.html">第三册第 5 章</a>。</li>
+</ul>
+<p><strong>继续阅读</strong>　<a href="Methodology.html">第一册的制作方法与案例</a>　·　<a href="Reference.html">第三册的字段、命令和恢复方法</a>　·　<a href="Handbook.html">返回手册总览</a></p>
+<h3 id="s9-6"><a href="#s9-6"><span>9.6</span>解绑、证据和个人设置</a></h3>
+<ul>
+<li>继续使用其他游戏时，只在需要断开的游戏主副本运行 <code>python -B Studio/art_bridge.py disconnect Forest</code>，将 Forest 换为真实代号。再次检查 <code>status</code> 和工作室 <code>python -B Tools/workflow.py location</code> 中的绑定数量。只有所有来源都已断开并确认取消本机登记，才运行 <code>unregister</code>。有绑定时 V1.2 保留定位并返回 2。</li>
+<li>交接时使用 <code>inspect</code> 核对范围、警告和文件指纹。工作室原始记录仍在本机。未经允许不得把原始交付单、授权证明、签收文本或本机看板带入游戏仓库。若只需数量，工作室运行 <code>python -B Tools/art_studio.py summary</code>，复核后再分享。</li>
+<li>先用 <code>python -B Tools/workflow.py plan prop --use shape=tripo</code> 预览工具选择。V1.2 在方案不可用时拒绝写入偏好。请核实所需工具或在获准后选择其他路线。仅调整工作流不会开工。</li>
+</ul>
+</article><footer><a href="#top" >↑ 回到顶部</a><a href="Handbook.html" >手册总览</a><a href="Template.md" >Markdown 原文</a></footer></main></div><script>'use strict'
+const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)]
+one('#print').onclick=()=>window.print()
+const show=one('#show'),toc=one('#toc'),results=one('#results'),search=one('#query'),clear=one('#clear'),count=one('#count')
+function menu(b){
+ toc.classList.toggle('open',b)
+ show.setAttribute('aria-expanded',String(b))
+ show.textContent=b?'收起目录':'展开目录'
+}
+show.onclick=()=>menu(!toc.classList.contains('open'))
+for(const t of many('article table')){
+ const head=[...t.querySelectorAll('th')].map(cell=>cell.textContent)
+ for(const r of t.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.setAttribute('data-col',head[i]||''))
+}
+let current='导读'
+const rows=many('article h2,article h3,article>p,article tr,article li,article pre').map((el,j)=>{
+ if(el.tagName==='H2'||el.tagName==='H3')current=el.querySelector('span').textContent+'　'+el.querySelector('a').lastChild.textContent
+ if(!el.id)el.id='hit-'+j
+ const s=(el.tagName==='TR'?[...el.cells].map(x=>x.textContent).join(' · '):el.textContent).replace(/\s+/g,' ').trim()
+ return {id:el.id,el,section:current,s,lower:s.toLowerCase()}
+})
+function mark(el){
+ const prev=one('.found');if(prev)prev.classList.remove('found')
+ el.classList.add('found')
+ setTimeout(()=>el.classList.remove('found'),4500)
+}
+function find(){
+ const val=search.value.trim().toLowerCase(),terms=val.split(/\s+/)
+ clear.hidden=!val;toc.hidden=!!val;results.hidden=!val;results.replaceChildren()
+ if(!val){count.textContent='本册目录';return}
+ const hits=rows.filter(r=>terms.every(t=>r.lower.includes(t)))
+ count.textContent=hits.length?'找到 '+hits.length+' 处':'未找到。试用文件名或短关键词'
+ for(const r of hits){
+  const i=Math.max(0,r.lower.indexOf(terms[0])-14)
+  const a=document.createElement('a'),b=document.createElement('b')
+  a.href='#'+r.id;b.textContent=r.section;a.append(b)
+  const txt=r.s.slice(i,i+89),j=txt.toLowerCase().indexOf(terms[0])
+  if(j>=0){
+   const m=document.createElement('mark');m.textContent=txt.slice(j,j+terms[0].length)
+   a.append((i?'…':'')+txt.slice(0,j),m,txt.slice(j+terms[0].length)+(r.s.length>i+89?'…':''))
+  }else a.append(txt)
+  a.onclick=()=>{
+   mark(r.el)
+   if(matchMedia('(max-width:850px)').matches){search.value='';find();menu(false);search.blur()}
+  }
+  results.append(a)
+ }
+}
+search.oninput=find
+clear.onclick=()=>{search.value='';find();search.focus()}
+search.onkeydown=e=>{
+ if(e.key==='Escape')clear.click()
+ if(e.key==='Enter'&&results.firstChild)results.firstChild.click()
+}
+const headings=many('article h2, article h3')
+const entries=many('#toc a')
+let active=-1,waiting=false
+function sync(){
+ let n=0
+ for(let i=0;i<headings.length;i++){if(headings[i].getBoundingClientRect().top>123)break;n=i}
+ if(active>=0&&n!==active)entries[active].classList.remove('active')
+ if(active!==n){
+  active=n;const a=entries[active];a.classList.add('active')
+  if(!toc.hidden&&toc.clientHeight>1&&window.innerWidth>850){
+   const box=toc.getBoundingClientRect(),item=a.getBoundingClientRect()
+   if(item.bottom>box.bottom-12||item.top<box.top+8)toc.scrollTop+=(item.top-box.top)-box.height/3
+  }
+ }
+ waiting=false
+}
+addEventListener('scroll',()=>{if(!waiting){waiting=true;requestAnimationFrame(sync)}},{passive:true});sync()
+for(const link of entries)link.addEventListener('click',()=>menu(false))
+for(const button of many('.copy')){
+ button.addEventListener('click',async()=>{
+  const node=button.nextElementSibling
+  try{await navigator.clipboard.writeText(node.textContent.trim());button.textContent='已复制'}
+  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(node);button.textContent='已选中'}
+  setTimeout(()=>button.textContent='复制',2000)
+ })
+}
+</script></body></html>
