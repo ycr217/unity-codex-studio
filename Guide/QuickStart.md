@@ -36,10 +36,11 @@ Experiments                  Optional section
   Mechanics lab              Only if isolation helps
 ~~~
 
-**Example folders**　Keep your own layout if it works. Select the folder with AGENTS.md as the primary Codex folder. Once a Unity project exists, point Unity Hub to the actual editor root. Keep the studio outside game repositories and Assets folders.
+**Example folders**　Select the folder with AGENTS.md in Codex. Once a Unity project exists, point Unity Hub to the actual editor root. Keep the game and studio roots distinct. Neither may contain the other. Both `GameAssets/Forest/` and `Games/Forest/GameAssets/` will fail. The original template stays separate.
 
 ~~~text
 GameDev/
+  Templates/unity-codex-studio/
   Games/
     Forest/
       AGENTS.md
@@ -78,8 +79,40 @@ For a portable or custom installation, give the agent the folder and verify the 
 
 Start with the default effort or Medium. Try High for difficult architecture or debugging. There are presets for 19 game roles and 10 studio roles. Supported effort levels depend on the model and client. Finding files on disk cannot establish that the client loaded every role. No need to open a chat per role.
 
-Use a new chat for a distinct outcome. Chats may edit the same files. Assign separate paths to parallel work and keep one lead responsible for integration, handoffs and the brief. Record decisions before archiving chats. Check brief/Brief.html for the game and the refreshed Dashboard/Studio.html for the studio.
+## Hand a draft back to the lead
+
+The lead records the task, expected draft and exclusive path before the producer opens an independent chat. Check actual permissions. A chat name cannot load or relax a preset. Delegated `systems_designer` and `game_designer` are read-only and return text to the lead. Use the [paired prompts](../Team.md) and [Template Guide, 8.1](Template.md).
+
+At start and before delivery compare the task, decisions, actual source changes, authorization, path and Writing. Preserve existing drafts and other writers' markers. Report conflicts and pause affected writes. After checking the assignment, return this line with the actual date for the producer to relay.
+
+~~~text
+T4 / 02-01 · approved G1 / working M1 / prompt R1 · Discussion started, no submission · Expected Docs/Proposals/Economy-v0.1.md
+~~~
+
+Until the receipt arrives, show planned and awaiting confirmation. The lead verifies the receipt once and marks the same owner's row in progress. At delivery include the IDs, actual versions, path or text, confirmed facts, proposals, questions, checks and stop in the draft or response. If the details are in the file, forward only this message.
+
+~~~text
+Review T4 / 02-01 at Docs/Proposals/Economy-v0.1.md against the accepted baseline and current decisions. List conflicts and decisions for me. Stop at review.
+~~~
+
+The lead opens the original, reports missing or stale work, returns conflicts for revision, then integrates reviewed material within scope. Update the task, Current and brief. Producer sign-off is separate. No background chat access.
+
+## Read or refresh a board
+
+| Open locally | Who regenerates it |
+|---|---|
+| `brief/Brief.html` | Game lead updates records and `brief/brief.json`, runs `node Studio/memory.cjs finish` then `node Studio/memory.cjs check` and compares the index, JSON and page. |
+| `Dashboard/Studio.html` | Studio lead refreshes the overview from current studio records using the installed studio's dashboard procedure. |
+| `Dashboard/Flow.html` | Studio lead refreshes the workflow page after tool or route changes using the studio's own workflow guide. |
+
+Reloading shows the last HTML saved. A source edit alone cannot update a snapshot. For optional local navigation open [Boards](../Studio/Boards.html) from this checkout. Add trusted files one at a time. Label each game's brief, switch with the list, and use **Reselect file** after moving a page. The studio is optional. Close or reload Boards to forget the list.
+
+When the browser supplies a file handle, Boards checks only the visible selection every three seconds and redraws only changed HTML. In manual mode reselect after saving. V1.4 studio pages show a read-only overview from embedded JSON. Expand rows for details. Use the original trusted page for controls or unsupported formats. Boards runs no selected scripts, server, binding, sync, generation or project writes.
 
 ## Connect when needed
 
-Confirm the trusted studio and the actual game's primary checkout. Ask the agent to register the local studio, bind that one game, verify status and stop. Several games can share a studio. Decide separately on orders, spending, importing into Unity and acceptance.
+On Windows `node Studio/first-run.cjs` reports `pythonOnPath` only as a PATH hint. Check `bridgePython` for the launcher's candidate in priority order, `PROP_PYTHON`, bundled Python, then `python.exe`. After verifying its source, run `node Studio/first-run.cjs --check-python` for an isolated version check. `compatible` requires 3.11+. An alias or failed check stays `unverified`. Neither command checks the studio.
+
+Only for an authorized connection to a trusted studio, run `.\Studio\art.ps1 status` from the real game's primary checkout. Expect `available` before binding. With permission run `.\Studio\art.ps1 connect Forest` using the actual ID, then recheck `status` for `connected`, the expected ID and no new orders. Stop there. Leave the template unbound so future copies have their own identities.
+
+On a directory conflict, stop. Check both roots, the registration and any existing binding and orders. Back up both sides including ignored local data. Move only with approval, then check setup again in each new location and verify registration and status. Never move, replace a binding or issue an order automatically.

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Local boards · 本地看板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233930;background:#f2f6f4;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{display:flex;flex-direction:column;min-height:100vh;height:100dvh}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px clamp(14px,3vw,52px)}
+header{background:#123c36;color:white}header strong{font-size:18px;font-weight:600;margin-right:auto}
+button,select,input{font:inherit;padding:6px 12px;border:1px solid #afc9bf;border-radius:7px;background:white;color:#123c36;max-width:100%}
+select{flex:1;min-width:min(230px,100%)}input{width:14em}
+button,select{cursor:pointer}button:hover{background:#ddf2e8}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e99e39}
+#add{background:#bdf2d9;border-color:#bdf2d9;font-weight:650}#add:hover{background:white}
+#empty{margin:auto;width:min(92%,650px);padding:32px 0}h1{font-size:clamp(26px,4vw,38px);line-height:1.18;letter-spacing:-.03em}
+ul{padding:0;list-style:none}li{display:flex;flex-wrap:wrap;gap:4px 22px;padding:14px 0;border-bottom:1px solid #cbded6}
+code{min-width:14em;color:#11604d}iframe{flex:1;width:100%;border:0;border-block:1px solid #cbded6;background:white;min-height:350px}
+footer{font-size:13px;color:#465f55;justify-content:space-between}#status{font-weight:600}#status.error{color:#913312}
+#overview{flex:1;overflow:auto;overflow-wrap:anywhere;padding:0 clamp(14px,3vw,52px) 24px}
+#overview h1{font-size:24px;margin-bottom:6px}#overview h2{font-size:18px;color:#155d50}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.columns section{background:white;border:1px solid #cbded6;border-radius:12px;padding:0 18px 14px;align-self:start}
+details{border-top:1px solid #e4ece8;padding:10px 0}summary{cursor:pointer;font-weight:600}
+dl{margin:8px 0 0;padding-left:12px}dt{font:13px/1.6 monospace;color:#527066}dd{white-space:pre-wrap;margin:0 0 8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<header><strong data-zh="本地看板">Local boards</strong>
+<button id="lang">简体中文</button><button id="add" data-zh="＋ 添加看板">＋ Add board</button>
+<input type="file" accept=".html" id="file" hidden></header>
+<nav hidden>
+<select id="boards" aria-label="Select board / 选择看板"></select>
+<input id="label" maxlength="60" autocomplete="off" aria-label="Local label / 本页名称">
+<button id="replace" data-zh="重新选择文件">Reselect file</button>
+<button id="remove" data-zh="移出列表">Remove from list</button>
+</nav>
+<section id="empty">
+<h1 data-zh="把常看的快照放在一起">Keep your snapshots together</h1>
+<p data-zh="添加一份游戏简报即可开始。可逐份添加其他游戏和工作室页面，给同名看板取个便于识别的名字。关闭页面后清空列表。">Start with one game. Add other games or studio pages individually and label them here. Closing the page clears the list.</p>
+<ul>
+<li><code>brief/Brief.html</code><span data-zh="游戏进度与待决策项">Game progress and decisions</span></li>
+<li><code>Dashboard/Studio.html</code><span data-zh="工作室概览（可选）">Studio overview (optional)</span></li>
+<li><code>Dashboard/Flow.html</code><span data-zh="美术流程（可选）">Art workflow (optional)</span></li>
+</ul>
+<p data-zh="只选可信的本地 HTML。此页不连接工作室，不读取源记录，不生成看板。">Choose trusted local HTML only. This page never connects to a studio, reads source records or generates boards.</p>
+</section>
+<section id="overview" hidden></section>
+<iframe hidden title="Snapshot / 快照" sandbox="" referrerpolicy="no-referrer"></iframe>
+<footer><span id="status" role="status"></span><span data-zh="只读预览 · 交互功能请打开原文件 · 源记录更新后需由负责人重新生成 HTML">Read-only preview · Open the original for controls · Owners must regenerate HTML after source edits</span></footer>
+</main>
+<script>
+'use strict'
+const q=s=>document.querySelector(s)
+const frame=q('iframe'), overview=q('#overview'), list=q('#boards'), picker=q('#file'), statusLine=q('#status')
+let chinese=false, serial=0, current=null, fallbackTarget=null
+const entries=[]
+const say=(en,zh)=>chinese?zh:en
+function message(en,zh,error=false){
+  statusLine.textContent=say(en,zh)
+  statusLine.className=error?'error':''
+}
+function label(entry){return entry.name+' · '+entry.handle.name}
+// V1.4 studio pages build their interface in JavaScript. Accept exactly one
+// JSON declaration. Never evaluate scripts or interpolate data as HTML.
+function boardData(scripts,flow){
+  const lines=scripts.flatMap(source=>source.split(/\r?\n/)).filter(line=>/^\s*const\s+data\s*=/.test(line))
+  if(lines.length!==1)return null
+  const literal=lines[0].replace(/^\s*const\s+data\s*=\s*/,'')
+  if(!literal.startsWith('{'))return null
+  // Ignore following statements, even on the same line. A brace or semicolon
+  // inside a JSON string must not terminate the value.
+  let depth=0,quoted=false,end=0
+  for(;end<literal.length;end++){
+    const c=literal[end]
+    if(quoted&&c==='\\'){end++;continue}
+    if(c==='"')quoted=!quoted
+    if(quoted)continue
+    if(c==='{')depth++
+    if(c==='}'&&--depth===0){end++;break}
+  }
+  if(!/^\s*(?:;|$)/.test(literal.slice(end)))return null
+  let data
+  try{data=JSON.parse(literal.slice(0,end))}catch{return null}
+  const stamp=data[flow?'stamp':'date']
+  if(!['string','number'].includes(typeof stamp))return null
+  const fields=flow?['tools','flows']:['projects','jobs','assets']
+  if(fields.some(k=>!data[k]||typeof data[k]!=='object'))return null
+  return {stamp,fields,data}
+}
+function append(parent,tag,text){
+  const el=document.createElement(tag)
+  if(text!==undefined)el.textContent=String(text)
+  parent.append(el)
+  return el
+}
+function describe(parent,value){
+  if(value===null||typeof value!=='object'){parent.textContent=String(value);return}
+  const pairs=Object.entries(value)
+  if(!pairs.length){parent.textContent='—';return}
+  const dl=append(parent,'dl')
+  for(const [key,item] of pairs){
+    append(dl,'dt',key)
+    const dd=append(dl,'dd')
+    if(item&&typeof item==='object')detail(dd,say('View details','查看详情'),item)
+    else dd.textContent=String(item)
+  }
+}
+function detail(parent,title,value){
+  const box=append(parent,'details')
+  append(box,'summary',title)
+  box.ontoggle=()=>{
+    if(box.open&&box.childElementCount===1)describe(append(box,'div'),value)
+  }
+}
+function showStudio(entry,root){
+  const flow=entry.handle.name==='Flow.html'
+  const result=boardData([...root.querySelectorAll('script')].map(el=>el.textContent),flow)
+  overview.hidden=false
+  entry.unsupported=!result
+  if(!result){
+    append(overview,'h1',say('Unrecognized snapshot','无法识别快照格式'))
+    append(overview,'p',say('Expected a V1.4 board with one JSON data declaration. Check the selected file and its generator.',
+      '需要包含单行 JSON 数据的 V1.4 看板。请核对文件类型和生成工具。'))
+    return
+  }
+  const {stamp,fields,data}=result
+  append(overview,'h1',flow?say('Art workflow','美术流程'):say('Studio overview','工作室概览'))
+  append(overview,'p',say('Snapshot · ','快照 · ')+stamp)
+  const titles={projects:'项目',jobs:'订单',assets:'资产',tools:'工具',flows:'流程'}
+  const columns=append(overview,'div')
+  columns.className='columns'
+  for(const key of fields){
+    const section=append(columns,'section'),group=data[key],rows=Object.entries(group)
+    append(section,'h2',say(key[0].toUpperCase()+key.slice(1),titles[key])+' · '+rows.length)
+    for(const [id,item] of rows){
+      const values=item&&typeof item==='object'
+        ?[item.id,item.name,item.title,item.project,item.asset,item.stage,item.status,item.tool]:[item]
+      const labels=values.filter(v=>typeof v==='string'||typeof v==='number')
+      if(!Array.isArray(group)||!labels.length)labels.unshift(id)
+      detail(section,[...new Set(labels)].join(' · '),item)
+    }
+  }
+}
+function preview(entry,html){
+  // Parse inertly. Keep typography and native details, never run a board script.
+  const template=document.createElement('template')
+  template.innerHTML=html
+  const root=template.content
+  overview.replaceChildren()
+  if(entry.handle.name!=='Brief.html')return showStudio(entry,root)
+  for(const el of root.querySelectorAll('script,meta,base,link,iframe,object,embed,frame,noscript'))el.remove()
+  for(const el of root.querySelectorAll('a,area')){el.removeAttribute('href');el.removeAttribute('xlink:href')}
+  for(const el of root.querySelectorAll('button,input,select,textarea'))el.disabled=true
+  if(chinese)for(const el of root.querySelectorAll('[data-zh]'))el.textContent=el.dataset.zh
+  const policy="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+policy+'">'+template.innerHTML
+  frame.hidden=false
+}
+function report(entry){
+  if(entry.error)return message('Cannot read this file. Reselect it.','读取失败，请重新选择文件。',true)
+  if(entry.unsupported)return message('Unsupported format. Check or reselect the HTML.','不支持此格式，请核对或重新选择 HTML。',true)
+  if(entry.manual)return message('Snapshot only. Reselect after saving.','手动模式，保存后请重新选择文件。')
+  message('Watching this HTML while visible · every 3 s','页面可见时每 3 秒核对当前 HTML')
+}
+async function refresh(entry){
+  if(!entry||entry.reading||document.hidden)return
+  entry.reading=true
+  try{
+    const file=await entry.handle.getFile()
+    const text=await file.text()
+    if(current!==entry)return
+    if(!text.trim())throw Error('empty file')
+    if(entry.html!==text||!entry.loaded){
+      preview(entry,text)
+      entry.html=text
+      entry.error=false
+      entry.loaded=true
+      report(entry)
+    }
+  }catch{
+    if(current!==entry||entry.error)return
+    entry.error=true
+    entry.loaded=false
+    frame.hidden=true
+    overview.hidden=true
+    report(entry)
+  }finally{entry.reading=false}
+}
+function select(entry){
+  current=entry
+  q('nav').hidden=!entry
+  q('#empty').hidden=!!entry
+  frame.hidden=true
+  overview.hidden=true
+  overview.replaceChildren()
+  frame.removeAttribute('srcdoc')
+  list.replaceChildren(...entries.map(item=>new Option(label(item))))
+  if(!entry){
+    q('#label').value=''
+    return message('No file selected','尚未选择文件')
+  }
+  list.selectedIndex=entries.indexOf(entry)
+  q('#label').value=entry.name
+  message('Reading HTML…','读取 HTML 中…')
+  entry.loaded=false
+  entry.error=false
+  refresh(entry)
+}
+function add(handle,target=null,manual=false){
+  if(!['Brief.html','Studio.html','Flow.html'].includes(handle.name)){
+    message('Choose Brief.html, Studio.html or Flow.html.','请选择 Brief.html、Studio.html 或 Flow.html。',true)
+    return
+  }
+  if(target&&target.handle.name!==handle.name){
+    message('Reselect the same board type.','请重新选择相同类型的看板。',true)
+    return
+  }
+  const entry={handle,manual,name:target?.name||'#'+(++serial)}
+  if(target)entries[entries.indexOf(target)]=entry
+  else entries.push(entry)
+  select(entry)
+}
+async function choose(target=null){
+  if(window.showOpenFilePicker){
+    try{
+      const [handle]=await window.showOpenFilePicker({types:[{description:'HTML',accept:{'text/html':['.html']}}]})
+      return add(handle,target)
+    }catch(e){if(e.name==='AbortError')return}
+  }
+  fallbackTarget=target
+  picker.value=''
+  picker.click()
+}
+picker.onchange=()=>{
+  const file=picker.files[0]
+  if(file)add({name:file.name,getFile:async()=>file},fallbackTarget,true)
+  fallbackTarget=null
+  picker.value=''
+}
+list.onchange=()=>select(entries[list.selectedIndex])
+q('#add').onclick=()=>choose()
+q('#replace').onclick=()=>choose(current)
+q('#remove').onclick=()=>{
+  entries.splice(entries.indexOf(current),1)
+  select(entries[0])
+}
+q('#label').onchange=e=>{
+  current.name=e.target.value.trim()||current.name
+  e.target.value=current.name
+  list.options[list.selectedIndex].text=label(current)
+}
+q('#lang').onclick=()=>{
+  chinese=!chinese
+  document.documentElement.lang=say('en','zh-CN')
+  for(const el of document.querySelectorAll('[data-zh]')){
+    el.dataset.en??=el.textContent
+    el.textContent=say(el.dataset.en,el.dataset.zh)
+  }
+  q('#lang').textContent=say('简体中文','English')
+  if(current){
+    if(current.html&&!current.error)preview(current,current.html)
+    report(current)
+  }else select(null)
+}
+function checkVisible(){if(current&&!current.manual)refresh(current)}
+document.addEventListener('visibilitychange',checkVisible)
+setInterval(checkVisible,3000)
+select(null)
+if(location.hash==='#zh-CN')q('#lang').click()
+</script>
+</body></html>

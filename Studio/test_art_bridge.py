@@ -57,9 +57,32 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(list(self.game.iterdir()), [])
 
     def test_no_nested_or_relative_provider(self):
-        for root in [self.game, self.game.parent, Path("untrusted")]:
-            with patch.object(bridge, "ART", root), self.assertRaises(ValueError):
+        nested = self.game / "StudioInsideGame"
+        nested.mkdir()
+        for root in [self.game, self.game.parent, nested]:
+            with self.subTest(root=root), patch.object(bridge, "ART", root), \
+                    self.assertRaisesRegex(ValueError, "不能相同.*任一目录"):
                 bridge.status()
+        with patch.object(bridge, "ART", Path("untrusted")), self.assertRaisesRegex(ValueError, "绝对路径"):
+            bridge.status()
+
+    def test_separate_roots_connect_once_without_orders(self):
+        self.setup_studio()
+        self.assertEqual(bridge.status(), dict(state="available", project="Forest", orders=[]))
+        self.studio.assert_not_called()
+
+        def register(command, project, root):
+            self.assertEqual((command, project, root), ("connect", "Harbor", str(self.game)))
+            bridge.save(bridge.production("Sources", project), dict(project=project, root=root))
+
+        self.studio.side_effect = register
+        expected = dict(state="connected", project="Harbor", orders=[])
+        self.assertEqual(bridge.connect("Harbor"), expected)
+        self.assertEqual(bridge.status(), expected)
+        self.assertEqual(bridge.connect("Harbor"), expected)
+        self.studio.assert_called_once()
+        self.assertFalse((self.art / "Production/Jobs").exists())
+        self.assertEqual(list(self.game.iterdir()), [])
 
     def test_immutable_offline_request(self):
         path = bridge.dest("Requests", "Forest-A1")

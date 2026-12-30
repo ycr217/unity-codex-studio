@@ -89,7 +89,8 @@ def locate():
 def available():
     if ART is None or not checked(ART).exists():
         return False
-    need(ART != GAME and GAME not in ART.parents and ART not in GAME.parents, "游戏与工作室目录必须彼此独立")
+    need(ART != GAME and GAME not in ART.parents and ART not in GAME.parents,
+         "游戏与工作室目录必须彼此独立，不能相同，也不能把任一目录放进另一个目录。请核对游戏根和工作室登记位置。")
     for item in ("Tools/art_studio.py", "Tools/game_assets.py", "Config/catalog.json"):
         need(checked(ART / item).is_file(), "工作室目录不完整，请核对 ART_STUDIO_ROOT")
     for item in ("Library", "Projects"):

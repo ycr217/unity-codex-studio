@@ -12,7 +12,7 @@ Volume 2 · Project operations and file guide · V1.4 · [Development Methodolog
 | Decide what needs your attention | Chapter 2 | Authorize work while keeping key decisions in your hands |
 | Know what to expect this week | Chapter 3 | Review results for your stage and decide whether to continue |
 | Check progress and plan your time | Chapter 4 | Find test gaps, pending work, estimated effort and external delays in the brief |
-| Look up a file that ships with the repository | Chapter 5 | Identify the purpose of each of the 74 shipped files and 19 specialist roles |
+| Look up a file that ships with the repository | Chapter 5 | Identify the purpose of each of the 78 repository files and 19 specialist roles |
 | Look up a record created during development | Chapter 6 | Know when to create, reuse, update or retain each of 21 record types |
 | Locate Unity files, models, caches and starter examples | Chapter 7 | Decide what to commit, back up separately or regenerate |
 | Change sessions, change direction or investigate incorrect records | Chapter 8 | Request a check and resume work |
@@ -56,6 +56,8 @@ NewGame/                  ← Git root and the directory to open in Codex
 3. Double-click `Guide/Handbook.html` for the offline overview and `brief/Brief.html` for the blank brief. Read Markdown directly on GitHub. Keep the directory structure intact offline so links between volumes work.
 4. During technical setup, use Unity Hub to open or create `Game/`. Put the project directly in that folder. Avoid a second nested folder with the same name or an extra Git repository. If an existing project uses another root, record the actual path and adjust ignore rules.
 
+Keep `Games/Forest/`, `GameAssets/` and `Templates/unity-codex-studio/` separate. The game and studio roots must differ. Neither can be an ancestor of the other. Leave the template unbound because each derived game needs its own identity.
+
 ### 1.3 First session
 
 Use this prompt for a new game. Add a known constraint at the end, such as local two-player play only or a five-minute round limit. If you have no specific mechanic yet, describe a moment you want players to experience.
@@ -98,6 +100,8 @@ If there is a conflict, preserve the existing binding and explain the cause.
 
 **When to stop.** A result of `available` means the studio is reachable but the game is unbound. A result of `standalone` means no studio can currently be found here. For project name or directory conflicts, first check which directory should receive orders. Independent development can continue. An unreachable studio leaves the status of any previous binding unknown. See chapter 9 for the first commission and switching projects.
 
+On Windows, `pythonOnPath` reports a PATH entry only. After checking the candidate's origin, use `node Studio/first-run.cjs --check-python` to verify 3.11+. Only an authorized `.\Studio\art.ps1 status` checks the trusted studio. If roots overlap, check registration, bindings and orders. Back up both sides, including ignored data. After an approved move, repeat setup checks in both locations, then check registration and status. Never relocate or rebind automatically.
+
 ## 02 How the producer and agents work together
 
 ### 2.1 Responsibilities in each round
@@ -123,6 +127,8 @@ The lead agent takes these steps proactively during actual work with write acces
 | Optional hooks | Prompt a handoff when a session starts at the project root and can issue one reminder about a registered unfinished write | Cannot capture unregistered changes or guarantee a save after power loss or forced termination |
 
 One lead agent normally handles one deliverable. When delegation is available and useful, the lead typically uses zero to two specialists. Give each one question with enough context, writable paths, prohibited paths and acceptance criteria. The lead agent handles all shared edits. If a role is unavailable, identify who actually did the work and which independent checks are missing.
+
+Choose the mode before writing a prompt. A producer-opened independent chat may create only a named proposal with explicit write authority. A chat title or method grants no preset privileges. Check the actual role file. Delegated `systems_designer` and `game_designer` return text only. The authorized lead can verify and save it. See `Team.md` for paired prompts and section 8.1 for the return.
 
 ### 2.3 Keep the number of decisions manageable
 
@@ -270,6 +276,8 @@ Open `brief/Brief.html` locally. Choose **简体中文** for the Chinese interfa
 
 “Copy reply” (复制回复) copies an available draft to the clipboard or shows selectable text. It becomes a reply only after you edit and send it to the lead agent. Expanding, switching and copying on the page leave game records unchanged and trigger no build or release.
 
+Give coordination and actual execution separate rows. Name the author, or the reviewer for a text-only opinion. Keep the producer's decision separate. See `brief/README.md` for two rows. For multiple games, open [local boards](../Studio/Boards.html) and select saved HTML snapshots. Reloading cannot generate them. Each owner refreshes their own page as described in [Quick start](QuickStart.md).
+
 ### 4.2 Read the status
 
 | Status | Next step |
@@ -304,11 +312,11 @@ Whenever possible, include the version, accepted scope, untested or rejected ite
 
 Whenever something actually changes, the lead agent should sync the original source, index and brief. If old and new conclusions conflict, establish which version applies first and retain the evidence behind the earlier judgment.
 
-## 05 The 74 template files
+## 05 The 78 template files
 
-### 5.1 Nine files at the root
+### 5.1 Ten files at the root
 
-V1.4 ships 57 base files and 17 Simplified Chinese companions, 74 in total. The tables describe base files relative to the game root. The .zh-CN companions cover README, PROJECT, Team, SECURITY and THIRD_PARTY_NOTICES at the root, the brief README, Guide/Research and both Markdown and HTML for QuickStart, the handbook and three volumes. Keep PROJECT.md as the single live index. PROJECT.zh-CN.md is a reading template. Git data, outer packaging, teaching examples and subsequent game files are excluded.
+This checkout adds a maintainer checklist, an offline board viewer and two tests to the 74 V1.4 files. Its 78 files include 17 Simplified Chinese companions. The tables describe base files relative to the game root. The .zh-CN companions cover README, PROJECT, Team, SECURITY and THIRD_PARTY_NOTICES at the root, the brief README, Guide/Research and both Markdown and HTML for QuickStart, the handbook and three volumes. Keep PROJECT.md as the single live index. PROJECT.zh-CN.md is a reading template. Git data, outer packaging, teaching examples and subsequent game files are excluded.
 
 | File | Purpose and owner | When the producer should read or change it |
 |---|---|---|
@@ -320,9 +328,10 @@ V1.4 ships 57 base files and 17 Simplified Chinese companions, 74 in total. The 
 | `LICENSE` | Full MIT license and copyright notice for the template | Read when deciding how to release the project. Keep required notices and distinguish added game code |
 | `THIRD_PARTY_NOTICES.md` | Reference projects, third-party tools and limits on asset rights | Check whether new dependencies need additional notices and licenses |
 | `SECURITY.md` | Sensitive local files, redaction requirements for reports and private contact channels | Read before trusting the template or when discovering a leak |
+| `MAINTENANCE.zh-CN.md` | Template maintenance checklist | Maintainers only. Exclude from game tasks and progress. |
 | `.gitattributes` | Normalizes line endings for selected text files and marks common images, models and sounds as binary | Adjust for cross-platform line endings, asset merges or large-file management. Git LFS is disabled |
 
-### 5.2 Fourteen files for rules and tools
+### 5.2 Seventeen files for rules and tools
 
 | File | Responsibility | When it matters |
 |---|---|---|
@@ -335,6 +344,9 @@ V1.4 ships 57 base files and 17 Simplified Chinese companions, 74 in total. The 
 | `Studio/workflow.cjs` | Determines required material, historical validity, multiplayer conditions, version relationships and review gaps | See volume 3 if an assessment disagrees with records. Leaves Unity closed |
 | `Studio/first-run.cjs` | Inspect local setup and Unity versions | First session or machine change |
 | `Studio/first-run.test.cjs` | Local setup tests | Test upgrades on isolated fixtures |
+| `Studio/handoff.test.cjs` | Isolated proposal, receipt and review tests | Check concurrent edits and the projected brief |
+| `Studio/Boards.html` | Optional local board viewer | Select saved snapshots. No project writes. |
+| `Studio/boards.test.cjs` | Offline navigation tests | Check refresh and synthetic V1.4 studio data |
 | `Studio/workflow.test.cjs` | Regression tests for the workflow using isolated examples | Run after template upgrades and tool changes. Test gameplay separately |
 | `Studio/ArtStudio.md` | Game lead’s art handoff procedure covering when to read, place orders and update records | Read only when connecting, disconnecting, commissioning or handling studio orders. Producers can use chapter 9 |
 | `Studio/art.ps1` | Windows bridge entry point that selects local Python and forwards arguments | Optional. If no interpreter is found, the agent checks the local environment. Core game work can continue |
@@ -493,7 +505,7 @@ Game/
 
 **Exceptions.** Follow actual requirements for Package Manager dependencies, plugin-specific paths, Unity reserved directories and existing project structures. Keep source artwork in the separate studio or in `ArtSource/` at the repository root. The latter is ignored by default and needs a separate backup. Put only approved runtime assets in the game. Keep archives, service keys and original licensing evidence out of Assets.
 
-The table gives common examples. Actual files depend on the Unity version, creation template, chosen packages and game. They fall outside the 74 shipped files and 21 additional project record types. New projects default to `Game/`. For existing projects, interpret paths relative to the real Unity root.
+The table gives common examples. Actual files depend on the Unity version, creation template, chosen packages and game. They fall outside the 78 repository files and 21 additional project record types. New projects default to `Game/`. For existing projects, interpret paths relative to the real Unity root.
 
 | Path or type | Origin and purpose | Typical handling |
 |---|---|---|
@@ -571,6 +583,30 @@ Identify any discrepancies between records and the workspace. If material is mis
 
 If the report differs from your experience, point out one specific discrepancy and ask the lead agent to check the version and source. Once corrections are authorized, update the originals, index and brief.
 
+**One independent assignment from request to review**
+
+The game lead first records T4 / 02-01, the one-token refund question, the sole draft path, author, reviewed baseline G1, working systems map M1 and prompt R1. Record a dated before-and-after entry in Timeline for changes to scope, authority or path and issue a revised prompt. Reserve official edits for the lead.
+
+At start and again before delivery the author checks `PROJECT.md`, `Docs/Handoffs/T4.md`, design sources, decisions, permissions, Writing and the actual diff, even if M1 still has the same label. Compare an existing draft first. Optionally use the read-only `handoff` comparison in [Reference, 1.3](Reference.md). Keep the same assignment when unchanged. Record harmless edits and continue. If T4 is being written, preserve the marker and discuss only unaffected questions. On a material difference, stop affected writes and return the delta. Wait for confirmed terms. Never overwrite a draft or use an obsolete path.
+
+**Start receipt**　After checking scope, the author adds the actual date and sends one line for the producer to relay. Until then keep the row planned with a missing-receipt gap. The lead verifies it once, marks the same owner's row in progress, and records the receipt and next delivery. Duplicate or late messages cannot reverse progress. Record pauses and exits with a reason.
+
+```text
+T4 / 02-01 · G1 / M1 / R1 · Discussion started, no submission · Expected Docs/Proposals/Economy-v0.1.md
+```
+
+**Delivery example**　Include the following information in the original draft or return it as text if writing is restricted.
+
+```text
+T4 / 02-01 · Used G1 / M1 / R1 · Docs/Proposals/Economy-v0.1.md
+Confirmed cost of one token per turn. Suggest a single refund. Repeated failures remain undecided.
+Calculated zero balance and two consecutive failures. No playtest. Stop at lead review.
+```
+
+The producer need only relay “Review T4 at `Docs/Proposals/Economy-v0.1.md` against current decisions. Report conflicts and stop at review.” Without a draft or text, report only verified progress. With a submission, mark lead review pending and inspect the original. Return stale work with the old and new terms, such as a changed refund limit. On successful review integrate only authorized content, preserve open questions and wait for separate producer sign-off. Neither review nor a receipt advances the stage.
+
+The lead updates T, Current and the brief. Once other writers have finished, run `node Studio/memory.cjs finish` and `node Studio/memory.cjs check`. Match the owner, state, actual versions, evidence and next action across the index, source rows and HTML. A structural pass cannot prove that work started.
+
 ### 8.2 When to stop and investigate
 
 | Situation | Usual response |
@@ -603,7 +639,10 @@ Workspace/
   Games/Forest/      Game A. The main session manages gameplay, commissions and integration
   Games/Harbor/      Game B. It has its own records and asset versions
   GameAssets/        Shared studio managing sources, production and delivery
+  Templates/unity-codex-studio/   Unbound template
 ```
+
+Game and studio must be distinct and neither may contain the other. If misplaced, follow section 1.5 before changing any binding.
 
 | Mode | What to do | Binding required? |
 |---|---|---|

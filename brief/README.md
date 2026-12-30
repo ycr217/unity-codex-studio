@@ -24,6 +24,37 @@ Edit `brief/brief.json` and preserve unfamiliar fields during migration. Use UTF
 
 `stage` and `version` come from PROJECT.md. `reviews` and `workflow` are projections of the stage history, current evidence, active decision chain and required documents. `asks` and `history` come from D records. Never edit these fields to force a pass. During migration, preserve an original snapshot of manual reviews and reconcile them into stage history first. Legacy decisions without source=studio can be displayed but never count as scale authorization. Numeric identifiers must not collide. `sample: true` belongs only to teaching data and is rejected by finish.
 
+## Separate coordination, delivery and sign-off
+
+Use two ordinary area rows for an independent assignment. This fictional example shows a verified start. Replace the date and evidence. The first row tracks the lead's review, the second the actual author. Keep the same area and owner through revisions.
+
+```json
+{
+  "areas": [
+    {
+      "area":"02 · Coordination", "owner":"Game lead", "state":"进行中",
+      "done":"Scope and review criteria recorded", "next":"Compare the draft with G1 and M1",
+      "evidence":"T4 · 02-01 · R1", "gap":"No producer sign-off for stage 02"
+    },
+    {
+      "area":"02-01 · Economy", "owner":"Independent economy author", "state":"进行中",
+      "done":"Discussion started, no submission", "next":"Submit Docs/Proposals/Economy-v0.1.md",
+      "evidence":"2026-01-12 · T4 / 02-01 · G1 / M1 / R1 · start receipt", "gap":"Draft and review pending"
+    }
+  ]
+}
+```
+
+| Verified fact | Update the same row |
+|---|---|
+| Only a prompt | 待开始. Record the assignment in `done`, “Start receipt pending” in `gap` and no delivery evidence. |
+| Start receipt | Use the example above. Match task and lane. A duplicate or late receipt cannot add a row or roll back later evidence. |
+| Draft located | 待验收. Name the actual draft, versions and checks in `evidence`. Say “lead review pending” in `done`. |
+| Returned, paused or withdrawn | 进行中 for active revisions or 受阻 while stopped. Keep the old evidence, reason, exact differences and next owner. |
+| Lead review complete | Record its basis and open choices. Keep stage approval pending until a separate producer decision. Use 已验收 only for explicitly accepted scope with evidence. |
+
+If the lead designs alone, use the lead as author and identify their own checks. If `systems_designer` gives a read-only opinion, label that row “Review”, attribute the analysis and test cases to the reviewer, and assign saving and integration to the lead. A text response supplies no file evidence. Existing rows with a single `owner` still render. After `finish` and `check` compare Current and T with the two source rows and HTML, including gaps. Matching snapshots can still omit an unrelayed receipt.
+
 ## Optional Studio work
 
 When a game task actually uses Art Studio, add or refresh its existing 美术 area at handoff. Use the order ID, last verified stage and evidence, who acts next, and the missing in-game check. Put external delay in wait and producer review effort in time. If disconnected, state the last observation and current uncertainty. A local file, a Studio delivery and a game receipt do not by themselves establish producer acceptance. Do not poll on page load or include other games, private source paths or rights documents.

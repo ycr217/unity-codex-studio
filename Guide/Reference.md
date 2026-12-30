@@ -61,6 +61,7 @@ Run these from the repository root. Prefix every subcommand with `node Studio/me
 | `new gdd`, `new play/P1` | Write | Create a blank document on demand. Refuse to overwrite existing files. Fill in actual content before saving |
 | `open T4`, `open D01` | Write | Start or resume a T or D and set Writing. Use `open gdd` for an existing design document |
 | `ready T4` | Read | Check required starting fields and explicit dependencies. Then verify the environment, open questions and write boundaries |
+| `handoff T4 Docs/Proposals/Economy-v0.1.md [stamp]` | Read | Compare one independent proposal with a saved assignment. No edits or authorization. |
 | `finish` | Write | Validate and save the handoff, update derived decisions and history, and generate the brief. Drafts and blocked work can be saved |
 | `check` | Read | Check references, status and synchronization of brief data and HTML |
 | `assess unassessed` | Write | Reset the current evidence assessment and save the current state |
@@ -68,6 +69,10 @@ Run these from the repository root. Prefix every subcommand with `node Studio/me
 | `review` | Read | Show current documents, review gaps, acceptance and scope guidance. Leave the stage unchanged |
 
 **Exit status.** A successful `check` confirms structure and synchronization. For `ready` and `review`, exit code 2 indicates missing information or a blocker. Code 1 indicates a data, reference, invocation or synchronization error. A `review` status of 0 means only that the work is ready for review. Acceptance and permission to proceed each require evidence.
+
+**Optional draft comparison.** For a saved active T with one literal `Docs/Proposals/Name.md` in Scope, run `node Studio/memory.cjs handoff T4 Docs/Proposals/Economy-v0.1.md` after saving the assignment. Use an ASCII filename with letters, digits, periods, underscores or hyphens beginning with a letter or digit. For other layouts compare manually. Send the returned `stamp` in the prompt. Append that value as the last argument at startup and immediately before delivery. Keep the stamp out of its own inputs.
+
+The stamp covers PROJECT, the T, the path, GDD, systems map and referenced D records. `snapshot` and `unchanged` return 0. Exit 2 calls for review. `recheck` means inputs changed, including a receipt or unrelated edits. Compare actual changes and record the result. `compare-existing` preserves the draft. Check `changed` for simultaneous input changes. `hold` flags a writer, an inactive task, a path mismatch or a dependency problem. Exit 1 indicates a data or invocation error. Verify the actual permissions, other sources, revisions and current writer yourself. This command neither locks files nor resolves conflicts. See [Template Guide, 8.1](Template.md).
 
 ### 1.4　A complete save cycle
 
@@ -909,6 +914,10 @@ The first Git command should show exclusions from the project's `.gitignore`. Th
 ## 05　Optional Art Studio integration
 
 ### 5.1　Requirements and scope
+
+`pythonOnPath` reports only a Python-related name on PATH, including possible aliases. `bridgePython.source` and `candidate` describe the selected interpreter separately. A missing selected candidate does not rule out other installations. Use a trusted absolute executable for `PROP_PYTHON`. A broken override takes precedence. The launcher skips Store aliases. Ordinary startup runs no interpreter.
+
+After verifying its origin, `node Studio/first-run.cjs --check-python` requests only the local version. `compatible` means the reported version meets 3.11+, `too-old` is below it, `missing` means no candidate at the selected location, and `unverified` covers skipped, unknown, alias or failed checks. `artStudio` stays `not-checked`. Only an authorized `.\Studio\art.ps1 status` can confirm `connected` and the expected ID. Use distinct, non-nested game and studio roots. Follow [Template Guide, 1.5](Template.md) on conflicts.
 
 Game record tools and the bridge run separately. `node Studio/memory.cjs`, regular hooks and the brief page do not read Art Studio. The bridge uses the Python 3.11+ standard library. On Windows, `.\Studio\art.ps1` tries `PROP_PYTHON`, then the companion interpreter found through the local Node environment, then `python.exe`. Run `python -B -X utf8 Studio/art_bridge.py` directly for the same subcommands. Verify the interpreter, Art Studio scripts and asset sources independently.
 

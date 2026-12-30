@@ -236,6 +236,44 @@ function preflight(id){
  console.log('仍须核对现场、未解决问题、依赖、写入权和授权范围。此命令不分派或执行开发。')
  if(blocked.length||needs.length||unknown.length)process.exitCode=2
 }
+// Optional comparison for an independent draft. Read only, no locks or grants.
+// A change anywhere in the inputs calls for human comparison, even within M1.
+function handoff(id,draft,previous){
+ ok(isT(id)&&/^Docs\/Proposals\/[A-Za-z0-9][A-Za-z0-9._-]*\.md$/.test(draft)&&
+    (previous===undefined||/^[a-f0-9]{64}$/.test(previous))&&process.argv.length<=6,
+    'handoff T4 Docs/Proposals/Economy-v0.1.md [stamp]')
+ const i=info()
+ function hold(reason){
+  console.log(JSON.stringify({id,reason,writing:i.writing,action:'hold'}))
+  process.exitCode=2
+ }
+ if(i.writing.includes(id))return hold('writing')
+ const task=read(file(id))
+ ok(field(task,'ID')===id,'任务编号不符')
+ const deps=split(field(task,'Decisions'),isD)
+ const refs=['gdd','map',...deps]
+ if(refs.some(ref=>i.writing.includes(ref)))return hold('writing')
+ if(field(task,'State')!=='active'||!i.active.includes(id))return hold('inactive')
+ const paths=field(task,'Scope').match(/(?<![\w./\\-])Docs\/Proposals\/[A-Za-z0-9._-]+\.md(?![\w/\\-]|\.\w)/g)||[]
+ if(paths.length!==1||paths[0]!==draft)return hold('check-scope')
+ const sources=[i.src,task,draft]
+ for(const ref of refs){
+  const path=file(ref)
+  if(!exists(path)){
+   if(isD(ref)||ref==='gdd'&&i.stage>1||ref==='map'&&i.stage>=2&&i.track==='standard')return hold('missing-source')
+   sources.push(null)
+   continue
+  }
+  const text=read(path)
+  if(isD(ref)&&(field(text,'ID')!==ref||field(text,'State')!=='accepted'))return hold('check-decision')
+  sources.push(text)
+ }
+ const stamp=require('node:crypto').createHash('sha256').update(JSON.stringify(sources)).digest('hex')
+ const action=exists(draft)?'compare-existing':!previous?'snapshot':stamp===previous?'unchanged':'recheck'
+ console.log(JSON.stringify({id,draft,revision:i.revision,writing:i.writing,stamp,action,changed:previous?stamp!==previous:null,
+  note:'只读比对。手动核实实际差异、权限、其他来源与停点。保留已有稿件和他人标记。'}))
+ if(action==='compare-existing'||action==='recheck')process.exitCode=2
+}
 function next(){
  const i=info()
  if(i.writing.length)return console.log('先核对中断写入与实际差异 · '+list(i.writing)+'。不可覆盖其他会话的工作。')
@@ -270,6 +308,7 @@ try{
  else if(action==='finish')finish()
  else if(action==='next')next()
  else if(action==='ready')preflight(arg)
+ else if(action==='handoff')handoff(arg,process.argv[4],process.argv[5])
  else if(action==='check'){checkDone(inspect());console.log('结构、关联与简报同步正常。证据及授权须人工复核。')}
  else if(action==='plan'){
   const i=info()
@@ -279,7 +318,7 @@ try{
  else if(action==='spec')console.log(flow.explain(arg))
  else if(action==='assess')assess(arg)
  else if(action==='review')review()
- else fail('用法 node Studio/memory.cjs next | plan [1-7] | ready T1 | spec 类型 | new 引用 | open 引用 | finish | check | assess 状态 | review')
+ else fail('用法 node Studio/memory.cjs next | plan [1-7] | ready T1 | handoff T4 Docs/Proposals/name.md [stamp] | spec 类型 | new 引用 | open 引用 | finish | check | assess 状态 | review')
 }catch(e){
  if(action==='hook')process.stdout.write(JSON.stringify({systemMessage:'项目交接检查未运行，请核对 PROJECT.md 与脚本运行目录。'}))
  else{console.error(e.message);process.exitCode=1}

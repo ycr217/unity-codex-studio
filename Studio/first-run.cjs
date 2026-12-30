@@ -16,6 +16,55 @@ function which(names,env){
   }
   return null
 }
+// Match art.ps1 on Windows. A Store alias may be a broken reparse point.
+// Never start it, run a shell or read the Studio registration here.
+function pythonInfo(env,{windows=process.platform==='win32',verify=false,
+  spawn=require('node:child_process').spawnSync}={}){
+  const dirs=(env.PATH||env.Path||'').split(path.delimiter).filter(path.isAbsolute)
+  function inspect(file){
+    try{
+      const item=fs.lstatSync(file)
+      if(windows&&/^WindowsApps$/i.test(path.basename(path.dirname(file))))return {file,kind:'alias'}
+      if(item.isFile()||fs.statSync(file).isFile())return {file,kind:'file'}
+    }catch(e){if(e.code!=='ENOENT'&&e.code!=='ENOTDIR')return {kind:'unknown'}}
+    return null
+  }
+  function find(name){
+    const exe=windows&&!/\.exe$/i.test(name)?name+'.exe':name
+    for(const dir of dirs){
+      const item=inspect(join(dir,exe))
+      if(item)return item
+    }
+    return null
+  }
+  const python=find('python'),python3=find('python3'),py=find('py')
+  const pythonOnPath=[python,python3,py].some(item=>!!item?.file)
+  let candidate=windows?python:python3||python,source='PATH'
+  if(windows){
+    if(env.PROP_PYTHON){
+      source='PROP_PYTHON'
+      const value=env.PROP_PYTHON
+      candidate=path.isAbsolute(value)?inspect(value):/[/\\:]/.test(value)?{kind:'unknown'}:find(value)
+    }else{
+      const node=find('node')
+      const bundled=node?.file&&inspect(resolve(node.file,'../../../python/python.exe'))
+      if(bundled){candidate=bundled;source='bundled'}
+      else if(node?.kind==='unknown'){candidate={kind:'unknown'};source='bundled'}
+    }
+  }
+  const bridgePython={source,candidate:candidate?.kind||'missing',version:null,status:'unverified'}
+  if(!candidate)bridgePython.status='missing'
+  if(verify&&candidate?.kind==='file'){
+    const result=spawn(candidate.file,['-I','-S','-B','--version'],
+      {encoding:'utf8',timeout:3000,windowsHide:true,maxBuffer:4096})
+    const match=/^Python ((\d+)\.(\d+)\.\d+)\s*$/.exec(result.stdout)
+    if(result.status===0&&match){
+      bridgePython.version=match[1]
+      bridgePython.status=+match[2]>3||(+match[2]===3&&+match[3]>=11)?'compatible':'too-old'
+    }
+  }
+  return {pythonOnPath,bridgePython,artStudio:'not-checked'}
+}
 function editorRoots(env){
   return [env.ProgramFiles&&join(env.ProgramFiles,'Unity/Hub/Editor'),'/Applications/Unity/Hub/Editor',
     join(os.homedir(),'Unity/Hub/Editor')].filter(p=>p&&path.isAbsolute(p))
@@ -41,7 +90,7 @@ function safeFile(p){
     if(s.isSymbolicLink()||(!s.isFile()&&!s.isDirectory()))throw Error('Unexpected local state path')
   }catch(e){if(e.code!=='ENOENT')throw e}
 }
-function run(root,{apply=false,env=process.env,roots=editorRoots(env),unity=null,details=false}={}){
+function run(root,{apply=false,env=process.env,roots=editorRoots(env),unity=null,details=false,checkPython=false}={}){
   for(const f of ['AGENTS.md','PROJECT.md','Studio/catalog.json','Studio/memory.cjs','brief/Brief.html']){
     if(!stat(join(root,f))?.isFile())throw Error('Incomplete game template. Check the project root and restore '+f)
   }
@@ -57,10 +106,12 @@ function run(root,{apply=false,env=process.env,roots=editorRoots(env),unity=null
   const roles=join(root,'.codex/agents')
   const count=stat(roles)?.isDirectory()?fs.readdirSync(roles).filter(s=>s.endsWith('.toml')).length:0
   const result={release:version,design:'available',node:process.version,gitOnPath:!!which(['git'],env),
-    gitCheckout:!!stat(join(root,'.git')),pythonOnPath:!!which(['python3','python','py'],env),
+    gitCheckout:!!stat(join(root,'.git')),...pythonInfo(env,{verify:checkPython}),
     projectConfig:!!stat(join(root,'.codex/config.toml')),skill:!!stat(join(root,'.agents/skills/unity-studio-workflow/SKILL.md')),
     roleFiles:count,unity:unityState,projects,editors:found.map(x=>x.version),editorLaunched:false}
-  const identity=crypto.createHash('sha256').update(JSON.stringify([root,process.platform,os.hostname(),result,found])).digest('hex')
+  // A one-off version check must not invalidate the next ordinary setup check.
+  const profile={...result,bridgePython:{source:result.bridgePython.source,candidate:result.bridgePython.candidate}}
+  const identity=crypto.createHash('sha256').update(JSON.stringify([root,process.platform,os.hostname(),profile,found])).digest('hex')
   const dir=join(root,'.studio-local'),file=join(dir,'first-run.json')
   safeFile(dir);safeFile(file)
   let cached=null
@@ -78,17 +129,18 @@ function run(root,{apply=false,env=process.env,roots=editorRoots(env),unity=null
   }
   return {...result,setup:changed?(apply?'saved':'pending'):'current',...(details?{candidates:found}:{})}
 }
-module.exports={run,editors}
+module.exports={run,editors,pythonInfo}
 if(require.main===module){
   try{
     const args=process.argv.slice(2),opt={}
     while(args.length){
       const arg=args.shift()
       if(arg==='--apply')opt.apply=true
+      else if(arg==='--check-python')opt.checkPython=true
       else if(arg==='--details')opt.details=true
       else if(arg==='--unity'&&args.length)opt.unity=args.shift()
       else if(arg==='--hub'&&args.length)opt.roots=[...editorRoots(process.env),resolve(args.shift())]
-      else throw Error('Use node Studio/first-run.cjs [--apply] [--details] [--unity Game] [--hub <editor-parent>]')
+      else throw Error('Use node Studio/first-run.cjs [--apply] [--check-python] [--details] [--unity Game] [--hub <editor-parent>]')
     }
     console.log(JSON.stringify(run(resolve(__dirname,'..'),opt),null,2))
   }catch(e){console.error(e.message);process.exitCode=1}

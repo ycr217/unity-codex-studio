@@ -29,7 +29,7 @@
 | 三册手册 | 内容 |
 |---|---|
 | [第一册　开发方法论](Guide/Methodology.zh-CN.md) | 从设计、多人验证、技术决策到生产和交付，含代码质量、Git、美术分工与完整示例 |
-| [第二册　模板使用手册](Guide/Template.zh-CN.md) | 开局、七阶段分工、简报操作、74 个自带文件（含 17 个中文副本）、21 类新增记录和 2 类可选美术单据 |
+| [第二册　模板使用手册](Guide/Template.zh-CN.md) | 开局、七阶段分工、简报操作、模板文件清单、21 类新增记录和 2 类可选美术单据 |
 | [第三册　技术参考手册](Guide/Reference.zh-CN.md) | 项目规则、命令、评审、23 类记录的字段、接驳命令和排错 |
 
 [手册总览](Guide/Handbook.zh-CN.md) · [研究依据与取舍](Guide/Research.zh-CN.md) · [专业岗位](Team.zh-CN.md) · [简报维护](brief/README.zh-CN.md)
@@ -60,7 +60,7 @@
 
 **选择工具**　打开工作室的 `Dashboard/Flow.html`，按本单、某款游戏或本机默认调整环节。Hunyuan3D、Tripo 和 Blender MCP 在通用包中默认关闭。可以只交接文件。更换工具的详细说明见工作室 `Guide/Workflow.html`。
 
-**已有本机工作室**　在克隆出的新游戏根目录向 Codex 发送一次下方指令。每款游戏单独执行。游戏端文件已随模板提供，保留独立的 GameAssets 项目。
+**已有本机工作室**　将 `Games/Forest/`、`GameAssets/` 和 `Templates/unity-codex-studio/` 并列放置。游戏和工作室根不能相同，也不能互为上级。原模板不绑定。Windows 获准接驳后用 `.\Studio\art.ps1 status` 核对。解释器诊断与迁移步骤见[快速上手](Guide/QuickStart.zh-CN.md)。在克隆出的新游戏根目录向 Codex 发送一次下方指令，每款游戏单独执行。
 
 ```text
 把这款游戏接入本机 Art Studio。先核对当前游戏目录、项目代号和工作室，再绑定并回报状态。
@@ -78,6 +78,8 @@
 | `AGENTS.md` | 长期规则、责任、验证和停止条件 |
 | `PROJECT.md` | 当前阶段、范围、版本、证据入口和签收历史 |
 | `brief/Brief.html` | 成果、风险、待决定、个人投入、试玩入口和各区域进度 |
+| `Studio/Boards.html` | 可选本地导航，集中查看所选游戏简报、工作室概览和流程快照。选文件与刷新见[快速上手](Guide/QuickStart.zh-CN.md)。 |
+| [Team.zh-CN.md](Team.zh-CN.md) | 独立写稿与只读审查的启动词、开工回执和交稿复核 |
 | `.agents/skills/unity-studio-workflow/SKILL.md` | 主 Agent 的接手、文档选择、更新、验证与交付程序 |
 | `.codex/agents/` | 19 个按需使用的专业角色。主会话沿用客户端档位 |
 | `Studio/catalog.json` | 同一套阶段、文档格式、必填字段和排除项 |
@@ -97,7 +99,7 @@ node Studio/memory.cjs check
 node Studio/memory.cjs next
 node Studio/memory.cjs plan
 node Studio/memory.cjs spec gdd
-node --test Studio/workflow.test.cjs
+node --test Studio/workflow.test.cjs Studio/first-run.test.cjs Studio/handoff.test.cjs Studio/boards.test.cjs
 ```
 
 使用 `node Studio/memory.cjs finish` 保存并同步当前状态。`review` 返回 2 表示评审尚有缺口，初始空项目属于这种情况。通过结构检查不代表 Unity 验证通过。模板不自动推进、不自动提交或发布。

@@ -44,6 +44,42 @@ The lead maintains official documents and closes out work. Give specialists the 
 
 **Assignment format.** Send only the task ID, goal, exclusions, writable and protected paths, baseline, source locations, acceptance evidence and stopping condition. The lead reviews the diff and retests in the final environment. Resolve write conflicts before sharing a workspace. If delegation or a role is unavailable, the lead may follow the same checklist within existing permissions and report who actually did the work.
 
+## Independent author or read-only reviewer
+
+Choose one mode first. The producer opens a separate chat for a named author. Only the lead delegates a built-in role. A chat name or use of a design method says nothing about loaded presets. Inspect the relevant TOML, actual permissions, current sources and path ownership. A prompt cannot expand a role. If a writer lacks permission, return text for the authorized lead to review and save.
+
+The lead first records the task and lane, baseline and revisions, sources, decisions, allowed and reserved paths, author, reviewer, stop and return method in the T. Check that sources exist and outputs do not overlap. Adapt these fictional alternatives to the same question. Use only one. G1 is the accepted design, M1 the working map and R1 the prompt revision.
+
+**Producer → independent author**
+
+```text
+T4 / 02-01 · G1 / M1 / R1. You are the independent economy author. Should a failed turn refund one token?
+At start and before delivery check PROJECT.md, Docs/Handoffs/T4.md, Docs/Design/GDD.md,
+Docs/Design/Systems.md, effective decisions, actual changes, scope, permission, path and Writing.
+One turn costs one token. Refunds are undecided. Use systems design methods without assuming a preset.
+After checking, reply with today's date and this start receipt for the producer to forward to the lead.
+T4 / 02-01 · G1 / M1 / R1 · Discussion started, no submission · Expected Docs/Proposals/Economy-v0.1.md
+If authorized, create only Docs/Proposals/Economy-v0.1.md. Compare existing work first. Never overwrite.
+Preserve other writers. Pause conflicting writes. If read-only, return text. Touch no other files or rules.
+Return IDs, actual versions, draft locator or text, facts, advice, disputes, tests and gaps in chat.
+Stop at lead review. No sign-off or stage change. The producer decides separately.
+```
+
+**Lead → read-only subagent**
+
+```text
+T4 / 02-01 · G1 / M1 / R1. As systems_designer, review whether a failed turn should refund one token.
+Read only. Check PROJECT.md, Docs/Handoffs/T4.md, Docs/Design/GDD.md, Docs/Design/Systems.md,
+effective decisions, scope and Writing at start and return. One turn costs one token. Refunds are open.
+No writable paths. Preserve existing drafts, markers and official rules. Flag differences and stop on conflict.
+Return text to the lead with actual versions, zero-balance and repeat-failure examples, evidence, risks,
+unresolved choices and untested cases. Stop at review. Only the producer signs off. No stage change.
+```
+
+**Core loop cross-check.** For T5 / 02-02 ask “Does retrying offer a different choice?” Use T5's actual sources and versions. The independent gameplay author can receive only `Docs/Proposals/Loop-v0.1.md` on the same terms. A delegated `game_designer` returns a turn, counterexample and gaps as text, with no file writes.
+
+**Return to the lead.** Forward the receipt, then just “Review T4 / 02-01 at `Docs/Proposals/Economy-v0.1.md` against the accepted baseline and current decisions. List conflicts and choices for me. Stop at review.” Include the return details in the draft or relay the text. With no submission, report only confirmed progress. Read the original, flag stale terms and return specific differences for revision. On successful review the lead integrates only permitted findings and updates the T, Current and brief. Record the producer's stage decision separately. See [handoff checks](Guide/Template.md) and [area examples](brief/README.md).
+
 ## Example assignments
 
 | Request | Sequence |

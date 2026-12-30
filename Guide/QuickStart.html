@@ -42,8 +42,9 @@ Art Studio                   Optional section
 Experiments                  Optional section
   Mechanics lab              Only if isolation helps
 </code></pre>
-<p><strong>Example folders</strong>　Keep your own layout if it works. Select the folder with AGENTS.md as the primary Codex folder. Once a Unity project exists, point Unity Hub to the actual editor root. Keep the studio outside game repositories and Assets folders.</p>
+<p><strong>Example folders</strong>　Select the folder with AGENTS.md in Codex. Once a Unity project exists, point Unity Hub to the actual editor root. Keep the game and studio roots distinct. Neither may contain the other. Both <code>GameAssets/Forest/</code> and <code>Games/Forest/GameAssets/</code> will fail. The original template stays separate.</p>
 <pre><code class="language-text">GameDev/
+  Templates/unity-codex-studio/
   Games/
     Forest/
       AGENTS.md
@@ -71,7 +72,40 @@ Experiments                  Optional section
 <p>For a portable or custom installation, give the agent the folder and verify the executable&#39;s origin before testing. You can request a specific version. Setup never downloads or upgrades tools, enables paid services, replaces customized routes or changes global preferences. Repeat checks reuse a valid local result.</p>
 <h2>Reasoning and daily use</h2>
 <p>Start with the default effort or Medium. Try High for difficult architecture or debugging. There are presets for 19 game roles and 10 studio roles. Supported effort levels depend on the model and client. Finding files on disk cannot establish that the client loaded every role. No need to open a chat per role.</p>
-<p>Use a new chat for a distinct outcome. Chats may edit the same files. Assign separate paths to parallel work and keep one lead responsible for integration, handoffs and the brief. Record decisions before archiving chats. Check brief/Brief.html for the game and the refreshed Dashboard/Studio.html for the studio.</p>
+<h2>Hand a draft back to the lead</h2>
+<p>The lead records the task, expected draft and exclusive path before the producer opens an independent chat. Check actual permissions. A chat name cannot load or relax a preset. Delegated <code>systems_designer</code> and <code>game_designer</code> are read-only and return text to the lead. Use the <a href="../Team.md">paired prompts</a> and <a href="Template.html#s8-1">Template Guide, 8.1</a>.</p>
+<p>At start and before delivery compare the task, decisions, actual source changes, authorization, path and Writing. Preserve existing drafts and other writers&#39; markers. Report conflicts and pause affected writes. After checking the assignment, return this line with the actual date for the producer to relay.</p>
+<pre><code class="language-text">T4 / 02-01 · approved G1 / working M1 / prompt R1 · Discussion started, no submission · Expected Docs/Proposals/Economy-v0.1.md
+</code></pre>
+<p>Until the receipt arrives, show planned and awaiting confirmation. The lead verifies the receipt once and marks the same owner&#39;s row in progress. At delivery include the IDs, actual versions, path or text, confirmed facts, proposals, questions, checks and stop in the draft or response. If the details are in the file, forward only this message.</p>
+<pre><code class="language-text">Review T4 / 02-01 at Docs/Proposals/Economy-v0.1.md against the accepted baseline and current decisions. List conflicts and decisions for me. Stop at review.
+</code></pre>
+<p>The lead opens the original, reports missing or stale work, returns conflicts for revision, then integrates reviewed material within scope. Update the task, Current and brief. Producer sign-off is separate. No background chat access.</p>
+<h2>Read or refresh a board</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Open locally</th>
+<th>Who regenerates it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>brief/Brief.html</code></td>
+<td>Game lead updates records and <code>brief/brief.json</code>, runs <code>node Studio/memory.cjs finish</code> then <code>node Studio/memory.cjs check</code> and compares the index, JSON and page.</td>
+</tr>
+<tr>
+<td><code>Dashboard/Studio.html</code></td>
+<td>Studio lead refreshes the overview from current studio records using the installed studio&#39;s dashboard procedure.</td>
+</tr>
+<tr>
+<td><code>Dashboard/Flow.html</code></td>
+<td>Studio lead refreshes the workflow page after tool or route changes using the studio&#39;s own workflow guide.</td>
+</tr>
+</tbody></table></div>
+<p>Reloading shows the last HTML saved. A source edit alone cannot update a snapshot. For optional local navigation open <a href="../Studio/Boards.html">Boards</a> from this checkout. Add trusted files one at a time. Label each game&#39;s brief, switch with the list, and use <strong>Reselect file</strong> after moving a page. The studio is optional. Close or reload Boards to forget the list.</p>
+<p>When the browser supplies a file handle, Boards checks only the visible selection every three seconds and redraws only changed HTML. In manual mode reselect after saving. V1.4 studio pages show a read-only overview from embedded JSON. Expand rows for details. Use the original trusted page for controls or unsupported formats. Boards runs no selected scripts, server, binding, sync, generation or project writes.</p>
 <h2>Connect when needed</h2>
-<p>Confirm the trusted studio and the actual game&#39;s primary checkout. Ask the agent to register the local studio, bind that one game, verify status and stop. Several games can share a studio. Decide separately on orders, spending, importing into Unity and acceptance.</p>
+<p>On Windows <code>node Studio/first-run.cjs</code> reports <code>pythonOnPath</code> only as a PATH hint. Check <code>bridgePython</code> for the launcher&#39;s candidate in priority order, <code>PROP_PYTHON</code>, bundled Python, then <code>python.exe</code>. After verifying its source, run <code>node Studio/first-run.cjs --check-python</code> for an isolated version check. <code>compatible</code> requires 3.11+. An alias or failed check stays <code>unverified</code>. Neither command checks the studio.</p>
+<p>Only for an authorized connection to a trusted studio, run <code>.\Studio\art.ps1 status</code> from the real game&#39;s primary checkout. Expect <code>available</code> before binding. With permission run <code>.\Studio\art.ps1 connect Forest</code> using the actual ID, then recheck <code>status</code> for <code>connected</code>, the expected ID and no new orders. Stop there. Leave the template unbound so future copies have their own identities.</p>
+<p>On a directory conflict, stop. Check both roots, the registration and any existing binding and orders. Back up both sides including ignored local data. Move only with approval, then check setup again in each new location and verify registration and status. Never move, replace a binding or issue an order automatically.</p>
 <footer><a href="Handbook.html">Game handbook →</a></footer></main></html>

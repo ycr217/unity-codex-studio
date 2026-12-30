@@ -61,6 +61,7 @@ If a required client is unavailable, mark that check as untested and give a repr
 | `new gdd`、`new play/P1` | 写 | 按需建立空白材料，已有文件拒绝覆盖。补真实正文后保存 |
 | `open T4`、`open D01` | 写 | 新建或继续 T、D，写入 Writing。已有专业稿可用 `open gdd` |
 | `ready T4` | 读 | 检查开工字段和显式依赖，随后核实实际环境、未决问题和写入边界 |
+| `handoff T4 Docs/Proposals/Economy-v0.1.md [stamp]` | 读 | 比对独立专项草案与已保存的任务约定。不写入、不授予权限。 |
 | `finish` | 写 | 校验并保存交接，投影决定和历史，生成简报。受阻、草稿均可保存 |
 | `check` | 读 | 核对引用、状态、简报数据和 HTML 是否同步 |
 | `assess unassessed` | 写 | 重置本轮的证据评估，保存当前状态 |
@@ -68,6 +69,10 @@ If a required client is unavailable, mark that check as untested and give a repr
 | `review` | 读 | 查看当前材料、评审缺口、签收和范围提示。不会切换阶段 |
 
 **退出状态。** `check` 成功表示结构和同步正常。`ready` 或 `review` 返回 2 表示需要补充或处理阻断，返回 1 表示数据、引用、调用或同步错误。`review` 返回 0 仅表示可送审。接受结果与许可范围必须另有证据。
+
+**可选草案比对。** 活动 T 的 Scope 只列一个明确的 `Docs/Proposals/Name.md` 时，主会话保存派工后运行 `node Studio/memory.cjs handoff T4 Docs/Proposals/Economy-v0.1.md`。文件名以英文字母或数字开头，可含英文句点、下划线与短横线。其他布局人工核对。将返回的 `stamp` 放入启动词。启动与交稿前各运行一次同一命令，末尾追加收到的值。不要把指纹写回它所依据的文件。
+
+指纹覆盖 PROJECT、T、路径、GDD、系统工作稿和引用的 D。`snapshot` 和 `unchanged` 返回 0。返回 2 需复核。`recheck` 表示输入有变化，可能只是回执或无关编辑，须比对实际差异并记录。`compare-existing` 表示已有稿，保留原件，同时看 `changed` 判断输入有无变化。`hold` 提示有人写入、任务不活跃、路径不符或依赖异常。返回 1 表示资料或调用错误。仍须人工核对实际权限、其他来源、版本与写入归属。此命令不锁文件，不裁定冲突。见[第二册第 8.1 节](Template.zh-CN.md)。
 
 ### 1.4　一个完整的保存周期
 
@@ -909,6 +914,10 @@ git status --short
 ## 05　可选 Art Studio 接驳
 
 ### 5.1　运行条件与作用域
+
+`pythonOnPath` 仅提示 PATH 上存在 Python 相关名称，可能只是别名。`bridgePython.source` 和 `candidate` 另列启动器的候选来源与类型。选定位置缺失不能推断整台机器未安装。`PROP_PYTHON` 建议指定可信可执行文件绝对路径，指定失效也不会静默切换。启动器跳过商店别名。常规首次检查不运行解释器。
+
+核实来源后执行 `node Studio/first-run.cjs --check-python`，只查询本地版本。`compatible` 表示版本达到 3.11，`too-old` 表示版本过低，`missing` 表示选定位置缺失。跳过、未知、别名或探测失败均为 `unverified`。`artStudio` 保持 `not-checked`。只有获准执行 `.\Studio\art.ps1 status` 后才能核实 `connected` 和目标代号。两个根目录不能相同或相互包含，冲突处理见[第二册第 1.5 节](Template.zh-CN.md)。
 
 游戏记录工具与接驳工具分开运行。`node Studio/memory.cjs`、常规钩子及简报页面不读取工作室。接驳使用 Python 3.11 或以上的标准库。Windows 可用 `.\Studio\art.ps1`，其顺序为 `PROP_PYTHON`、随本机 Node 环境找到的配套解释器、`python.exe`。直接运行 `python -B -X utf8 Studio/art_bridge.py` 可使用同一组子命令。解释器、工作室脚本和资产来源分别核实可信性。
 

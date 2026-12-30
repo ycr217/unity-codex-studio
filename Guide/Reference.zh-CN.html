@@ -181,6 +181,7 @@ If a required client is unavailable, mark that check as untested and give a repr
 <td>读</td>
 <td>检查开工字段和显式依赖，随后核实实际环境、未决问题和写入边界</td>
 </tr>
+<tr><td><code>handoff T4 Docs/Proposals/Economy-v0.1.md [stamp]</code></td><td>读</td><td>比对独立专项草案与已保存的任务约定。不写入、不授予权限。</td></tr>
 <tr>
 <td><code>finish</code></td>
 <td>写</td>
@@ -208,6 +209,8 @@ If a required client is unavailable, mark that check as untested and give a repr
 </tr>
 </tbody></table></div>
 <p><strong>退出状态。</strong> <code>check</code> 成功表示结构和同步正常。<code>ready</code> 或 <code>review</code> 返回 2 表示需要补充或处理阻断，返回 1 表示数据、引用、调用或同步错误。<code>review</code> 返回 0 仅表示可送审。接受结果与许可范围必须另有证据。</p>
+<p><strong>可选草案比对。</strong> 活动 T 的 Scope 只列一个明确的 <code>Docs/Proposals/Name.md</code> 时，主会话保存派工后运行 <code>node Studio/memory.cjs handoff T4 Docs/Proposals/Economy-v0.1.md</code>。文件名以英文字母或数字开头，可含英文句点、下划线与短横线。其他布局人工核对。将返回的 <code>stamp</code> 放入启动词。启动与交稿前各运行一次同一命令，末尾追加收到的值。不要把指纹写回它所依据的文件。</p>
+<p>指纹覆盖 PROJECT、T、路径、GDD、系统工作稿和引用的 D。<code>snapshot</code> 和 <code>unchanged</code> 返回 0。返回 2 需复核。<code>recheck</code> 表示输入有变化，可能只是回执或无关编辑，须比对实际差异并记录。<code>compare-existing</code> 表示已有稿，保留原件，同时看 <code>changed</code> 判断输入有无变化。<code>hold</code> 提示有人写入、任务不活跃、路径不符或依赖异常。返回 1 表示资料或调用错误。仍须人工核对实际权限、其他来源、版本与写入归属。此命令不锁文件，不裁定冲突。见<a href="Template.zh-CN.html">第二册第 8.1 节</a>。</p>
 <h3 id="s1-4"><a href="#s1-4"><span>1.4</span>一个完整的保存周期</a></h3>
 <ol>
 <li>以 <code>next</code> 恢复现场。新方向首个基线可取 <code>Revision: G1</code>。在首次形成可说明的方案时执行 <code>new gdd</code>。读取 <code>spec gdd</code>，替换所有占位。纯咨询或只读任务保持原状。</li>
@@ -1485,6 +1488,8 @@ git status --short
 <p><strong>从 V1.1 升级</strong>　合并 <code>AGENTS.md</code>、局部技能、<code>Studio/catalog.json</code>、<code>Studio/layout.cjs</code>、测试与 Git 规则，保留当前 <code>PROJECT.md</code>、游戏署名和实际决策。将适用于模板的许可和第三方说明与项目自身许可分开存放，避免覆盖现有许可文件。确认主会话、岗位约束、入口场景与工作区实际匹配。新版本号只标识模板发行。</p>
 <h2 id="ch05"><a href="#ch05"><span>05</span>可选 Art Studio 接驳</a></h2>
 <h3 id="s5-1"><a href="#s5-1"><span>5.1</span>运行条件与作用域</a></h3>
+<p><code>pythonOnPath</code> 仅提示 PATH 上存在 Python 相关名称，可能只是别名。<code>bridgePython.source</code> 和 <code>candidate</code> 另列启动器的候选来源与类型。选定位置缺失不能推断整台机器未安装。<code>PROP_PYTHON</code> 建议指定可信可执行文件绝对路径，指定失效也不会静默切换。启动器跳过商店别名。常规首次检查不运行解释器。</p>
+<p>核实来源后执行 <code>node Studio/first-run.cjs --check-python</code>，只查询本地版本。<code>compatible</code> 表示版本达到 3.11，<code>too-old</code> 表示版本过低，<code>missing</code> 表示选定位置缺失。跳过、未知、别名或探测失败均为 <code>unverified</code>。<code>artStudio</code> 保持 <code>not-checked</code>。只有获准执行 <code>.\Studio\art.ps1 status</code> 后才能核实 <code>connected</code> 和目标代号。两个根目录不能相同或相互包含，冲突处理见<a href="Template.zh-CN.html">第二册第 1.5 节</a>。</p>
 <p>游戏记录工具与接驳工具分开运行。<code>node Studio/memory.cjs</code>、常规钩子及简报页面不读取工作室。接驳使用 Python 3.11 或以上的标准库。Windows 可用 <code>.\Studio\art.ps1</code>，其顺序为 <code>PROP_PYTHON</code>、随本机 Node 环境找到的配套解释器、<code>python.exe</code>。直接运行 <code>python -B -X utf8 Studio/art_bridge.py</code> 可使用同一组子命令。解释器、工作室脚本和资产来源分别核实可信性。</p>
 <div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
 <thead>

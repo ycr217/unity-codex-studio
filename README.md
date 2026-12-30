@@ -27,7 +27,7 @@ Start with the **[Template Guide](Guide/Template.md)**. Agree on scope in the ma
 | Volume | What it covers |
 |---|---|
 | [1 · Development Methodology](Guide/Methodology.md) | Design, multiplayer validation, technical decisions, production, delivery, code quality, Git, art responsibilities and worked examples |
-| [2 · Template Guide](Guide/Template.md) | Setup, responsibilities across seven stages, the brief, all 74 files including 17 Chinese companions, 21 record types and two optional art records |
+| [2 · Template Guide](Guide/Template.md) | Setup, responsibilities across seven stages, the brief, template file inventory, 21 record types and two optional art records |
 | [3 · Technical Reference](Guide/Reference.md) | Rules, commands, reviews, fields for all 23 record types, the art bridge and troubleshooting |
 
 [Handbook](Guide/Handbook.md) · [Research and design decisions](Guide/Research.md) · [Team roles](Team.md) · [Brief maintenance](brief/README.md)
@@ -60,7 +60,7 @@ At Stage 03 or before the first authorized prototype, the lead agent confirms th
 
 **Choose tools.** Open the studio’s `Dashboard/Flow.html` to change one order, a game or machine defaults. Hunyuan3D, Tripo and Blender MCP start disabled in the general package. File handoff alone is supported. See the studio’s `Guide/Workflow.html`.
 
-**Connect an existing studio.** The template includes the game side of the bridge. Keep GameAssets separate. Send this once from the root of each new game clone.
+**Connect an existing studio.** Keep `Games/Forest/`, `GameAssets/` and `Templates/unity-codex-studio/` separate. Game and studio roots must differ and neither may contain the other. Leave the template unbound. For authorized checks on Windows use `.\Studio\art.ps1 status`. See [Quick start](Guide/QuickStart.md) for interpreter checks and relocation. Send this once from the root of each new game clone.
 
 ```text
 Connect this game to the local Art Studio. Verify the game directory, project ID
@@ -80,6 +80,8 @@ For a temporary location, set `ART_STUDIO_ROOT` in the local session. The bridge
 | `AGENTS.md` | Standing rules, ownership, verification and stopping conditions |
 | `PROJECT.md` | Current stage, scope, version, evidence and sign-off history |
 | `brief/Brief.html` | Results, risks, open decisions, personal effort, playtest entry and progress by area |
+| `Studio/Boards.html` | Optional offline viewer for selected game briefs, studio overviews and workflow snapshots. See [Quick start](Guide/QuickStart.md) for refresh and file selection. |
+| [Team.md](Team.md) | Independent author and read-only reviewer prompts, start receipt and return to the lead |
 | `.agents/skills/unity-studio-workflow/SKILL.md` | How the lead resumes work, selects records, updates, verifies and delivers |
 | `.codex/agents/` | 19 optional specialists. The main session uses the client’s settings. |
 | `Studio/catalog.json` | Stages, document formats, required fields and exclusions |
@@ -99,7 +101,7 @@ node Studio/memory.cjs check
 node Studio/memory.cjs next
 node Studio/memory.cjs plan
 node Studio/memory.cjs spec gdd
-node --test Studio/workflow.test.cjs
+node --test Studio/workflow.test.cjs Studio/first-run.test.cjs Studio/handoff.test.cjs Studio/boards.test.cjs
 ```
 
 Use `node Studio/memory.cjs finish` to save and synchronize state. Exit code 2 from `review` indicates outstanding gaps, as expected in an empty project. Unity requires separate verification. The template never advances stages, commits or publishes automatically.
