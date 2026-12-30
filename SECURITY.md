@@ -2,7 +2,7 @@
 
 **English** · [简体中文](SECURITY.zh-CN.md)
 
-V1.2 is the maintained version. Verify release asset names and SHA-256 checksums when downloading. Review scripts and hooks before trusting them. Configuration describes the workflow. Check execution permissions, external transfers, charges and publication separately in the actual environment.
+V1.3 is the maintained version. Verify release asset names and SHA-256 checksums when downloading. Review scripts and hooks before trusting them. Configuration describes the workflow. Check execution permissions, external transfers, charges and publication separately in the actual environment.
 
 ## Report privately
 

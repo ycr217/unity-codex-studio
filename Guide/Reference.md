@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Reference.zh-CN.md)
 
-Volume III　Configuration, commands and record formats　·　V1.2　·　[Template Guide](Template.md)　·　[Development Methodology](Methodology.md)　·　[Handbook](Handbook.md)
+Volume III　Configuration, commands and record formats　·　V1.3　·　[Template Guide](Template.md)　·　[Development Methodology](Methodology.md)　·　[Handbook](Handbook.md)
 
 **Audience**　Technical leads, lead agents and template maintainers can consult this reference as needed. For everyday reviews, use Volume II. Run commands from the repository root. Only run commands that write files in an authorized project or an isolated test copy.
 
@@ -876,7 +876,7 @@ On a fresh template, the last command should exit with code 2 because direction 
 
 ### 4.3　Upgrading an existing game by comparing changes
 
-Preserve the original branch, actual game files and uncommitted work first. Compare in a separate branch or copy. V1.2 identifies the template release. The `version` in `Studio/catalog.json` is an independent internal format number. V5, V0.5 and RC1 in examples refer to fictional game versions. Never overwrite `PROJECT.md`, `Docs/`, `brief/brief.json` or the actual project with a blank template. Merge only the shared changes you need. Existing game repositories do not automatically inherit template updates.
+Preserve the original branch, actual game files and uncommitted work first. Compare in a separate branch or copy. V1.3 identifies the template release. The `version` in `Studio/catalog.json` is an independent internal format number. V5, V0.5 and RC1 in examples refer to fictional game versions. Never overwrite `PROJECT.md`, `Docs/`, `brief/brief.json` or the actual project with a blank template. Merge only the shared changes you need. Existing game repositories do not automatically inherit template updates.
 
 When migrating older structures, reassess the stage against actual deliverables. Prototypes and slices belong in 04, production in 05 and scope reduction and polish in 06. Check Version and Criteria in T records and retain historical decision IDs. Migrate handwritten history to Stage history using original sources. Before the first synchronization, check for ID conflicts, production allowance already used and existing authorizations. Leave entries without sources pending review.
 
@@ -913,13 +913,13 @@ Game record tools and the bridge run separately. `node Studio/memory.cjs`, regul
 | Scope | Requirements |
 |---|---|
 | Game root | The game repository root contains `AGENTS.md`, `PROJECT.md` and `Studio/art_bridge.py`. Connect only the regular integration checkout. Leave the original template, samples and second worktrees unbound |
-| Art Studio root | A compatible Art Studio V1.2 installation with `Tools/art_studio.py`, `Tools/game_assets.py`, `Config/catalog.json` containing `schema_version = 2`, `Library/` and `Projects/`. Tools check structure. The operator verifies implementation and origin |
+| Art Studio root | A compatible Art Studio V1.3 installation with `Tools/art_studio.py`, `Tools/game_assets.py`, `Config/catalog.json` containing `schema_version = 2`, `Library/` and `Projects/`. Tools check structure. The operator verifies implementation and origin |
 | Paths | Prefer `ART_STUDIO_ROOT` explicitly set to a trusted absolute path in the current process. Otherwise read `.config/unity-codex-studio/root.json` under the user's home directory, created by Art Studio's `flow register`. Run independently if neither exists. Keep the roots outside each other. Avoid symlinks, junctions and parent traversal |
 | Local permissions | `status` is read-only. Connecting or disconnecting requires write access to local Art Studio bindings. Delivery processing requires permission to run trusted Art Studio scripts. Check game and Art Studio write access separately |
 | Project identifiers | Begin with an ASCII letter. Subsequent characters can be ASCII letters, digits, hyphens or underscores. Project codes allow up to 62 characters and order IDs up to 64. Leave room for a suffix in `<project>-<nonempty-suffix>`. Avoid Windows device names and the project code Library |
 | Local storage | Art Studio stores the project code and local game path in `Production/Sources/<project>.json`. Keep this binding out of the game repository. Never set executable locations from orders or downloaded content |
 
-**Local registration and game bindings**　First run `python -B Tools/workflow.py register` from the trusted Art Studio root. Query it with `location`. To disconnect one game, run `python -B Studio/art_bridge.py disconnect Forest` in its original checkout and verify. In V1.2, `unregister` removes machine registration only when no bindings remain. Otherwise it returns 2 and keeps the registration. The `ART_STUDIO_ROOT` environment variable works independently. Older versions lack this safeguard.
+**Local registration and game bindings**　First run `python -B Tools/workflow.py register` from the trusted Art Studio root. Query it with `location`. To disconnect one game, run `python -B Studio/art_bridge.py disconnect Forest` in its original checkout and verify. In V1.3, `unregister` removes machine registration only when no bindings remain. Otherwise it returns 2 and keeps the registration. The `ART_STUDIO_ROOT` environment variable works independently. Older versions lack this safeguard.
 
 ### 5.2　Game-side commands
 
@@ -1003,10 +1003,16 @@ For end-to-end checks, use an isolated mock game and test studio. Cover an absen
 
 **Related reading**　[Development Methodology](Methodology.md)　·　[Template Guide](Template.md)　·　[Delegation rules](../Team.md)　·　[Brief input contract](../brief/README.md)　·　[Research](Research.md)
 
-### 5.6　V1.2 privacy and compatibility
+### 5.6　V1.3 privacy and compatibility
 
 `inspect ID` revalidates the order, approval, version, dependency rights and delivery fingerprint inside Art Studio. The game console returns only identity, scope, warnings and a delivery verification summary. Never bypass this boundary by copying raw delivery JSON. Redact sensitive information in business text such as `warningNote`. Receipts remain bound to the original delivery fingerprint. Art Studio also supports fingerprints calculated from verification summaries by older bridges. Preserve production records and avoid manual changes to delivery files.
 
 Art Studio's `summary` reports only asset counts, counts by quality status and job counts. Restrict `dashboard`, `show`, `scope`, raw jobs and logs to trusted local use. If the target workflow is blocked, `set`, `apply` and `reset` return 2 and `saved=false`, preserving previous values. Use one `apply` operation to repair several missing steps. Change switches and paths separately. Pixel-specific Unity delivery requires Windows, Unity 6000.7, the Built-in Render Pipeline and Unity CLI. File delivery has no such prerequisites.
 
 Automatic receipts support only `Game/Assets/` or `Assets/` in a root project. Other roots can run general directory checks. Both sides must review path support before integration. Until supported, document actual verification and gaps in the task and leave the receipt pending. Never copy assets into fabricated paths.
+
+**V1.3 · Portable prop checks**　At the studio root, `python -B Tools/portable_asset.py Staging/Lamp/payload --prepare Staging/Lamp/draft.json --out Staging/Lamp/checked.json` indexes two existing reviews. Start with a fresh payload and a draft spec listing `preview`, `parts`, `runtime` and `authoring`. Use `register --portable` with the checked spec once. A tool that already registered a version must not register it again. The optional `studio-portable-1` profile keeps the v2 manifest and bridge protocol.
+
+**Verify an export**　Use the exact key returned by registration, for example `python -B Tools/game_assets.py archive Projects/Forest/3D/Props/Lamp/v001 Lamp.zip`. Extract it into a short, new path. Run `python -B Tools/portable_asset.py <version-folder>` on the folder containing `asset.json`. Check manifests, local links and review hashes. Inspect real models and textures separately. If assembly depends on another registered asset, keep its exact dependency and use ordinary registration.
+
+**Recovery**　Some migrated packages include `Source/Restore.py`. In a trusted version folder, run `python -B Source/Restore.py ../RecoveredLamp` with an unused destination. It reconstructs original inputs and checks file fingerprints. Building scripts, fonts, third-party tools and Unity behavior require separate checks. Preserve registered history and create a new version for a revision.

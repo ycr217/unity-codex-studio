@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Methodology.zh-CN.md)
 
-Volume 1 · Production and acceptance · V1.2 · [Template Guide](Template.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
+Volume 1 · Production and acceptance · V1.3 · [Template Guide](Template.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
 
 **Who this is for** Independent developers and small teams managing production from concept to delivery. Start with Chapters 1–4. During implementation, consult Chapters 5–8 as risks arise. Section 7.6 explains when to use Art Studio and how to manage art costs across all seven stages. Chapter 9 uses single-player and multiplayer examples to show how one delivery can inform the next investment decision.
 
@@ -606,7 +606,7 @@ The lead agent first checks dimensions, origin, collisions, rig, materials and c
 | 06 Scope freeze | Which deviations actually affect play or delivery? | Recheck the most visible deviations, memory, loading and presentation on target hardware. Retain a recoverable version |
 | 07 Release and support | Can the game be recovered and used legally outside the studio environment? | A clean copy builds or can be restored by documented steps. Dependencies and licenses are complete, with traceable versions and rollback steps |
 
-**Changing tools** Define delivery requirements for one asset before selecting production steps. Studio V1.2 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.
+**Changing tools** Define delivery requirements for one asset before selecting production steps. Studio V1.3 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.
 
 **Four decisions for one sample**
 
@@ -622,6 +622,10 @@ The lead agent first checks dimensions, origin, collisions, rig, materials and c
 See [Volume 2, Chapter 9](Template.md) for setup, cross-project handoffs and disconnection. See [Volume 3, Chapter 5](Reference.md) for tool checks and recovery.
 
 **Further reading** [OpenAI subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+
+**Close a standalone prop**　Ask the studio to export one version into an empty folder. Check the editable source, textures, runtime files, part contract and two review records with the original production path unavailable. Reopen the source and import the export with automatic texture search disabled. For example, a repaired lever should have a recorded pivot, travel limits and a repeatable return test. Keep the earlier fault and the latest result together.
+
+**Keep acceptance explicit**　A successful file check establishes integrity. Test interaction and materials in the target Unity scene, show the result from the player camera and record the producer's decision separately. A shared component that is still required retains its exact dependency key. Keep the source package in the studio and import only the agreed runtime files.
 
 ## 08 How the technical lead participates
 

@@ -1,6 +1,6 @@
-# Game lead · Art Studio handoff V1.2
+# Game lead · Art Studio handoff V1.3
 
-Read this procedure only for a requested bridge operation or a game task using Studio. The provider is a separate local project. Never load its production skills or production instructions in the game. The game works without it. Human instructions are in [Template, chapter 9](../Guide/Template.md). Command details are in [Reference, chapter 5](../Guide/Reference.md).
+Read this procedure only for a requested bridge operation or a game task using Studio. The provider is a separate local project. Never load its production skills or production instructions in the game. The game works without it. In a full game checkout, see Guide/Template.md (chapter 9) and Guide/Reference.md (chapter 5). The standalone bridge copy can also refer to the [online template guide](https://github.com/ycr217/unity-codex-studio/blob/V1.3/Guide/Template.md) and [technical reference](https://github.com/ycr217/unity-codex-studio/blob/V1.3/Guide/Reference.md).
 
 ## Connect once, only on request
 
@@ -34,3 +34,7 @@ Read this procedure only for a requested bridge operation or a game task using S
 
 Use `inspect ID` for a validated scope, dependency warnings and file hashes. Never paste the private delivery JSON, raw proof, contract or approval text into a game, brief or chat. Resolve open license conditions with the Studio owner. Preserve references and hashes. Use an exclusive feature path or `Game/Assets/_Project/Art/` for accepted output. Existing games keep their layout. The built-in receipt supports a Unity root at Game/ or the repository root. For another location agree on a reviewed adapter or keep the actual test evidence in the task without claiming an automatic receipt.
 On explicit removal, run `disconnect PROJECT` in the original game first. Check the resulting game status and the Studio binding count. `unregister` affects the workstation and requires separate intent after every binding is removed. Never detach unrelated games for convenience.
+
+## Receiving a portable prop
+
+Use the exact version chosen for the order. A library version and its authoring revision are separate identifiers. Review the studio's evidence summary and open issues. Keep the runtime model, required textures and authorized supporting data together. Keep editable source, original reviews, rebuild scripts, raw evidence and unrelated history in the studio. Never auto-run a recovery script or register a studio from an asset. Verify the import, pivot, motion limits, collisions, materials and player view in the target project before recording results. Integrity, rights, producer sign-off and in-game validation are separate checks.
