@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Unity × Codex 技术参考手册 · V1.2</title><style>:root{--key:#514592}*{box-sizing:border-box}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Unity × Codex Technical Reference · V1.2</title><style>:root{--key:#514592}*{box-sizing:border-box}
 :root{--ink:#1b2d3c;--grey:#536776;--line:#d8e1e5;--paper:#fff;--pale:color-mix(in srgb,var(--key) 6%,white);--bar:67px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}
 a{color:var(--key);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
@@ -68,1634 +68,613 @@ body .tab tbody td:not(:first-child)::before{display:block;content:attr(data-col
 body .tab tbody td code{font-size:14px}
 }
 @media print{@page{margin:15mm}body{font:10pt/1.55 "Microsoft YaHei",sans-serif}header,aside,.quick,.stage,.copy,footer,.spec,.skip{display:none!important}.layout{display:block;max-width:100%;padding:0}main{padding:0}h1{font-size:21pt}h2,h3{break-after:avoid}h2{margin:22px 0 10px;font-size:16pt}h3{font-size:13pt}tr,.code{break-inside:avoid}thead{display:table-header-group}.tab,pre{overflow:visible}table,.t3 table,.t4 table,.t5 table{min-width:0!important;font-size:9pt}td,th{padding:5px}td code{font-size:8pt}pre{border:1px solid #aaa;color:#111;background:none;padding:10px}.found{background:transparent!important;outline:0}}
-</style></head><body class="book3" id="top"><a class="skip" href="#main">跳至正文</a><header><div class="top"><a class="brand" href="Handbook.html"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7v14M29 9l-13 7M9 6l13 7v8"/></svg>Unity × Codex</a><nav aria-label="手册切换"><a href="Handbook.html" >手册总览</a><a href="Methodology.html" >开发方法论</a><a href="Template.html" >模板使用手册</a><a href="Reference.html" aria-current="page">技术参考手册</a></nav><a href="../brief/Brief.html" class="brief">项目简报 ↗</a><button id="print">打印</button></div></header><div class="layout"><aside><div class="side"><div class="search"><input type="search" id="query" autocomplete="off" aria-label="搜索本册" placeholder="搜索本册 · 文件、命令、术语"><button id="clear" aria-label="清空搜索" hidden>×</button></div><div class="toclabel"><b id="count" aria-live="polite">本册目录</b><button id="show" aria-expanded="false">展开目录</button></div><nav id="toc" aria-label="目录"><a href="#ch01" class="lev2"><b>01</b><span>Codex 项目指令与工具</span></a><a href="#s1-1" class="lev3"><b>1.1</b><span>指令作用域</span></a><a href="#s1-2" class="lev3"><b>1.2</b><span>规则编写方法</span></a><a href="#s1-3" class="lev3"><b>1.3</b><span>主 Agent 的命令</span></a><a href="#s1-4" class="lev3"><b>1.4</b><span>一个完整的保存周期</span></a><a href="#s1-5" class="lev3"><b>1.5</b><span>本地钩子与恢复检查</span></a><a href="#s1-6" class="lev3"><b>1.6</b><span>配置与调度</span></a><a href="#ch02" class="lev2"><b>02</b><span>评审与同步机制</span></a><a href="#s2-1" class="lev3"><b>2.1</b><span>索引如何选择材料</span></a><a href="#s2-2" class="lev3"><b>2.2</b><span>从开工到评审</span></a><a href="#s2-3" class="lev3"><b>2.3</b><span>状态回写和历史</span></a><a href="#s2-4" class="lev3"><b>2.4</b><span>简报输入与多人判定</span></a><a href="#ch03" class="lev2"><b>03</b><span>文档规范速查</span></a><a href="#s3-1" class="lev3"><b>3.1</b><span>格式和维护责任</span></a><a href="#s3-2" class="lev3"><b>3.2</b><span>项目索引（index）</span></a><a href="#s3-3" class="lev3"><b>3.3</b><span>任务交接与生产批次（task）</span></a><a href="#s3-4" class="lev3"><b>3.4</b><span>正式决定与专项授权（decision）</span></a><a href="#s3-5" class="lev3"><b>3.5</b><span>制作人简报（brief）</span></a><a href="#s3-6" class="lev3"><b>3.6</b><span>一页游戏设计（gdd）</span></a><a href="#s3-7" class="lev3"><b>3.7</b><span>系统索引（map）</span></a><a href="#s3-8" class="lev3"><b>3.8</b><span>技术架构（arch）</span></a><a href="#s3-9" class="lev3"><b>3.9</b><span>原型与试玩记录（play）</span></a><a href="#s3-10" class="lev3"><b>3.10</b><span>交付路线与近期任务（roadmap）</span></a><a href="#s3-11" class="lev3"><b>3.11</b><span>垂直切片评审（slice）</span></a><a href="#s3-12" class="lev3"><b>3.12</b><span>收敛与打磨清单（polish）</span></a><a href="#s3-13" class="lev3"><b>3.13</b><span>候选与交付记录（release）</span></a><a href="#s3-14" class="lev3"><b>3.14</b><span>风险实验（trial）</span></a><a href="#s3-15" class="lev3"><b>3.15</b><span>系统规则（system）</span></a><a href="#s3-16" class="lev3"><b>3.16</b><span>多人交互与状态（multi）</span></a><a href="#s3-17" class="lev3"><b>3.17</b><span>美术与样件标准（art）</span></a><a href="#s3-18" class="lev3"><b>3.18</b><span>资源台账（assets）</span></a><a href="#s3-19" class="lev3"><b>3.19</b><span>界面与操作（ux）</span></a><a href="#s3-20" class="lev3"><b>3.20</b><span>持久化与兼容（save）</span></a><a href="#s3-21" class="lev3"><b>3.21</b><span>内容与关卡规格（content）</span></a><a href="#s3-22" class="lev3"><b>3.22</b><span>缺陷与遗留风险（issues）</span></a><a href="#s3-23" class="lev3"><b>3.23</b><span>验证矩阵（qa）</span></a><a href="#s3-24" class="lev3"><b>3.24</b><span>平台与运营要求（delivery）</span></a><a href="#ch04" class="lev2"><b>04</b><span>维护、故障与升级</span></a><a href="#s4-1" class="lev3"><b>4.1</b><span>最短诊断路径</span></a><a href="#s4-2" class="lev3"><b>4.2</b><span>模板维护与回归</span></a><a href="#s4-3" class="lev3"><b>4.3</b><span>既有游戏的差异升级</span></a><a href="#s4-4" class="lev3"><b>4.4</b><span>Unity 目录检查与迁移</span></a><a href="#ch05" class="lev2"><b>05</b><span>可选 Art Studio 接驳</span></a><a href="#s5-1" class="lev3"><b>5.1</b><span>运行条件与作用域</span></a><a href="#s5-2" class="lev3"><b>5.2</b><span>游戏端命令</span></a><a href="#s5-3" class="lev3"><b>5.3</b><span>单据格式与版本关系</span></a><a href="#s5-4" class="lev3"><b>5.4</b><span>同步方向与状态判断</span></a><a href="#s5-5" class="lev3"><b>5.5</b><span>故障、升级与回归</span></a><a href="#s5-6" class="lev3"><b>5.6</b><span>V1.2 的隐私和兼容性</span></a></nav><nav id="results" aria-label="搜索结果" hidden></nav></div></aside><main id="main"><div class="meta"><strong>第三册  /  配置与维护</strong><span>V1.2　·　2026.12</span></div><h1>Unity × Codex 技术参考手册</h1><div class="quick"><a href="#s1-3" >命令表</a><a href="#ch02" >评审机制</a><a href="#s3-2" >项目索引</a><a href="#s3-3" >任务 T</a><a href="#s3-4" >决定 D</a><a href="#ch04" >排错</a><a href="#ch05" >Art Studio</a></div><article><p><strong>使用范围</strong>　技术负责人、主 Agent 及模板维护者按需查阅。日常评审可直接使用第二册。命令均以仓库根为工作目录，写入操作仅在已授权的实际项目或独立测试副本执行。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>需要解决的问题</th>
-<th>定位</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>项目指令是否生效，如何保存和恢复</td>
-<td>第 1 章</td>
-</tr>
-<tr>
-<td>如何确定评审对象，哪些校验可以自动完成</td>
-<td>第 2 章</td>
-</tr>
-<tr>
-<td>索引、T、D、简报或任一种专业资料如何填写</td>
-<td>第 3 章，按名称或文件名查找</td>
-</tr>
-<tr>
-<td>如何排错、验证与维护模板</td>
-<td>第 4 章</td>
-</tr>
-<tr>
-<td>如何连接 Art Studio、核对单据、排查接入与解绑</td>
-<td>第 5 章</td>
-</tr>
-</tbody></table></div>
-<h2 id="ch01"><a href="#ch01"><span>01</span>Codex 项目指令与工具</a></h2>
-<p><code>AGENTS.md</code> 适合保存跨任务反复适用的规则。阶段、目标和任务进度写入 <code>PROJECT.md</code>。两类信息分开维护，可以避免已失效的临时约束继续影响后续工作。</p>
-<h3 id="s1-1"><a href="#s1-1"><span>1.1</span>指令作用域</a></h3>
-<p>Codex 启动时读取适用的全局和项目指令。全局配置通常位于 <code>~/.codex</code>，设置 <code>CODEX_HOME</code> 时使用对应目录。项目指令通常从 Git 根目录向当前工作目录逐层查找，每层优先读取非空的 <code>AGENTS.override.md</code>，其次为 <code>AGENTS.md</code> 和已配置的候选文件。</p>
-<p>从根目录启动的会话不应假定所有子目录指令均已加载。局部规则可以通过对应目录启动会话，或由根目录指令明确规定在修改该路径前读取。项目指令的默认合并容量为 32 KiB，具体设置以所用客户端为准。</p>
-<h3 id="s1-2"><a href="#s1-2"><span>1.2</span>规则编写方法</a></h3>
-<p>每条规则应说明适用条件、责任人、操作、证据和无法完成时的处理。优先从已发生的错误提取规则。能够稳定自动检测的问题应转为测试。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>触发条件</th>
-<th>执行动作</th>
-<th>验收证据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>修改共享计分</td>
-<td>验证正常提交、重发和新局迟到请求</td>
-<td>裁决结果、各端读数、版本与未测环境</td>
-</tr>
-<tr>
-<td>移动 Unity 资源</td>
-<td>保留对应 <code>.meta</code>，检查场景和 Prefab 引用</td>
-<td>GUID 一致，重新打开后引用有效</td>
-</tr>
-<tr>
-<td>多人并行修改</td>
-<td>指定共享文件的唯一写入者，分配可写目录</td>
-<td>文件归属、集成顺序、合并后的复测结果</td>
-</tr>
-<tr>
-<td>仅咨询或明确只读</td>
-<td>限于检查与说明</td>
-<td>无文件变更</td>
-</tr>
-</tbody></table></div>
-<p><strong>指令示例</strong></p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">When a change affects shared scoring, verify duplicate requests and round resets.
+.top nav{flex-wrap:wrap}.stage a{min-width:95px}.meta{flex-wrap:wrap;gap:8px} @media(max-width:1000px){.top{gap:8px;font-size:13px}} @media(max-width:850px){.top nav{justify-content:flex-start;gap:14px}} </style></head><body class="book3" id="top"><a class="skip" href="#main">Skip to content</a><header><div class="top"><a class="brand" href="Handbook.html"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7v14M29 9l-13 7M9 6l13 7v8"/></svg>Unity × Codex</a><nav aria-label="Manuals"><a href="Handbook.html" >Handbook</a><a href="Methodology.html" >Methodology</a><a href="Template.html" >Template Guide</a><a href="Reference.html" aria-current="page">Reference</a></nav><a href="../brief/Brief.html" class="brief">Brief ↗</a><button id="print">Print</button></div></header><div class="layout"><aside><div class="side"><div class="search"><input type="search" id="query" autocomplete="off" aria-label="Search this volume" placeholder="Search this volume"><button id="clear" aria-label="Clear search" hidden>×</button></div><div class="toclabel"><b id="count" aria-live="polite">Contents</b><button id="show" aria-expanded="false">Show contents</button></div><nav id="toc" aria-label="Contents"><a href="#ch01" class="lev2"><b>01</b><span>Codex project instructions and tools</span></a><a href="#s1-1" class="lev3"><b>1.1</b><span>Instruction scope</span></a><a href="#s1-2" class="lev3"><b>1.2</b><span>Writing rules</span></a><a href="#s1-3" class="lev3"><b>1.3</b><span>Commands for the lead agent</span></a><a href="#s1-4" class="lev3"><b>1.4</b><span>A complete save cycle</span></a><a href="#s1-5" class="lev3"><b>1.5</b><span>Local hooks and recovery checks</span></a><a href="#s1-6" class="lev3"><b>1.6</b><span>Configuration and delegation</span></a><a href="#ch02" class="lev2"><b>02</b><span>Review and synchronization</span></a><a href="#s2-1" class="lev3"><b>2.1</b><span>How the index selects documents</span></a><a href="#s2-2" class="lev3"><b>2.2</b><span>From starting work to review</span></a><a href="#s2-3" class="lev3"><b>2.3</b><span>Status updates and history</span></a><a href="#s2-4" class="lev3"><b>2.4</b><span>Brief inputs and multiplayer criteria</span></a><a href="#ch03" class="lev2"><b>03</b><span>Document specifications at a glance</span></a><a href="#s3-1" class="lev3"><b>3.1</b><span>Format and maintenance responsibilities</span></a><a href="#s3-2" class="lev3"><b>3.2</b><span>Project index (index)</span></a><a href="#s3-3" class="lev3"><b>3.3</b><span>Task handoffs and production batches (task)</span></a><a href="#s3-4" class="lev3"><b>3.4</b><span>Formal decisions and specific authorizations (decision)</span></a><a href="#s3-5" class="lev3"><b>3.5</b><span>Producer brief (brief)</span></a><a href="#s3-6" class="lev3"><b>3.6</b><span>One-page game design (gdd)</span></a><a href="#s3-7" class="lev3"><b>3.7</b><span>Systems index (map)</span></a><a href="#s3-8" class="lev3"><b>3.8</b><span>Technical architecture (arch)</span></a><a href="#s3-9" class="lev3"><b>3.9</b><span>Prototype and playtest records (play)</span></a><a href="#s3-10" class="lev3"><b>3.10</b><span>Delivery roadmap and near-term tasks (roadmap)</span></a><a href="#s3-11" class="lev3"><b>3.11</b><span>Vertical slice review (slice)</span></a><a href="#s3-12" class="lev3"><b>3.12</b><span>Scope reduction and polish checklist (polish)</span></a><a href="#s3-13" class="lev3"><b>3.13</b><span>Candidate and delivery records (release)</span></a><a href="#s3-14" class="lev3"><b>3.14</b><span>Risk experiment (trial)</span></a><a href="#s3-15" class="lev3"><b>3.15</b><span>System rules (system)</span></a><a href="#s3-16" class="lev3"><b>3.16</b><span>Multiplayer interaction and state (multi)</span></a><a href="#s3-17" class="lev3"><b>3.17</b><span>Art and sample standards (art)</span></a><a href="#s3-18" class="lev3"><b>3.18</b><span>Asset ledger (assets)</span></a><a href="#s3-19" class="lev3"><b>3.19</b><span>Interface and controls (ux)</span></a><a href="#s3-20" class="lev3"><b>3.20</b><span>Persistence and compatibility (save)</span></a><a href="#s3-21" class="lev3"><b>3.21</b><span>Content and level specifications (content)</span></a><a href="#s3-22" class="lev3"><b>3.22</b><span>Defects and residual risks (issues)</span></a><a href="#s3-23" class="lev3"><b>3.23</b><span>Verification matrix (qa)</span></a><a href="#s3-24" class="lev3"><b>3.24</b><span>Platform and operational requirements (delivery)</span></a><a href="#ch04" class="lev2"><b>04</b><span>Maintenance, troubleshooting and upgrades</span></a><a href="#s4-1" class="lev3"><b>4.1</b><span>Quick diagnosis</span></a><a href="#s4-2" class="lev3"><b>4.2</b><span>Template maintenance and regression testing</span></a><a href="#s4-3" class="lev3"><b>4.3</b><span>Upgrading an existing game by comparing changes</span></a><a href="#s4-4" class="lev3"><b>4.4</b><span>Unity directory checks and migration</span></a><a href="#ch05" class="lev2"><b>05</b><span>Optional Art Studio integration</span></a><a href="#s5-1" class="lev3"><b>5.1</b><span>Requirements and scope</span></a><a href="#s5-2" class="lev3"><b>5.2</b><span>Game-side commands</span></a><a href="#s5-3" class="lev3"><b>5.3</b><span>Record formats and version relationships</span></a><a href="#s5-4" class="lev3"><b>5.4</b><span>Synchronization direction and status</span></a><a href="#s5-5" class="lev3"><b>5.5</b><span>Troubleshooting, upgrades and regression tests</span></a><a href="#s5-6" class="lev3"><b>5.6</b><span>V1.2 privacy and compatibility</span></a></nav><nav id="results" aria-label="Search results" hidden></nav></div></aside><main id="main"><div class="meta"><a lang="zh-CN" href="Reference.zh-CN.html">简体中文</a><strong>Volume 3 / Configuration and maintenance</strong><span>V1.2　·　2026.12</span></div><h1>Unity × Codex Technical Reference</h1><div class="quick"><a href="#s1-3" >Commands</a><a href="#ch02" >Reviews</a><a href="#s3-2" >Project index</a><a href="#s3-3" >Tasks (T)</a><a href="#s3-4" >Decisions (D)</a><a href="#ch04" >Troubleshooting</a><a href="#ch05" >Art Studio</a></div><article><p><strong>Audience</strong>　Technical leads, lead agents and template maintainers can consult this reference as needed. For everyday reviews, use Volume II. Run commands from the repository root. Only run commands that write files in an authorized project or an isolated test copy.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Question</th><th>Where to look</th></tr></thead><tbody>
+<tr><td>Are the project instructions active? How do I save and resume work?</td><td>Chapter 1</td></tr>
+<tr><td>What is under review? Which checks are automated?</td><td>Chapter 2</td></tr>
+<tr><td>How do I fill in the index, a T or D record, the brief or a specialist document?</td><td>Chapter 3, by name or filename</td></tr>
+<tr><td>How do I troubleshoot, verify and maintain the template?</td><td>Chapter 4</td></tr>
+<tr><td>How do I connect Art Studio, check records and troubleshoot connections or disconnections?</td><td>Chapter 5</td></tr></tbody></table></div>
+<h2 id="ch01"><a href="#ch01"><span>01</span>Codex project instructions and tools</a></h2>
+<p>Keep rules that apply across tasks in <code>AGENTS.md</code>. Put the current stage, objectives and task progress in <code>PROJECT.md</code>. Keeping these separate prevents temporary constraints from affecting later work after they expire.</p>
+<h3 id="s1-1"><a href="#s1-1"><span>1.1</span>Instruction scope</a></h3>
+<p>At startup, Codex reads applicable global and project instructions. Global configuration normally lives in <code>~/.codex</code> or in the directory specified by <code>CODEX_HOME</code>. Codex typically looks for project instructions in each directory from the Git root down to the working directory. At each level, it prefers a nonempty <code>AGENTS.override.md</code>, then <code>AGENTS.md</code>, then configured fallback filenames.</p>
+<p>A session started at the root cannot assume that it has loaded all instructions in subdirectories. Start a session in the relevant directory or use the root instructions to require reading local rules before editing that path. The default combined limit for project instructions is 32 KiB. Check the actual client settings.</p>
+<h3 id="s1-2"><a href="#s1-2"><span>1.2</span>Writing rules</a></h3>
+<p>For each rule, state when it applies, who acts, what to do, what evidence to collect and how to handle an incomplete check. Start with mistakes that have actually happened. Turn reliably detectable problems into tests.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Trigger</th><th>Action</th><th>Acceptance evidence</th></tr></thead><tbody>
+<tr><td>Shared scoring changes</td><td>Test normal submissions, retries and late requests after a new round starts</td><td>Authoritative result, values on each client, version and untested environments</td></tr>
+<tr><td>A Unity asset moves</td><td>Keep its <code>.meta</code> file and check scene and prefab references</td><td>Unchanged GUID and valid references after reopening</td></tr>
+<tr><td>Several contributors edit in parallel</td><td>Assign a single writer for shared files and allocate writable directories</td><td>File ownership, integration order and post-merge test results</td></tr>
+<tr><td>Advice only or explicitly read-only work</td><td>Limit work to inspection and explanation</td><td>No file changes</td></tr></tbody></table></div>
+<p><strong>Example instruction</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>When a change affects shared scoring, verify duplicate requests and round resets.
 Compare the authoritative result with the value shown on each participating client.
 Record the build, environment, expected values, actual values and evidence path.
-If a required client is unavailable, mark that check as untested and give a reproduction procedure.
-</code></pre></div>
-<p><strong>分层维护。</strong> 根目录保留责任、批准边界、工程约束、恢复步骤和收尾协议。把阶段操作放在 <code>.agents/skills/unity-studio-workflow/SKILL.md</code>，岗位放在 <code>.codex/agents/</code>，资料规格放在 <code>Studio/catalog.json</code>。新增项目约定时说明触发条件、禁止范围、验证动作和不能执行时的报告方式。能用测试固定的行为优先交给测试。</p>
-<h3 id="s1-3"><a href="#s1-3"><span>1.3</span>主 Agent 的命令</a></h3>
-<p>以下命令都在仓库根目录使用。表中省略统一前缀 <code>node Studio/memory.cjs</code>。无需由制作人逐条执行。T 和 D 的数字是示例，先检查现有编号。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>子命令</th>
-<th>读写</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>next</code></td>
-<td>读</td>
-<td>根据写入标记、阻断、提案和已记录结果给出一个建议动作</td>
-</tr>
-<tr>
-<td><code>plan</code> 或 <code>plan 4</code></td>
-<td>读</td>
-<td>查看当前或指定阶段的最低材料、条件材料、验证和退回规则</td>
-</tr>
-<tr>
-<td><code>spec gdd</code>、<code>spec T</code>、<code>spec D</code></td>
-<td>读</td>
-<td>查看一种文档的结构和正反例。其他类型见第 3 章</td>
-</tr>
-<tr>
-<td><code>new gdd</code>、<code>new play/P1</code></td>
-<td>写</td>
-<td>按需建立空白材料，已有文件拒绝覆盖。补真实正文后保存</td>
-</tr>
-<tr>
-<td><code>open T4</code>、<code>open D01</code></td>
-<td>写</td>
-<td>新建或继续 T、D，写入 Writing。已有专业稿可用 <code>open gdd</code></td>
-</tr>
-<tr>
-<td><code>ready T4</code></td>
-<td>读</td>
-<td>检查开工字段和显式依赖，随后核实实际环境、未决问题和写入边界</td>
-</tr>
-<tr>
-<td><code>finish</code></td>
-<td>写</td>
-<td>校验并保存交接，投影决定和历史，生成简报。受阻、草稿均可保存</td>
-</tr>
-<tr>
-<td><code>check</code></td>
-<td>读</td>
-<td>核对引用、状态、简报数据和 HTML 是否同步</td>
-</tr>
-<tr>
-<td><code>assess unassessed</code></td>
-<td>写</td>
-<td>重置本轮的证据评估，保存当前状态</td>
-</tr>
-<tr>
-<td><code>assess failed</code>、<code>assess concerns</code>、<code>assess ready</code></td>
-<td>写</td>
-<td>主 Agent 核实证据后记录失败、保留或可送审结论，同步简报</td>
-</tr>
-<tr>
-<td><code>review</code></td>
-<td>读</td>
-<td>查看当前材料、评审缺口、签收和范围提示。不会切换阶段</td>
-</tr>
-</tbody></table></div>
-<p><strong>退出状态。</strong> <code>check</code> 成功表示结构和同步正常。<code>ready</code> 或 <code>review</code> 返回 2 表示需要补充或处理阻断，返回 1 表示数据、引用、调用或同步错误。<code>review</code> 返回 0 仅表示可送审。接受结果与许可范围必须另有证据。</p>
-<h3 id="s1-4"><a href="#s1-4"><span>1.4</span>一个完整的保存周期</a></h3>
-<ol>
-<li>以 <code>next</code> 恢复现场。新方向首个基线可取 <code>Revision: G1</code>。在首次形成可说明的方案时执行 <code>new gdd</code>。读取 <code>spec gdd</code>，替换所有占位。纯咨询或只读任务保持原状。</li>
-<li>修改专业页，核对适用版本、更新日期及 <code>PROJECT.md</code> 的 Current、Baseline、Sources。本轮以 T 为主时，先填开工条件，再执行 <code>ready</code>。中途受阻可如实填写未完成原因和恢复方法。</li>
-<li>更新简报叙述、可玩入口、人工投入与未测项。执行 <code>finish</code>、<code>check</code>。此时可以安全交接，尚不意味着通过。</li>
-<li>评审时逐项核实实际结果。执行 <code>assess</code> 和 <code>review</code>。指纹覆盖本轮登记的资料、版本、关联模式和决定等输入。它不核实外部报告、代码差异、Unity 包内容或批准人的身份。任何实质变化须换适用版本并复核。</li>
-<li>制作人给出明确范围后，在 Stage history 追加一行，更新简报并保存。切换阶段时先保存旧结论，再改 Stage、Review、Also、Revision 或 Version，Assessment 重置为 <code>unassessed</code>。不沿用旧签收扩大投入。</li>
-</ol>
-<p><strong>阶段历史示例</strong></p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">- 2026-12-29 | 4 | P1 | limited | 制作人复核 P1，只接受分控循环与重开 | 真人互动未测，只允许继续单件试作
-</code></pre></div>
-<p>日期、阶段、版本、结论、决定人及依据与范围、缺口及下一停点共六列。结论为 <code>accepted</code>、<code>limited</code>、<code>hold</code> 或 <code>reopen</code>。每次独立确认在原记录后追加。第 01 至 03 阶段用 Revision 标识评审对象，后续使用 Version。退回会让后续阶段的签收退出当前视图，原始历史仍可查阅。</p>
-<h3 id="s1-5"><a href="#s1-5"><span>1.5</span>本地钩子与恢复检查</a></h3>
-<p>本地客户端支持并信任项目钩子后，<code>SessionStart</code> 提示恢复现场，<code>Stop</code> 在存在未收尾写入时最多请求一次继续处理。钩子无法识别从未登记的改动，也无法保证进程异常终止前完成保存。关闭客户端后没有常驻记录服务。</p>
-<p>发生中断时，先核对 <code>Writing</code> 中的记录及真实文件差异，再决定是否继续。不得手动清空标记来绕过校验。简报刷新失败时保留原版本信息，报告失效范围。</p>
-<p><strong>接入验收。</strong> 在新会话中进行只读检查。接手者应能定位当前构建、最近失败的方案、开发者保留的文件和下一步操作。再以一次实际任务验证索引、交接和简报是否同步。</p>
-<p><strong>参考资料</strong>　<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI 官方项目指令指南</a>　·　<a href="https://learn.chatgpt.com/docs/hooks">OpenAI Hooks</a>　·　<a href="https://learn.chatgpt.com/docs/build-skills">项目技能</a></p>
-<h3 id="s1-6"><a href="#s1-6"><span>1.6</span>配置与调度</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>配置</th>
-<th>生效范围</th>
-<th>维护约束</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>.codex/config.toml</code></td>
-<td>当前项目可用的代理配置</td>
-<td>预置同一会话至多 3 个子线程，主线程沿用客户端选择。先确认加载环境</td>
-</tr>
-<tr>
-<td><code>.codex/agents/<wbr>*.toml</code></td>
-<td>使用对应名称时加载的岗位定义</td>
-<td>核对名称、描述、模型、推理强度、职责和返回格式。与 <code>Team.md</code> 及第二册的清单同步</td>
-</tr>
-<tr>
-<td><code>.codex/hooks.json</code></td>
-<td>受支持且已受信的项目会话</td>
-<td>本地调用 <code>node Studio/memory.cjs hook</code>。处理程序仅匹配项目根，重复停止调用有保护</td>
-</tr>
-<tr>
-<td><code>.agents/skills/unity-studio-workflow/SKILL.md</code></td>
-<td>实际项目工作的执行程序</td>
-<td>只描述操作顺序。具体字段与章节来自资料目录</td>
-</tr>
-</tbody></table></div>
-<p>角色档位使用 <code>low</code>、<code>medium</code>、<code>high</code>、<code>xhigh</code>。上下文、写入权限和可用模型取决于实际运行环境。操作规则需要由负责人核查，角色声明不能替代系统级文件权限。客户端不支持委派时由主 Agent 独立执行，说明实际执行者和缺少的独立复核。</p>
-<h2 id="ch02"><a href="#ch02"><span>02</span>评审与同步机制</a></h2>
-<h3 id="s2-1"><a href="#s2-1"><span>2.1</span>索引如何选择材料</a></h3>
-<p>先从 <code>Stage</code>、<code>Track</code> 取得本阶段的主要资料，再合并继承记录、<code>Also</code> 及模式触发项。第 01 至 03 阶段的目标取 <code>Revision</code>，其余取 <code>Version</code>。下表中的编号可替换，直接资料的 <code>Basis</code> 或 T 的 <code>Version</code> 必须匹配当前目标。技术基线以索引中的文字核对。</p>
-<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>轻量直接资料</th>
-<th>标准直接资料</th>
-<th>共同或附加条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01</td>
-<td>gdd</td>
-<td>gdd</td>
-<td>Review 为 -，模式允许待定</td>
-</tr>
-<tr>
-<td>02</td>
-<td>gdd</td>
-<td>map</td>
-<td>Review 为 -，确认实际模式</td>
-</tr>
-<tr>
-<td>03</td>
-<td>baseline</td>
-<td>arch</td>
-<td>Review 为 -，记录可复现环境</td>
-</tr>
-<tr>
-<td>04</td>
-<td>T4、play/P1、slice/S1 三选一</td>
-<td>play/P1、slice/S1 二选一</td>
-<td>标准另查 roadmap。多人切片或扩量另查 multi</td>
-</tr>
-<tr>
-<td>05</td>
-<td>T5</td>
-<td>T5</td>
-<td>多人另查 multi</td>
-</tr>
-<tr>
-<td>06</td>
-<td>T6 或 polish/F1</td>
-<td>polish/F1</td>
-<td>多人另查 multi 和目标规模结果</td>
-</tr>
-<tr>
-<td>07</td>
-<td>release/RC1</td>
-<td>release/RC1</td>
-<td>多人同 06，实际交付单独确认</td>
-</tr>
-</tbody></table></div>
-<p>从 02 复用 gdd，从 04 复用 Baseline。标准路径从 03、04、05 起依次追加 map、arch、roadmap。附加页会检查存在性、章节、日期和适用版本是否已填。其版本与当前工作的兼容性须由负责人复核。<code>Also</code> 收录专业页引用，例如 <code>system/scoring, art</code>。T 与 D 按各自的任务和决定机制关联。</p>
-<p><code>new</code> 与 <code>open</code> 会先登记 Writing。后四阶段的 Review 为空且类型合适时，工具可填入第一个匹配项。打开额外专业页，或轻量下使用 map、arch、roadmap，工具会相应加入 Also。切换对象须核对实际指向，尤其是从 T 改为独立试玩、由试玩转为切片时。工具不会自动替换已有 Review，也不会替人整理 Sources。</p>
-<h3 id="s2-2"><a href="#s2-2"><span>2.2</span>从开工到评审</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>操作</th>
-<th>自动核查</th>
-<th>仍须人工或主 Agent 核查</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ready T1</code></td>
-<td>任务活跃、开工字段、显式 D 依赖及部分前序条件</td>
-<td>分支现场、授权余量、排他写入、设备和外部依赖</td>
-</tr>
-<tr>
-<td><code>finish</code></td>
-<td>记录关联、决定链、索引与简报同步</td>
-<td>原始事实、变更说明、风险和日期</td>
-</tr>
-<tr>
-<td><code>check</code></td>
-<td>收尾是否完成，登记与派生内容是否一致</td>
-<td>真实资产、测试是否确实运行、证据是否属于本版</td>
-</tr>
-<tr>
-<td><code>assess ready</code></td>
-<td>重新计算本轮依据，仍有阻断时拒绝设为可送审</td>
-<td>负责人先读原件，对照用例，处理未测和已知失败</td>
-</tr>
-<tr>
-<td><code>review</code></td>
-<td>列出材料、缺口、限制与签收状态</td>
-<td>评审体验、核对许可、决定范围</td>
-</tr>
-</tbody></table></div>
-<p><code>assess failed</code> 用于必要验证已经失败，<code>assess concerns</code> 用于尚存风险，<code>assess unassessed</code> 清除当前评估。工具先判失败，再判资料缺失、失效或未评估，再判风险，最后判可送审。待决定事项可以只限制受影响工作。请同时阅读限制与结论。</p>
-<p><strong>版本指纹</strong>　计算输入包括阶段、路径档位、扩量引用、版本、修订、评审指向、附加引用、模式、多人记录、本轮查阅的材料正文或基线及决定的关键字段。决定参与项为 ID、State、Version、Choice、Impact、Evidence、Action、Supersedes。签收原文、简报叙述、任意未登记文件、Unity 工程差异及外部包没有整体纳入。资料修改后先保存，核对真实证据再重新评估。指纹相同仍可能需要实机复测。</p>
-<h3 id="s2-3"><a href="#s2-3"><span>2.3</span>状态回写和历史</a></h3>
-<ol>
-<li>任务按 <code>active → review → done</code> 管理，受阻设 <code>blocked</code>，解除后恢复实际状态。<code>Active</code> 包含所有未 done 的 T，<code>Pending</code> 汇总 proposed 的 D。<code>Latest</code> 只能用来定位近期任务。</li>
-<li><code>finish</code> 先计算报告内容，再按 <code>brief/brief.json</code>、<code>brief/Brief.html</code>、<code>PROJECT.md</code> 的顺序写入并复查。成功时 Writing 回到 <code>-</code>。保存是多文件操作，中断时仍要检查工作区。</li>
-<li>阶段历史按日期追加六列，阶段号为 1 到 7 的单个数字。列内避免竖线。每阶段以最后有效行为准。写入早期阶段记录后，更晚阶段的原签收留在历史中，当前视图需重新建立。轻量允许 02、03 没有独立记录。已有暂停或重开仍须处理。04 及以后的 limited 不能支撑进入后续阶段。</li>
-<li>有限签收写清接受范围、剩余缺口、操作上限和停点。提出 D 后沿用原编号处理。完整替代时旧记录设 superseded，唯一生效后继用 Supersedes 指向旧号。链不能成环。扩量和撤销合计最多一个处于 accepted 的有效决定。</li>
-</ol>
-<h3 id="s2-4"><a href="#s2-4"><span>2.4</span>简报输入与多人判定</a></h3>
-<p><code>brief/brief.json</code> 维护可核实的中文叙述。<code>finish</code> 从索引产生 stage、version，从 D 产生 asks、history，从评估及阶段历史产生 reviews、workflow。以下均为字段示例，需合并到现有输入。不得将教学数据标记 <code>sample: true</code> 用于项目保存。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-json">{
-  &quot;changes&quot;: [&quot;旧请求不再改变新局分数。&quot;],
-  &quot;time&quot;: [{&quot;name&quot;:&quot;核验重开&quot;,&quot;when&quot;:&quot;双端到场&quot;,&quot;min&quot;:5,&quot;max&quot;:10}],
-  &quot;wait&quot;: &quot;第二台设备和搭档&quot;,
+If a required client is unavailable, mark that check as untested and give a reproduction procedure.</code></pre></div>
+<p><strong>Where rules belong.</strong> Keep responsibilities, approval boundaries, project constraints, recovery steps and closing procedures at the root. Put stage procedures in <code>.agents/skills/unity-studio-workflow/SKILL.md</code>, roles in <code>.codex/agents/</code> and document specifications in <code>Studio/catalog.json</code>. For new project conventions, state the trigger, prohibited actions, verification steps and how to report a check that cannot run. Use tests wherever they can enforce behavior.</p>
+<h3 id="s1-3"><a href="#s1-3"><span>1.3</span>Commands for the lead agent</a></h3>
+<p>Run these from the repository root. Prefix every subcommand with <code>node Studio/memory.cjs</code>. The producer need not run them individually. The T and D numbers are examples. Check existing IDs first.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Subcommand</th><th>Access</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>next</code></td><td>Read</td><td>Suggest one action based on the writing marker, blockers, proposals and recorded results</td></tr>
+<tr><td><code>plan</code> or <code>plan 4</code></td><td>Read</td><td>Show minimum and conditional documents, checks and conditions for returning to an earlier step for the current or specified stage</td></tr>
+<tr><td><code>spec gdd</code>, <code>spec T</code>, <code>spec D</code></td><td>Read</td><td>Show the structure of one document type with good and bad examples. See Chapter 3 for other types</td></tr>
+<tr><td><code>new gdd</code>, <code>new play/P1</code></td><td>Write</td><td>Create a blank document on demand. Refuse to overwrite existing files. Fill in actual content before saving</td></tr>
+<tr><td><code>open T4</code>, <code>open D01</code></td><td>Write</td><td>Start or resume a T or D and set Writing. Use <code>open gdd</code> for an existing design document</td></tr>
+<tr><td><code>ready T4</code></td><td>Read</td><td>Check required starting fields and explicit dependencies. Then verify the environment, open questions and write boundaries</td></tr>
+<tr><td><code>finish</code></td><td>Write</td><td>Validate and save the handoff, update derived decisions and history, and generate the brief. Drafts and blocked work can be saved</td></tr>
+<tr><td><code>check</code></td><td>Read</td><td>Check references, status and synchronization of brief data and HTML</td></tr>
+<tr><td><code>assess unassessed</code></td><td>Write</td><td>Reset the current evidence assessment and save the current state</td></tr>
+<tr><td><code>assess failed</code>, <code>assess concerns</code>, <code>assess ready</code></td><td>Write</td><td>After verifying evidence, the lead agent records failure, outstanding concerns or readiness for review and updates the brief</td></tr>
+<tr><td><code>review</code></td><td>Read</td><td>Show current documents, review gaps, acceptance and scope guidance. Leave the stage unchanged</td></tr></tbody></table></div>
+<p><strong>Exit status.</strong> A successful <code>check</code> confirms structure and synchronization. For <code>ready</code> and <code>review</code>, exit code 2 indicates missing information or a blocker. Code 1 indicates a data, reference, invocation or synchronization error. A <code>review</code> status of 0 means only that the work is ready for review. Acceptance and permission to proceed each require evidence.</p>
+<h3 id="s1-4"><a href="#s1-4"><span>1.4</span>A complete save cycle</a></h3>
+<ol><li>Run <code>next</code> to resume. A new direction can start at <code>Revision: G1</code>. Run <code>new gdd</code> when you first have a proposal you can explain. Read <code>spec gdd</code> and replace every placeholder. Leave the project unchanged for advice or read-only tasks.</li>
+<li>Edit the specialist document. Check its applicable version and update date, plus Current, Baseline and Sources in <code>PROJECT.md</code>. For a task centered on a T, fill in the starting conditions before running <code>ready</code>. If work stalls, state what remains unfinished, why and how to resume.</li>
+<li>Update the brief narrative, play instructions, human time estimates and untested items. Run <code>finish</code> and <code>check</code>. Work can now change hands safely. Acceptance is still pending.</li>
+<li>At review, verify each actual result. Run <code>assess</code> and <code>review</code>. The fingerprint covers inputs such as registered documents, versions, relevant modes and decisions for this review. It cannot verify external reports, code changes, Unity package contents or the approver's identity. Assign a new applicable version and reassess after any material change.</li>
+<li>Once the producer confirms the scope, append a row to Stage history, update the brief and save. When changing stages, save the previous conclusion first. Then update Stage, Review, Also, Revision or Version and reset Assessment to <code>unassessed</code>. Never use prior acceptance to expand the commitment.</li></ol>
+<p><strong>Example stage history</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>- 2026-12-29 | 4 | P1 | limited | Producer reviewed P1 and accepted only the split-control loop and restart | Human interaction untested, only one more sample authorized</code></pre></div>
+<p>The six columns are date, stage, version, outcome, decision-maker with rationale and scope, and gaps with the next stopping point. Outcomes are <code>accepted</code>, <code>limited</code>, <code>hold</code> or <code>reopen</code>. Append each separate confirmation after the original entry. Stages 01–03 use Revision to identify the review target. Later stages use Version. Returning to an earlier stage removes later acceptances from the current view while preserving the original history.</p>
+<h3 id="s1-5"><a href="#s1-5"><span>1.5</span>Local hooks and recovery checks</a></h3>
+<p>When the local client supports and trusts project hooks, <code>SessionStart</code> prompts you to resume work. If writes remain unfinished, <code>Stop</code> requests at most one continuation. Hooks cannot detect changes that were never registered or guarantee a save before an abrupt exit. No recording service runs after the client closes.</p>
+<p>After an interruption, compare the records in <code>Writing</code> with the actual file changes before deciding whether to continue. Never clear the marker manually to bypass validation. If refreshing the brief fails, keep the original version information and report which parts are stale.</p>
+<p><strong>Testing the setup.</strong> Start a new session and run a read-only check. A new contributor should be able to locate the current build, the most recent failed approach, files reserved by the developer and the next action. Then verify that the index, handoff and brief stay synchronized during a real task.</p>
+<p><strong>Resources</strong>　<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">OpenAI project instructions guide</a>　·　<a href="https://learn.chatgpt.com/docs/hooks">OpenAI Hooks</a>　·　<a href="https://learn.chatgpt.com/docs/build-skills">Project skills</a></p>
+<h3 id="s1-6"><a href="#s1-6"><span>1.6</span>Configuration and delegation</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Configuration</th><th>Scope</th><th>Maintenance</th></tr></thead><tbody>
+<tr><td><code>.codex/config.toml</code></td><td>Agent configuration available in this project</td><td>Preset for up to 3 child threads per session. The main thread uses the client's selection. Verify which environment loads the configuration first</td></tr>
+<tr><td><code>.codex/agents/*.toml</code></td><td>Role definition loaded when that name is used</td><td>Check name, description, model, reasoning effort, duties and return format. Keep <code>Team.md</code> and the list in Volume II in sync</td></tr>
+<tr><td><code>.codex/hooks.json</code></td><td>Supported, trusted project sessions</td><td>Runs <code>node Studio/memory.cjs hook</code> locally. The handler matches only the project root and guards against repeated stop calls</td></tr>
+<tr><td><code>.agents/skills/unity-studio-workflow/SKILL.md</code></td><td>Procedures for actual project work</td><td>Describes the order of operations. Fields and sections come from the document catalog</td></tr></tbody></table></div>
+<p>Role effort levels are <code>low</code>, <code>medium</code>, <code>high</code> and <code>xhigh</code>. Context, write access and available models depend on the runtime environment. The person responsible must verify operating rules. Role descriptions cannot enforce system-level file permissions. If the client lacks delegation support, the lead agent works alone and reports who performed the work and which independent checks were unavailable.</p>
+<h2 id="ch02"><a href="#ch02"><span>02</span>Review and synchronization</a></h2>
+<h3 id="s2-1"><a href="#s2-1"><span>2.1</span>How the index selects documents</a></h3>
+<p>Start with <code>Stage</code> and <code>Track</code> to identify primary documents. Add inherited records, <code>Also</code> references and anything required by the mode. Stages 01–03 target <code>Revision</code>, later stages target <code>Version</code>. Substitute actual IDs in the table. A primary document's <code>Basis</code> or a T's <code>Version</code> must match the current target. Check the technical baseline against the text in the index.</p>
+<div class="tab t4" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Stage</th><th>Minimal track primary documents</th><th>Standard track primary documents</th><th>Shared or additional conditions</th></tr></thead><tbody>
+<tr><td>01</td><td>gdd</td><td>gdd</td><td>Review is -. Mode may be undecided</td></tr>
+<tr><td>02</td><td>gdd</td><td>map</td><td>Review is -. Confirm the actual mode</td></tr>
+<tr><td>03</td><td>baseline</td><td>arch</td><td>Review is -. Record a reproducible environment</td></tr>
+<tr><td>04</td><td>One of T4, play/P1 or slice/S1</td><td>Either play/P1 or slice/S1</td><td>Standard also checks roadmap. Multiplayer slices or scale-up also require multi</td></tr>
+<tr><td>05</td><td>T5</td><td>T5</td><td>Multiplayer also requires multi</td></tr>
+<tr><td>06</td><td>T6 or polish/F1</td><td>polish/F1</td><td>Multiplayer also requires multi and results at target player count</td></tr>
+<tr><td>07</td><td>release/RC1</td><td>release/RC1</td><td>Same multiplayer requirements as 06. Confirm actual delivery separately</td></tr></tbody></table></div>
+<p>Reuse gdd from 02 and Baseline from 04. The standard track adds map from 03, arch from 04 and roadmap from 05. Checks cover the presence of additional documents, their sections, dates and applicable versions. The owner must check compatibility with the current work. <code>Also</code> holds specialist references such as <code>system/scoring, art</code>. T and D records link through their own task and decision mechanisms.</p>
+<p><code>new</code> and <code>open</code> register Writing first. In the last four stages, if Review is empty and the type is suitable, the tool can fill in the first match. Opening an extra specialist document or using map, arch or roadmap on the minimal track adds it to Also as appropriate. Verify what Review points to whenever you switch targets, especially from a T to a standalone playtest or from a playtest to a slice. The tool leaves an existing Review and the organization of Sources to you.</p>
+<h3 id="s2-2"><a href="#s2-2"><span>2.2</span>From starting work to review</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Operation</th><th>Automatic checks</th><th>Checks for a person or the lead agent</th></tr></thead><tbody>
+<tr><td><code>ready T1</code></td><td>Active task, starting fields, explicit D dependencies and some prerequisites</td><td>Branch state, remaining authorization, exclusive write access, devices and external dependencies</td></tr>
+<tr><td><code>finish</code></td><td>Record links, decision chains and synchronization of index and brief</td><td>Original facts, change descriptions, risks and dates</td></tr>
+<tr><td><code>check</code></td><td>Completion of the save cycle and agreement between registered and derived content</td><td>Actual assets, whether tests ran and whether evidence applies to this version</td></tr>
+<tr><td><code>assess ready</code></td><td>Recompute the current basis and reject readiness if blockers remain</td><td>First read the originals, compare against cases and address untested items and known failures</td></tr>
+<tr><td><code>review</code></td><td>List documents, gaps, restrictions and acceptance status</td><td>Evaluate the experience, check permissions and decide scope</td></tr></tbody></table></div>
+<p>Use <code>assess failed</code> when required verification has failed, <code>assess concerns</code> for remaining risks and <code>assess unassessed</code> to clear the current assessment. The tool checks first for failure, then missing, stale or unassessed material, then risk and finally readiness for review. Pending decisions may restrict only the affected work. Read the restrictions alongside the conclusion.</p>
+<p><strong>Version fingerprint</strong>　Inputs include stage, track, scale-up reference, version, revision, review target, additional references, mode, multiplayer records, the text of documents or baseline consulted in this review, and key decision fields. Decision fields include ID, State, Version, Choice, Impact, Evidence, Action and Supersedes. The fingerprint does not comprehensively cover original acceptance text, brief narratives, arbitrary unregistered files, Unity project changes or external packages. Save edited documents, check the actual evidence and reassess. Even an unchanged fingerprint may require another device test.</p>
+<h3 id="s2-3"><a href="#s2-3"><span>2.3</span>Status updates and history</a></h3>
+<ol><li>Tasks follow <code>active → review → done</code>. Set a blocked task to <code>blocked</code> and restore its actual status when cleared. <code>Active</code> includes every T that is not done. <code>Pending</code> lists proposed D records. Use <code>Latest</code> only to find recent tasks.</li>
+<li><code>finish</code> computes report content, writes <code>brief/brief.json</code>, <code>brief/Brief.html</code> and <code>PROJECT.md</code> in that order, then checks them again. On success, Writing returns to <code>-</code>. Saving spans multiple files, so inspect the workspace after an interruption.</li>
+<li>Append six columns to stage history in date order. Use one digit from 1 to 7 for the stage. Avoid vertical bars within columns. The last valid row for each stage takes precedence. Adding an entry for an earlier stage preserves later acceptances in history but requires rebuilding the current view. The minimal track allows 02 and 03 to lack separate records. Address any existing holds or reopenings. From 04 onward, limited acceptance cannot support advancement.</li>
+<li>For limited acceptance, specify the accepted scope, remaining gaps, operating limits and stopping point. Keep the same D number after proposing a decision. For a complete replacement, set the old record to superseded and point the single effective successor's Supersedes at its ID. Cycles are forbidden. At most one effective decision across scale-up and revocation can be accepted.</li></ol>
+<h3 id="s2-4"><a href="#s2-4"><span>2.4</span>Brief inputs and multiplayer criteria</a></h3>
+<p>Maintain a verifiable narrative in <code>brief/brief.json</code>. The original template uses Chinese by default. <code>finish</code> derives stage and version from the index, asks and history from D records, and reviews and workflow from the assessment and stage history. Merge the examples below into existing input. Never use the teaching flag <code>sample: true</code> for project saves.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>{
+  &quot;changes&quot;: [&quot;Old requests no longer change the score in a new round.&quot;],
+  &quot;time&quot;: [{&quot;name&quot;:&quot;Check restart&quot;,&quot;when&quot;:&quot;Both clients available&quot;,&quot;min&quot;:5,&quot;max&quot;:10}],
+  &quot;wait&quot;: &quot;Second device and partner&quot;,
   &quot;areas&quot;: [{
-    &quot;area&quot;:&quot;计分&quot;, &quot;owner&quot;:&quot;玩法程序&quot;, &quot;state&quot;:&quot;待验收&quot;,
-    &quot;done&quot;:&quot;同局重复提交只加一次&quot;, &quot;next&quot;:&quot;复查重开发送顺序&quot;,
-    &quot;evidence&quot;:&quot;T3 · V5 · 双端日志&quot;, &quot;gap&quot;:&quot;跨机未测&quot;
+    &quot;area&quot;:&quot;Scoring&quot;, &quot;owner&quot;:&quot;Gameplay engineer&quot;, &quot;state&quot;:&quot;待验收&quot;,
+    &quot;done&quot;:&quot;Duplicate submissions score once per round&quot;, &quot;next&quot;:&quot;Check send order on restart&quot;,
+    &quot;evidence&quot;:&quot;T3 · V5 · logs from both clients&quot;, &quot;gap&quot;:&quot;Separate machines untested&quot;
   }]
-}
-</code></pre></div>
-<p>每项人工时间按非负整数分钟记录，等待另列。未知用 <code>null</code>，无需人工操作用 <code>[]</code>，有待决定却无时间条目时同步可将空数组改为未知。区域状态使用受阻、待验收、进行中、待开始、已验收。签收要有证据。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-json">{
+}</code></pre></div>
+<p>Record human time in nonnegative whole minutes per item. List waiting separately. Use <code>null</code> for unknown time and <code>[]</code> when no human action is needed. If a decision is pending and no time entry exists, synchronization may change an empty array to unknown. Area states are 受阻 (blocked), 待验收 (awaiting acceptance), 进行中 (in progress), 待开始 (pending) and 已验收 (accepted). Acceptance requires evidence.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>{
   &quot;multi&quot;: {
     &quot;minimum&quot;:2, &quot;target&quot;:4, &quot;people&quot;:1, &quot;bots&quot;:1, &quot;rounds&quot;:2,
-    &quot;need&quot;:&quot;两人分别操作不同角色，换位复测。&quot;,
-    &quot;tech&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;通过&quot;,&quot;id&quot;:&quot;T3&quot;,&quot;note&quot;:&quot;本机双进程一致。&quot;},
-    &quot;human&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;未测&quot;,&quot;id&quot;:&quot;&quot;,&quot;note&quot;:&quot;只有一名真人。&quot;},
-    &quot;scale&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;未测&quot;,&quot;id&quot;:&quot;&quot;,&quot;note&quot;:&quot;四人目标环境未测。&quot;}
+    &quot;need&quot;:&quot;Two people control different roles, then switch roles and retest.&quot;,
+    &quot;tech&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;通过&quot;,&quot;id&quot;:&quot;T3&quot;,&quot;note&quot;:&quot;Two local processes agree.&quot;},
+    &quot;human&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;未测&quot;,&quot;id&quot;:&quot;&quot;,&quot;note&quot;:&quot;Only one human present.&quot;},
+    &quot;scale&quot;:{&quot;version&quot;:&quot;V5&quot;,&quot;result&quot;:&quot;未测&quot;,&quot;id&quot;:&quot;&quot;,&quot;note&quot;:&quot;Target environment with four players untested.&quot;}
   }
-}
-</code></pre></div>
-<p>观察状态使用通过、失败、未测或待复核。通过需要版本一致、有定位编号和说明。minimum 至少为 2，target 不小于 minimum。以同一场有效组合的不同真人计数，记录需要的角色和正数局数。多人 04 的切片或扩量、05 起的评审要求技术和最小真人验证。06 起另需达到目标人数并通过目标环境验证。换版复核相关结果及计数，禁止不同场次相加。</p>
-<p><strong>两个规模字段</strong>　<code>multi.scale</code> 记录目标人数实测。<code>PROJECT.md</code> 的 <code>Scale</code> 用于批量生产授权，通常为 <code>-</code>。后者须关联已接受且 Action 为 scale 的 D。04 绑定当次切片版本。05 起绑定当前有效的 04 accepted 版本。还须人工核实该版确为批准样件、尚余额度和返工边界。工具不会自动扣减数量或授予发行权限。</p>
-<h2 id="ch03"><a href="#ch03"><span>03</span>文档规范速查</a></h2>
-<h3 id="s3-1"><a href="#s3-1"><span>3.1</span>格式和维护责任</a></h3>
-<p><strong>运行约定</strong>　所有资料使用 UTF-8，文件名和键保持稳定。中文或英文正文均可，原始命令、错误信息、版本号与批准引文保留原文。主 Agent 是正式记录的唯一写入者。下列岗位指内容提供方。</p>
-<p><strong>专业页</strong>　首页用唯一的 <code>Basis: 适用版本</code> 和 <code>Updated: YYYY-MM-DD</code>。保留模板生成的二级标题，每节写一句或一张小表即可。设计、系统索引、架构与路线图以 Revision 标识适用基线。实验、试玩、样件、打磨、候选按实际对象编号。未知项需写明缺口、影响和复测方式。未测事实不会因填满字段而通过。</p>
-<p><strong>资料引用</strong>　命令中的 <code>{id}</code> 由 Agent 替换为实际标识，例如 <code>play/P1</code>、<code>system/scoring</code>。专业页标识由 1 至 48 个 ASCII 字母、数字、短横线或下划线组成，以字母或数字开头，避开设备保留名。T、D 只使用大写字母加数字。编号在所有工作区唯一，不用数字大小推断阶段。同一实验的重试可追加，新版本的独立证据保留原件。</p>
-<p><strong>索引与权限</strong>　<code>Review</code> 指本次评审对象。<code>Also</code> 只列本轮需要核对的附加资料，用英文逗号分隔。没有引用用 <code>-</code>。首次建立后登记 Sources。当前稿在改动前用 <code>open</code>，正文写在原文件。正式授权需要原始来源，日期或确认边界不能从模型判断生成。模板只检查已登记的资料。</p>
-<p><strong>旧项目</strong>　已有等效原件先保留。按节迁移到约定结构，或在 Sources 列出旧路径并人工核验。脚本只认规定路径和格式。未迁移项目应报告工具的未评估状态，禁止伪造空白副本绕过检查。</p>
-<h3 id="s3-2"><a href="#s3-2"><span>3.2</span>项目索引（index）</a></h3>
-<p><strong>位置</strong>　<code>PROJECT.md</code>　·　<strong>内容提供</strong>　主 Agent</p>
-<p><strong>触发</strong>　启动时已有。每次接手只读本页及命中的资料。　<strong>先读</strong>　实际工作区、适用规则、有效确认与最新证据。</p>
-<p><strong>格式</strong>　固定键与五段简述，正文以当前事实和资料路径为主。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec index
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>字段或分段</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>Stage</code></td>
-<td>阶段号 1 至 7，工作位置与签收状态分开。</td>
-</tr>
-<tr>
-<td><code>Revision</code></td>
-<td>当前设计或架构基线 ID，例如 G1，未形成时为 -。</td>
-</tr>
-<tr>
-<td><code>Version</code></td>
-<td>当前可重复实验或构建 ID，没有时填未构建。</td>
-</tr>
-<tr>
-<td><code>Review</code></td>
-<td>01–03 填 -。04 用 play/P1 或 slice/S1，轻量也可用 T4。05 用 T5。06 用 polish/F1，轻量也可用 T6。07 用 release/RC1。编号仅为示例。</td>
-</tr>
-<tr>
-<td><code>Also</code></td>
-<td>本轮还必须检查的条件资料引用，例如 art, system/score。没有则为 -。</td>
-</tr>
-<tr>
-<td><code>Assessment</code></td>
-<td>unassessed 或由 assess 写入的 failed、concerns、ready 和资料指纹。新一轮重置。</td>
-</tr>
-<tr>
-<td><code>Active</code></td>
-<td>未完成的 T 列表。</td>
-</tr>
-<tr>
-<td><code>Pending</code></td>
-<td>待决定的 D 列表。</td>
-</tr>
-<tr>
-<td><code>Latest</code></td>
-<td>本次收尾的 Writing 列表中最后一个 T。没有 T 时保留原值。</td>
-</tr>
-<tr>
-<td><code>Writing</code></td>
-<td>进行中的写入编号，含 T、D 与专业文档引用。</td>
-</tr>
-<tr>
-<td><code>Direction</code></td>
-<td>已知方向和未证假设，链接 GDD。</td>
-</tr>
-<tr>
-<td><code>Current</code></td>
-<td>当前结果、负责人、边界、证据、人工保留项、下一步与停止条件。</td>
-</tr>
-<tr>
-<td><code>Baseline</code></td>
-<td>仓库根、Unity 根、版本环境、分支或快照及已验证的入口。</td>
-</tr>
-<tr>
-<td><code>Sources</code></td>
-<td>当前规则、有效决定及资料路径。旧总表用路径、章节及原编号。</td>
-</tr>
-<tr>
-<td><code>Stage history</code></td>
-<td>按日期追加阶段、版本、结论、来源与批准范围、缺口和停止条件。</td>
-</tr>
-<tr>
-<td><code>Track</code></td>
-<td>minimal 或 standard。默认 minimal，按跨系统依赖和交付风险选择。</td>
-</tr>
-<tr>
-<td><code>Scale</code></td>
-<td>未申请批量时为 -。准备扩量时指向一个有效的 D 编号，实际批准与证据必须复核。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　目标、版本、范围、依赖、验收或交接变化时。</p>
-<p><strong>不应写入</strong>　长日志、远期计划细节、原始素材、完整需求或全部决定。</p>
-<p><strong>合格片段</strong>　Stage 为 4，Version 为 P2，Review 为 play/P2。上一构建 P1 的结论仅作参照。</p>
-<h3 id="s3-3"><a href="#s3-3"><span>3.3</span>任务交接与生产批次（task）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Handoffs/{id}.md</code>　·　<strong>内容提供</strong>　主 Agent</p>
-<p><strong>触发</strong>　独立暂停、复验或分派的工作。轻量模式的原型、生产和打磨可各复用一张 T。　<strong>先读</strong>　PROJECT、相关规则与 D、实际基线和待接手变更。</p>
-<p><strong>格式</strong>　固定英文单行键加 Timeline。一次失败或回复沿用原 T。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec task
-node Studio/memory.cjs open T4
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>字段或分段</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ID</code></td>
-<td>T 加数字，与文件名一致。</td>
-</tr>
-<tr>
-<td><code>State</code></td>
-<td>active、blocked、review 或 done。按真实进度填写。</td>
-</tr>
-<tr>
-<td><code>Updated</code></td>
-<td>最近一次保存日期 YYYY-MM-DD。</td>
-</tr>
-<tr>
-<td><code>Version</code></td>
-<td>被验证的构建或原型 ID，未生成时写未构建。</td>
-</tr>
-<tr>
-<td><code>Owner</code></td>
-<td>集成负责人及必要协作者。</td>
-</tr>
-<tr>
-<td><code>Goal</code></td>
-<td>一句可观察结果。</td>
-</tr>
-<tr>
-<td><code>Scope</code></td>
-<td>范围、不做项、允许路径和人工保留路径。</td>
-</tr>
-<tr>
-<td><code>Criteria</code></td>
-<td>预期、反例、依赖、停止条件。打磨阶段列保留项和删减边界。</td>
-</tr>
-<tr>
-<td><code>Baseline</code></td>
-<td>提交或快照、最后成功版本与入口。</td>
-</tr>
-<tr>
-<td><code>Worktree</code></td>
-<td>分支、目录、暂存、未提交和未跟踪状态。</td>
-</tr>
-<tr>
-<td><code>Changes</code></td>
-<td>实际改动路径与影响，生产批次写明数量及单位成本。</td>
-</tr>
-<tr>
-<td><code>Checks</code></td>
-<td>入口、环境、期望、实际、回归、未测、证据。打磨阶段逐项核对保留项和完整路径。</td>
-</tr>
-<tr>
-<td><code>Attempts</code></td>
-<td>失败尝试及原因，无则明确写无。</td>
-</tr>
-<tr>
-<td><code>Risks</code></td>
-<td>缺口、阻断、剩余投入与复查条件。</td>
-</tr>
-<tr>
-<td><code>Decisions</code></td>
-<td>独立 D 文件编号，英文逗号分隔，无则填 -。</td>
-</tr>
-<tr>
-<td><code>Next</code></td>
-<td>下一位接手者可重复的首个动作与下一次停点。</td>
-</tr>
-<tr>
-<td><code>Recovery</code></td>
-<td>具体恢复点、撤回步骤和复查入口。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　中断、失败、交接、证据变化、合并、受阻和交付时。完成后保留文件。</p>
-<p><strong>不应写入</strong>　聊天记录、全部日志、未验证的完成声明、重复 GDD、替制作人授权。</p>
-<p><strong>合格片段</strong>　T6 只增加一间房。完成标准是旧房和新房都能重开。实测旧房回归失败，保留阻断状态。</p>
-<h3 id="s3-4"><a href="#s3-4"><span>3.4</span>正式决定与专项授权（decision）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Decisions/{id}.md</code>　·　<strong>内容提供</strong>　主 Agent 记录，实际决定人确认</p>
-<p><strong>触发</strong>　影响多个任务、代价大或需可追溯授权时。普通澄清直接更新规则。　<strong>先读</strong>　现行规则、最近明确答复、相邻决定及后续修订。</p>
-<p><strong>格式</strong>　固定单行键加 Timeline。提案沿用同一编号解决。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec decision
-node Studio/memory.cjs open D01
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>字段或分段</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ID</code></td>
-<td>D 加数字，与文件名一致。</td>
-</tr>
-<tr>
-<td><code>State</code></td>
-<td>proposed、accepted、rejected 或 superseded。</td>
-</tr>
-<tr>
-<td><code>Date</code></td>
-<td>当前状态日期 YYYY-MM-DD。</td>
-</tr>
-<tr>
-<td><code>Version</code></td>
-<td>适用设计修订或构建。扩量与对外交付绑定明确版本。</td>
-</tr>
-<tr>
-<td><code>Title</code></td>
-<td>一个可独立反转的问题或授权。</td>
-</tr>
-<tr>
-<td><code>Options</code></td>
-<td>可行选项、成本和维持现状的影响。</td>
-</tr>
-<tr>
-<td><code>Choice</code></td>
-<td>提案写建议。已决写实际选择及边界。</td>
-</tr>
-<tr>
-<td><code>Reason</code></td>
-<td>取舍依据和为什么不选另一项。</td>
-</tr>
-<tr>
-<td><code>Impact</code></td>
-<td>受影响的内容、限制、风险、未决定的后果。</td>
-</tr>
-<tr>
-<td><code>Revisit</code></td>
-<td>重新评估的信号或失效条件。</td>
-</tr>
-<tr>
-<td><code>Owner</code></td>
-<td>实际决定人。专项授权写制作人。</td>
-</tr>
-<tr>
-<td><code>Evidence</code></td>
-<td>原话或可定位的明确来源。待定如实写待确认。</td>
-</tr>
-<tr>
-<td><code>By</code></td>
-<td>最晚安全决定节点，已决写当时节点。</td>
-</tr>
-<tr>
-<td><code>Action</code></td>
-<td>decision、scale、revoke 或 release，分别表示普通决定、扩量、撤销扩量、特定交付授权。</td>
-</tr>
-<tr>
-<td><code>Supersedes</code></td>
-<td>完整替代的 D 编号，无则填 -。部分修改放入双方 Timeline。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　解决、否决、修订、撤回时保留原始依据，并复核受影响任务与测试。</p>
-<p><strong>不应写入</strong>　每个问答单独立项、以沉默替代批准、用通用许可代替费用或外发授权。</p>
-<p><strong>合格片段</strong>　D02 只允许按 V5 样件新增两间房。单件返工超过既定上限应重新评审。</p>
-<h3 id="s3-5"><a href="#s3-5"><span>3.5</span>制作人简报（brief）</a></h3>
-<p><strong>位置</strong>　<code>brief/brief.json</code>　·　<strong>内容提供</strong>　主 Agent</p>
-<p><strong>触发</strong>　初始即有空白页。出现有效进展、决定、风险或验收时刷新。　<strong>先读</strong>　阶段历史、T、D、运行证据和下一步所需人工参与。</p>
-<p><strong>格式</strong>　UTF-8 JSON 输入，生成离线 Brief.html。字段约定见 brief/README.md。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec brief
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>字段或分段</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>name</code></td>
-<td>简短游戏名。</td>
-</tr>
-<tr>
-<td><code>mode</code></td>
-<td>待定、单人、同机多人、实时联网、异步多人。</td>
-</tr>
-<tr>
-<td><code>date</code></td>
-<td>事实核对日期，初始可写待更新。</td>
-</tr>
-<tr>
-<td><code>summary</code></td>
-<td>一句成果和最重要的限制。</td>
-</tr>
-<tr>
-<td><code>goal</code></td>
-<td>这次评审要观察什么。</td>
-</tr>
-<tr>
-<td><code>time</code></td>
-<td>个人投入区间和触发条件，未知填 null。</td>
-</tr>
-<tr>
-<td><code>wait</code></td>
-<td>可选。等待设备、参与者或外部回执的条件。</td>
-</tr>
-<tr>
-<td><code>areas</code></td>
-<td>按区域列状态、成果、证据、缺口、负责人和下一步。</td>
-</tr>
-<tr>
-<td><code>changes</code></td>
-<td>与上一版的关键差别。</td>
-</tr>
-<tr>
-<td><code>try</code></td>
-<td>试玩入口和操作步骤，尚不可玩写清原因。</td>
-</tr>
-<tr>
-<td><code>next</code></td>
-<td>下一步、需要的决定和停止条件。</td>
-</tr>
-<tr>
-<td><code>multi</code></td>
-<td>仅多人模式。角色、真人、局数及技术、互动、规模证据。</td>
-</tr>
-<tr>
-<td><code>生成字段</code></td>
-<td>stage、version、asks、history、reviews、workflow 由 finish 同步，保留来源。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　转阶段、构建变更、阻断、签收、撤回、未测状态变化时。</p>
-<p><strong>不应写入</strong>　逐行日志、工作区隐私、未确认的百分比、日历、令牌、隐藏影响判断的风险。</p>
-<p><strong>合格片段</strong>　交付可运行，真人配合仍未测。需要 15 至 25 分钟双人短测，搭档到场后进行。</p>
-<h3 id="s3-6"><a href="#s3-6"><span>3.6</span>一页游戏设计（gdd）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Design/GDD.md</code>　·　<strong>内容提供</strong>　玩法设计</p>
-<p><strong>触发</strong>　第 01 阶段有一个可描述的循环后开始。方向未定可标草案。　<strong>先读</strong>　已确认限制、目标设备、关键决定。</p>
-<p><strong>格式</strong>　一页，五个短段落，一项反例。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec gdd
-node Studio/memory.cjs new gdd
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>玩家与场景</td>
-<td>谁在什么平台、以何种模式游玩，期待哪种体验。明确最小互动角色。</td>
-</tr>
-<tr>
-<td>一次选择</td>
-<td>第一分钟看见什么、目标、动作 A 与 B、各自代价和即时反馈。</td>
-</tr>
-<tr>
-<td>循环与结局</td>
-<td>下一次选择如何变化，何时成功、失败或结束，怎样重来，重玩动机是什么。</td>
-</tr>
-<tr>
-<td>范围与边界</td>
-<td>区分已确认的保留项、明确避免的体验和本轮不做项。写出必要规则、未知问题与最短制作顺序。</td>
-</tr>
-<tr>
-<td>反例与实验</td>
-<td>可观察的反证、最低成本验证、停止信号和需确认的投入。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　选择、玩家目标或核心反馈变化时修订。新规则影响旧实验时注明哪条结论失效。</p>
-<p><strong>不应写入</strong>　世界观长文、全部道具、数值全表、类图、聊天逐字稿、未经确认的承诺。</p>
-<p><strong>合格片段</strong>　两人共用一扇门。若不看搭档也总能独自通行，协作假设不成立。</p>
-<h3 id="s3-7"><a href="#s3-7"><span>3.7</span>系统索引（map）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Design/Systems.md</code>　·　<strong>内容提供</strong>　系统设计</p>
-<p><strong>触发</strong>　标准路径第 02 阶段，或规则开始共享状态时。　<strong>先读</strong>　一页设计、主要反例和未解决的玩法问题。</p>
-<p><strong>格式</strong>　一张系统表和一条调用链，详细规则链接到所属页。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec map
-node Studio/memory.cjs new map
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>玩家路径</td>
-<td>按一次操作写可见信息、输入、裁决和后果。</td>
-</tr>
-<tr>
-<td>系统与依赖</td>
-<td>每行一个系统，写目的、输入、输出、依赖、状态所有者与规则入口。标出隐含的重开或失败路径。</td>
-</tr>
-<tr>
-<td>顺序与冲突</td>
-<td>实现顺序、循环依赖、共享状态冲突、拆解或试验建议。</td>
-</tr>
-<tr>
-<td>关键反例</td>
-<td>最重要边界、预期结果、推翻信号与复核入口。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　系统新增、合并、删减、顺序或所有权变更时更新，并核对依赖。</p>
-<p><strong>不应写入</strong>　所有类和接口、无实际关系的远期系统、重复的规则全文。</p>
-<p><strong>合格片段</strong>　输入选择门，开闸影响通行，通行产生交付请求，计分只接收一次合法交付。</p>
-<h3 id="s3-8"><a href="#s3-8"><span>3.8</span>技术架构（arch）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Technical/Architecture.md</code>　·　<strong>内容提供</strong>　技术架构</p>
-<p><strong>触发</strong>　标准路径第 03 阶段，或出现跨系统权属、联网、持久化或不可逆依赖。　<strong>先读</strong>　实验限制、原型、实际 Unity 版本和包锁、关键 D。</p>
-<p><strong>格式</strong>　一条完整数据流和一张边界表，附验证与回退入口。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec arch
-node Studio/memory.cjs new arch
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>约束与取舍</td>
-<td>目标平台、Unity 和包版本、性能边界、保留或丢弃的原型、依据及重大 D。</td>
-</tr>
-<tr>
-<td>一次数据流</td>
-<td>从输入到校验、状态、表现、存储与重开，写明失败和异步顺序。</td>
-</tr>
-<tr>
-<td>边界与依赖</td>
-<td>模块、唯一写入者、接口、允许的依赖方向、场景与 Prefab 所有者。</td>
-</tr>
-<tr>
-<td>验证与恢复</td>
-<td>测试入口、构建或调试方法、兼容或迁移、回退点和重评条件。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　依赖、状态写入权、事件时序或持久化格式改变时更新，标出受影响测试。</p>
-<p><strong>不应写入</strong>　未经验证的框架清单、所有类的副本、远期平台假设、逐行实现、完整试验史。</p>
-<p><strong>合格片段</strong>　输入发出交付意图，规则层判定唯一得分，UI 只显示结果。重开清空本局登记表。</p>
-<h3 id="s3-9"><a href="#s3-9"><span>3.9</span>原型与试玩记录（play）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/Playtests/{id}.md</code>　·　<strong>内容提供</strong>　试玩研究</p>
-<p><strong>触发</strong>　第 04 阶段做独立试玩，或后续需要记录独立观察时。　<strong>先读</strong>　GDD 对应段落、上次实验、入口与设备、上次反例。</p>
-<p><strong>格式</strong>　一轮研究一页。计划在前，观察和解释分栏或分段。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec play
-node Studio/memory.cjs new play/P1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>目标与入口</td>
-<td>一个研究问题、观察指标、场景或构建路径、操作、结束与重开步骤。</td>
-</tr>
-<tr>
-<td>参与与方法</td>
-<td>设备、角色、不同真人数、机器人、分控、局数和提示方式。没有真人应写实际替代方法。</td>
-</tr>
-<tr>
-<td>运行证据</td>
-<td>功能结果、真实运行画面或录制定位、机位与 UI 可读性、导出测试分别记录，缺口明示。</td>
-</tr>
-<tr>
-<td>行为观察</td>
-<td>按时点记录做了什么、可见后果和反例。可以只记匿名角色。</td>
-</tr>
-<tr>
-<td>解释与复测</td>
-<td>可能解释及相反解释、不可推出的结论、下一次只改什么、观察什么。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　改玩法、输入、镜头或参与者组合后追加可比较轮次。换版本或研究目标另建。</p>
-<p><strong>不应写入</strong>　只写好玩分数、引导式问题、把脚本当新人、原始个人信息、用设计图冒充运行画面。</p>
-<p><strong>合格片段</strong>　第二次开门前，搬运者回头等待 6 秒。等待原因尚不确定，下一局只改开门提示。</p>
-<h3 id="s3-10"><a href="#s3-10"><span>3.10</span>交付路线与近期任务（roadmap）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/Roadmap.md</code>　·　<strong>内容提供</strong>　主 Agent</p>
-<p><strong>触发</strong>　标准路径第 04 阶段准备进入生产时。轻量项目在 GDD 排顺序。　<strong>先读</strong>　GDD 范围、架构、未结风险、制作人授权和样件成本。</p>
-<p><strong>格式</strong>　里程碑表和最多两张详卡。已启动的执行细节转 T，只留摘要和引用。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec roadmap
-node Studio/memory.cjs new roadmap
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>里程碑</td>
-<td>依次列出可玩结果、先决条件、验证标准、失败时可删项和冻结条件，覆盖至交付。</td>
-</tr>
-<tr>
-<td>当前卡</td>
-<td>一个玩家可见结果，范围与不做项、负责人、可写和保留路径、依赖、演示入口、验收与恢复。</td>
-</tr>
-<tr>
-<td>下一张卡</td>
-<td>同上，另写触发条件。未授权时只列候选。末批写明为何没有下一张。</td>
-</tr>
-<tr>
-<td>风险与范围</td>
-<td>剩余风险、需制作人决定的节点、授权界限和受影响的里程碑。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　交付、删减、阻塞、撤销或换负责人时滚动更新。已完成批次只留版本和结果链接。</p>
-<p><strong>不应写入</strong>　逐日排期、无证据的百分比、无限任务树、逐文件拆单、伪造长期人日承诺。</p>
-<p><strong>合格片段</strong>　先完成一个可重开的房间，确认可读性后再考虑第二个布局。两张卡不能同时改共享场景。</p>
-<h3 id="s3-11"><a href="#s3-11"><span>3.11</span>垂直切片评审（slice）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/Slices/{id}.md</code>　·　<strong>内容提供</strong>　主 Agent 与美术指导</p>
-<p><strong>触发</strong>　第 04 阶段需要证明质量可复制、管线可复用或申请扩量时。　<strong>先读</strong>　路线当前卡、系统与美术规范、试玩观察、性能预算。</p>
-<p><strong>格式</strong>　一个构建或代表性修订一页，质量对照表加成本表。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec slice
-node Studio/memory.cjs new slice/S1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>样段与入口</td>
-<td>为什么代表最难重复的部分，版本、平台、入口、操作、目标与排除项。</td>
-</tr>
-<tr>
-<td>品质对照</td>
-<td>玩法与手感、画面与 UI、声音反馈、性能和恢复，对每项列目标、实测、证据和偏差。</td>
-</tr>
-<tr>
-<td>试玩与局限</td>
-<td>首玩与重玩、目标参与者和真实观察。多人区分技术、互动和目标规模。</td>
-</tr>
-<tr>
-<td>单位成本</td>
-<td>拆开一次性、单件、接入、返工、验证、等待与外部支出。注明样本和估算不确定性。</td>
-</tr>
-<tr>
-<td>处置与上限</td>
-<td>返修或建议批量、数量上限、复查条件和对应记录。正式授权引用 D，未授权写明。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　变更目标质量、核心反馈、机位、关键管线或实质成本后复审。新构建另起记录。</p>
-<p><strong>不应写入</strong>　效果图代替实机、总耗时掩盖返工、仅技术通过即批准扩量、只记录满意度。</p>
-<p><strong>合格片段</strong>　试制 1 件用 45 分钟，接入 12 分钟，返工 18 分钟。最小真人组合未到场，保持单件。</p>
-<h3 id="s3-12"><a href="#s3-12"><span>3.12</span>收敛与打磨清单（polish）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/Polish/{id}.md</code>　·　<strong>内容提供</strong>　主 Agent 与独立复核人</p>
-<p><strong>触发</strong>　标准路径第 06 阶段，或删减与打磨需要多项取舍时。　<strong>先读</strong>　承诺的保留项、实装、试玩、性能、授权边界和未结问题。</p>
-<p><strong>格式</strong>　一份面向冻结版本的差距表和复测表。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec polish
-node Studio/memory.cjs new polish/F1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>保留与差距</td>
-<td>逐项对照 GDD 与实装，标满足、缺失、损坏或未测，给出版本和证据。</td>
-</tr>
-<tr>
-<td>删减与冻结</td>
-<td>建议删项、节省成本、对玩家的影响、确认来源与冻结边界。未确认不执行。</td>
-</tr>
-<tr>
-<td>阻断与打磨</td>
-<td>严重度、责任人、修复顺序、性能、操作反馈、无障碍和目标语言的适用性。</td>
-</tr>
-<tr>
-<td>全程复测</td>
-<td>启动、完整一局、重开、关键退化、目标设备与目标人数、复现入口、剩余风险和候选建议。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　删减、冻结、修复或变更候选基线时重核影响并记录复测。</p>
-<p><strong>不应写入</strong>　自动删除保留项、以完成百分比掩盖阻断、将新功能塞入修复、无实测的性能结论。</p>
-<p><strong>合格片段</strong>　开门反馈必须保留。新增装饰主题只列删减建议，待制作人确认。低端机帧耗复测附报告。</p>
-<h3 id="s3-13"><a href="#s3-13"><span>3.13</span>候选与交付记录（release）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Release/{id}.md</code>　·　<strong>内容提供</strong>　构建与发布</p>
-<p><strong>触发</strong>　第 07 阶段每个不可变候选一份。交付、回滚或热修后保留原记录。　<strong>先读</strong>　冻结范围、构建配置、授权范围、兼容与恢复、开放缺陷和资源来源。</p>
-<p><strong>格式</strong>　一份清单加证据索引。产物、凭证及原始报告分别存放。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec release
-node Studio/memory.cjs new release/RC1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>候选身份</td>
-<td>提交或可恢复快照、清洁状态、Unity 与包锁、配置、平台、构建号、不可变产物定位与校验值。</td>
-</tr>
-<tr>
-<td>验证矩阵</td>
-<td>设备与实际包、干净安装、升级、完整循环、重开、存档兼容、性能、目标规模与回归证据。</td>
-</tr>
-<tr>
-<td>分发条件</td>
-<td>冻结范围、发行说明、素材与字体来源、平台要求、适用隐私与评级检查、未决项。</td>
-</tr>
-<tr>
-<td>风险与回退</td>
-<td>已知问题、影响、阻断与例外依据、负责人、回退触发器、恢复版本及演练结果。</td>
-</tr>
-<tr>
-<td>签收与授权</td>
-<td>候选结论、实际决策人和来源。按内部交付、上传、商店提交、公开发布分别标已授权范围或未授权。</td>
-</tr>
-<tr>
-<td>交付与维护</td>
-<td>内部归档或实际渠道、时间、回执、交付后冒烟、监测与支持人、热修路径。未执行时写清状态和计划。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　产物或依赖变化即新建候选，保留旧结果并说明重测范围。交付后追加实际回执与复查。</p>
-<p><strong>不应写入</strong>　密钥、令牌、签名文件、未授权资源、将构建成功视为已发布、覆盖旧候选。</p>
-<p><strong>合格片段</strong>　RC2 绑定提交和构建编号。内部归档已验收，商店提交未授权。升级失败可恢复至 RC1 的兼容副本。</p>
-<h3 id="s3-14"><a href="#s3-14"><span>3.14</span>风险实验（trial）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Technical/Experiments/{id}.md</code>　·　<strong>内容提供</strong>　技术架构或系统设计</p>
-<p><strong>触发</strong>　风险足以改变方向时，先设失败阈值。纯纸面推演可直接记入 GDD。　<strong>先读</strong>　GDD 对应假设、可用环境、已知限制、相关 T。</p>
-<p><strong>格式</strong>　每个独立假设一张实验单，复测在同页追加。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec trial
-node Studio/memory.cjs new trial/X1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>问题与判据</td>
-<td>单个待证风险、备选解释、事前阈值、最迟停止条件。</td>
-</tr>
-<tr>
-<td>方法与环境</td>
-<td>材料或设备、版本、输入、对照、次数、复现路径和实际成本。</td>
-</tr>
-<tr>
-<td>结果与依据</td>
-<td>预期、观测、失败样本、证据定位。未测项及原因单列。</td>
-</tr>
-<tr>
-<td>结论与边界</td>
-<td>采用、再试或放弃，适用范围、失效条件、下一步和清理或保留方式。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　换设备、包、协议、关键规则或对照变量时追加一轮并限定结论。新假设另起编号。</p>
-<p><strong>不应写入</strong>　事后改写成功阈值、完整架构、用模拟代替真人体验结论、删除失败结果。</p>
-<p><strong>合格片段</strong>　同一交付请求连续发送两次。结算多于一次即失败。该实验不检查真人节奏。</p>
-<h3 id="s3-15"><a href="#s3-15"><span>3.15</span>系统规则（system）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Design/Systems/{id}.md</code>　·　<strong>内容提供</strong>　系统设计</p>
-<p><strong>触发</strong>　两个任务依赖同一稳定规则，或单项规则已关系胜负与公平。　<strong>先读</strong>　GDD、有效 D、相邻系统、现有测试。</p>
-<p><strong>格式</strong>　按系统一页。状态转移表或公式附输入输出例。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec system
-node Studio/memory.cjs new system/scoring
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>目标与边界</td>
-<td>玩家意图、依赖和明确不管的行为。</td>
-</tr>
-<tr>
-<td>状态与规则</td>
-<td>输入、条件、写入方、次序、结果、失败与重置。数字注明单位、精度、上下限、默认值。</td>
-</tr>
-<tr>
-<td>示例与反例</td>
-<td>正常、边界、故障至少各一个可核对的输入输出。</td>
-</tr>
-<tr>
-<td>依据与复查</td>
-<td>验证入口、指标、关联 D、试值和复议条件。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　结算、公式、身份或顺序变化时更新对应例子与用例。</p>
-<p><strong>不应写入</strong>　全局重复说明、完整实现、未经验证的平衡定论。</p>
-<p><strong>合格片段</strong>　同一局同一物品仅计一次。重发期望 0，新局首次期望 1。</p>
-<h3 id="s3-16"><a href="#s3-16"><span>3.16</span>多人交互与状态（multi）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Technical/Multiplayer.md</code>　·　<strong>内容提供</strong>　联网工程与试玩研究</p>
-<p><strong>触发</strong>　第 01 阶段只在 GDD 与简报记角色。技术依赖出现后创建，最迟于多人正式生产前补齐。　<strong>先读</strong>　互动假设、控制方式、技术实验与版本限制。</p>
-<p><strong>格式</strong>　角色与权属表、关键事件时序、分层验证表。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec multi
-node Studio/memory.cjs new multi
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>互动假设</td>
-<td>最少真人组合、各自信息、彼此如何改变决定、目标规模与失败信号。</td>
-</tr>
-<tr>
-<td>身份与权属</td>
-<td>输入归属、可见信息、唯一裁决者、合法事件顺序、同步或交接方式。</td>
-</tr>
-<tr>
-<td>故障矩阵</td>
-<td>按模式列冲突、同机设备切换、延迟、退出、重连、超时、重复与恢复。</td>
-</tr>
-<tr>
-<td>分层验证</td>
-<td>规则、技术、最小真人互动、目标规模分别列条件、版本、证据和仍不能下的结论。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　人数、身份、协议、时间窗或裁决权变化时复测受影响层。</p>
-<p><strong>不应写入</strong>　假定所有模式都需要服务器、把多实例当多人、机器人推断社交意愿。</p>
-<p><strong>合格片段</strong>　同机需要两套可区分输入。实时联机要验证重连。异步回合要验证重复和超时提交。</p>
-<h3 id="s3-17"><a href="#s3-17"><span>3.17</span>美术与样件标准（art）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Art/ArtBible.md</code>　·　<strong>内容提供</strong>　美术指导</p>
-<p><strong>触发</strong>　首次打样、跨工作区委托或视觉直接影响选择时。　<strong>先读</strong>　目标机位、角色识别任务、设备预算、授权素材。</p>
-<p><strong>格式</strong>　一张标杆卡和实际机位对照图路径。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec art
-node Studio/memory.cjs new art
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>视觉目标</td>
-<td>识别距离、实际机位、交互层级、风格正反例及来源。</td>
-</tr>
-<tr>
-<td>制作规格</td>
-<td>2D 像素比例或 3D 米制、轴向、枢轴、材质、纹理、动作、性能预算。</td>
-</tr>
-<tr>
-<td>交付接口</td>
-<td>样件 ID、源稿与候选位置、命名、导入参数、碰撞、占位与替换方式。</td>
-</tr>
-<tr>
-<td>验样方法</td>
-<td>运行场景、对照截图、可读性和性能、偏差、复检条件、签收引用。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　画面、比例、渲染管线、机位、灯光或预算变化时重新验样。</p>
-<p><strong>不应写入</strong>　只列风格词、大量参考图、默认上传许可、用离线渲染代替游戏画面。</p>
-<p><strong>合格片段</strong>　同一距离和光照下比较轮廓与交互按钮。第一件可读后再核定数量。</p>
-<h3 id="s3-18"><a href="#s3-18"><span>3.18</span>资源台账（assets）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Art/Assets.md</code>　·　<strong>内容提供</strong>　资源管理</p>
-<p><strong>触发</strong>　首件拟留用的自制、生成或外部资源进入工程前。音频、字体和插件同样适用。　<strong>先读</strong>　样件规范、来源条款、许可证明、导入实况。</p>
-<p><strong>格式</strong>　每个来源或同版同权利的一组资源一行。外部证据只记受控位置。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec assets
-node Studio/memory.cjs new assets
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>清单与来源</td>
-<td>ID、类型、作者或工具、来源位置、源版本、修改内容和责任人。</td>
-</tr>
-<tr>
-<td>使用范围</td>
-<td>权利依据位置、适用渠道、署名、限制、支出及未决项。</td>
-</tr>
-<tr>
-<td>接入与替换</td>
-<td>源稿、导出、工程路径与 GUID、场景引用、预算和替换回退。</td>
-</tr>
-<tr>
-<td>核验状态</td>
-<td>候选、已接入、已验收或隔离，附构建、复检方法与证据。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　换来源、授权、批次、GUID、渠道或版本时重核。未知权利时隔离候选。</p>
-<p><strong>不应写入</strong>　访问令牌、购买凭证全文、大文件、未确认的可商用结论。</p>
-<p><strong>合格片段</strong>　A3 的导出文件可替换，原 GUID 留在工程中。授权范围未核实时仅存候选区。</p>
-<h3 id="s3-19"><a href="#s3-19"><span>3.19</span>界面与操作（ux）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Design/Interaction.md</code>　·　<strong>内容提供</strong>　界面与关卡设计</p>
-<p><strong>触发</strong>　出现多种输入、复杂界面状态、强引导、可访问性或本地化风险。　<strong>先读</strong>　玩家任务、目标屏幕与设备、系统状态、无提示试玩。</p>
-<p><strong>格式</strong>　关键路径状态表，附线框或实机截图定位。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec ux
-node Studio/memory.cjs new ux
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>入口与任务</td>
-<td>起点、成功行为、退出路径、用户角色和设备。</td>
-</tr>
-<tr>
-<td>状态与反馈</td>
-<td>正常、空、等待、失败与恢复，各自输入、焦点、反馈和取消路径。</td>
-</tr>
-<tr>
-<td>约束与实测</td>
-<td>尺寸、安全区、对比、替代提示、语言与输入方式，附版本、运行证据、遗漏。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　交互、语言、分辨率或输入方式改变时回归。</p>
-<p><strong>不应写入</strong>　静态效果图代替流程、把颜色作为唯一提示、未跑过的操作结论。</p>
-<p><strong>合格片段</strong>　断开手柄后焦点落到重新连接，取消返回暂停页。小屏和长文本另测。</p>
-<h3 id="s3-20"><a href="#s3-20"><span>3.20</span>持久化与兼容（save）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Technical/Save.md</code>　·　<strong>内容提供</strong>　技术架构</p>
-<p><strong>触发</strong>　首次保存长期进度或引入不可逆的数据格式前。　<strong>先读</strong>　架构、历史样本、目标端限制、关键决定。</p>
-<p><strong>格式</strong>　版本表、旧样本和恢复步骤。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec save
-node Studio/memory.cjs new save
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>边界与格式</td>
-<td>字段和版本、唯一写入者、存储时点、槽位、敏感信息最小化。</td>
-</tr>
-<tr>
-<td>迁移与失败</td>
-<td>兼容范围、冲突规则、中断、损坏、备份、恢复和降级限制。</td>
-</tr>
-<tr>
-<td>验证样本</td>
-<td>匿名旧档、空档、异常中断、预期与实测、版本和证据。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　字段、存储位置、冲突规则或版本迁移改变后重测。</p>
-<p><strong>不应写入</strong>　真实玩家数据、凭据、无恢复手段的迁移承诺。</p>
-<p><strong>合格片段</strong>　v1 缺少音量字段时用默认值，损坏样本保留备份并提示恢复。</p>
-<h3 id="s3-21"><a href="#s3-21"><span>3.21</span>内容与关卡规格（content）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Design/Content/{id}.md</code>　·　<strong>内容提供</strong>　关卡或系统设计</p>
-<p><strong>触发</strong>　同类关卡、任务、对话或数值内容即将重复生产。　<strong>先读</strong>　已验收样件、规则、文本与资源预算。</p>
-<p><strong>格式</strong>　一条可复制合格样本、约束表和反例。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec content
-node Studio/memory.cjs new content/room
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>样本与目的</td>
-<td>合格样本、玩家行为、难度或叙事功能、约束。</td>
-</tr>
-<tr>
-<td>数据与依赖</td>
-<td>字段、单位、范围、前后置、标识、引用、文本键和版本。</td>
-</tr>
-<tr>
-<td>验收与抽查</td>
-<td>正例、反例、覆盖、实际成本、批次上限和失败处置。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　节奏、格式、预算或标杆变化后更新并抽检早期内容。</p>
-<p><strong>不应写入</strong>　关卡全集、长篇剧情草稿、逐件拆决定、未批准的批量指标。</p>
-<p><strong>合格片段</strong>　教学房只引入一个新动词。已有房间要复测重开和低分辨率提示。</p>
-<h3 id="s3-22"><a href="#s3-22"><span>3.22</span>缺陷与遗留风险（issues）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/KnownIssues.md</code>　·　<strong>内容提供</strong>　测试与主 Agent</p>
-<p><strong>触发</strong>　可复现缺陷跨任务未解决，或风险会影响下一次评审。已有跟踪系统可作为来源。　<strong>先读</strong>　失败证据、重现场景和受影响任务。</p>
-<p><strong>格式</strong>　每项一行或一小节。按阻断程度与复测状态排列。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec issues
-node Studio/memory.cjs new issues
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>开放项</td>
-<td>ID、类型、影响、严重度、版本、责任人和阻断范围。</td>
-</tr>
-<tr>
-<td>复现与证据</td>
-<td>最小步骤、频率、预期与实际、日志定位、临时处置。风险写触发条件。</td>
-</tr>
-<tr>
-<td>处理与复查</td>
-<td>状态、修复引用或接受依据、复测版本、结果和重开条件。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　复现、指派、修复、复测或接受剩余风险时更新原条目。</p>
-<p><strong>不应写入</strong>　详尽日志复制、待讨论创意、未经复测即关闭、静默删除。</p>
-<p><strong>合格片段</strong>　I4 在重开时重复触发。修复提交可查，目标设备未复测，状态为待验证。</p>
-<h3 id="s3-23"><a href="#s3-23"><span>3.23</span>验证矩阵（qa）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Development/Verification/{id}.md</code>　·　<strong>内容提供</strong>　测试设计</p>
-<p><strong>触发</strong>　涉及多个目标平台、版本、多人组合或反复执行的高风险回归，单张 T 无法说明覆盖。　<strong>先读</strong>　系统不变量、用户路径、退化史与平台约束。</p>
-<p><strong>格式</strong>　按风险一行，复用脚本和报告地址。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec qa
-node Studio/memory.cjs new qa/Q1
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>范围与门槛</td>
-<td>高风险行为、优先级、样本与环境、进入和退出条件。</td>
-</tr>
-<tr>
-<td>用例与实测</td>
-<td>ID、输入、期望、实际、设备、次数、耗时、通过失败跳过数、证据路径。</td>
-</tr>
-<tr>
-<td>缺口与回归</td>
-<td>未执行原因、阻断影响、复测范围和责任人，链接缺陷及对应 T。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　变更风险、设备或版本时失效相关行，保留原始结果。</p>
-<p><strong>不应写入</strong>　只列通过率、混淆未执行和成功、把模拟器当真机。</p>
-<p><strong>合格片段</strong>　Q4 版本 V7，编辑器通过，目标机缺席，判为未评估。</p>
-<h3 id="s3-24"><a href="#s3-24"><span>3.24</span>平台与运营要求（delivery）</a></h3>
-<p><strong>位置</strong>　<code>Docs/Release/Distribution.md</code>　·　<strong>内容提供</strong>　构建与发布</p>
-<p><strong>触发</strong>　出现平台限定、商店、账号服务、外部数据、订阅或长期运营需求时前置。　<strong>先读</strong>　实际渠道规则、服务边界、数据流和预算。</p>
-<p><strong>格式</strong>　按平台逐项列依据、责任、验证及版本。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/memory.cjs spec delivery
-node Studio/memory.cjs new delivery
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>二级标题</th>
-<th>必需内容与适用条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>平台条件</td>
-<td>设备、系统、输入、渠道、功能要求、来源与复核日期。</td>
-</tr>
-<tr>
-<td>服务与资料</td>
-<td>外部依赖、费用、数据最小化、退出与支持、商店资料与适用审查项。</td>
-</tr>
-<tr>
-<td>交付与恢复</td>
-<td>权限与审批边界、可复现构建路径、实际检查、监测、撤回限制和替代方案。</td>
-</tr>
-</tbody></table></div>
-<p><strong>更新</strong>　依赖条款、地区、数据处理、定价或渠道变化后复核。</p>
-<p><strong>不应写入</strong>　泛化合规保证、账号密码、实际签名材料、自动发布指令。</p>
-<p><strong>合格片段</strong>　仅计划桌面离线分发。若新增在线统计，先复核数据处理与退出选项。</p>
-<h2 id="ch04"><a href="#ch04"><span>04</span>维护、故障与升级</a></h2>
-<h3 id="s4-1"><a href="#s4-1"><span>4.1</span>最短诊断路径</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>现象</th>
-<th>核对顺序</th>
-<th>恢复后要确认</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>角色或钩子未生效</td>
-<td>工作根、客户端支持、信任、模型可用性、当前权限</td>
-<td>用只读接手验证，缺失项由主 Agent 按相同清单处理</td>
-</tr>
-<tr>
-<td>找不到 Node 或项目入口</td>
-<td>从仓库根检查 Node 版本和 Studio 路径</td>
-<td>使用受维护的 LTS 版本。恢复前保持源记录，标注简报失效范围</td>
-</tr>
-<tr>
-<td>Writing 未关闭或提示索引变化</td>
-<td>查实际路径、分支、暂存、未跟踪文件及其他会话</td>
-<td>由本次写入者核对差异，保存真实状态，重新检查</td>
-</tr>
-<tr>
-<td>Review 与阶段不符</td>
-<td>对照 2.1 的档位、类型、编号、目标版本</td>
-<td>核对 Also 和继承项，不能用换档掩盖旧失败</td>
-</tr>
-<tr>
-<td>指纹失效</td>
-<td>比对资料、版本、模式、多人观察和决定</td>
-<td>核查证据，重测受影响部分，重新 assess</td>
-</tr>
-<tr>
-<td>简报不同步</td>
-<td>保留原件，核对 JSON、D、历史、源页归属和上次写入</td>
-<td>经授权执行 finish、check、review，刷新浏览器</td>
-</tr>
-<tr>
-<td>回退后签收缺失</td>
-<td>查最新时间顺序与更早阶段的 reopen 或补录</td>
-<td>复核后重新取得实际确认，保留原历史</td>
-</tr>
-<tr>
-<td>验证通过但不能继续</td>
-<td>查看限制、待决 D、样件版本、数量、设备、实际授权</td>
-<td>查验收与下一项许可。只推进不受影响的获准范围</td>
-</tr>
-</tbody></table></div>
-<h3 id="s4-2"><a href="#s4-2"><span>4.2</span>模板维护与回归</a></h3>
-<p>仅在干净副本执行试写。先记录模板版本和变更范围，再做只读检查。命令均在根目录运行。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node --version
+}</code></pre></div>
+<p>Observation states are 通过 (passed), 失败 (failed), 未测 (untested) and 待复核 (pending review). A pass requires a matching version, traceable ID and explanation. minimum must be at least 2 and target at least minimum. Count distinct humans in one valid session, recording required roles and a positive round count. Multiplayer slices or scale-up in 04 and reviews from 05 require technical verification and a test with the minimum number of humans. From 06, also reach the target player count and pass in the target environment. Recheck results and counts when changing versions. Never add participants from separate sessions.</p>
+<p><strong>Two meanings of scale</strong>　<code>multi.scale</code> records tests at target player count. <code>Scale</code> in <code>PROJECT.md</code> records batch production authorization and normally contains <code>-</code>. It must point to an accepted D with Action set to scale. In 04, link to the slice version under review. From 05, link to the currently valid accepted version from 04. Manually confirm that this was the approved sample, check remaining allowance and verify rework limits. The tool neither deducts quantities automatically nor grants release permission.</p>
+<h2 id="ch03"><a href="#ch03"><span>03</span>Document specifications at a glance</a></h2>
+<h3 id="s3-1"><a href="#s3-1"><span>3.1</span>Format and maintenance responsibilities</a></h3>
+<p><strong>Conventions</strong>　Use UTF-8 for every document. Keep filenames and keys stable. Write prose in English or Chinese and preserve original commands, errors, version numbers and quoted approvals verbatim. Only the lead agent writes official records. Roles listed below supply the content.</p>
+<p><strong>Specialist documents</strong>　Start with one <code>Basis: applicable-version</code> and one <code>Updated: YYYY-MM-DD</code>. Keep the generated level-two headings exactly as written. English translations below explain the Chinese headings. A sentence or small table per section is enough. Use Revision for the design, systems index, architecture and roadmap baseline. Identify experiments, playtests, samples, polish passes and candidates by actual ID. For unknowns, state the gap, impact and retest method. Filling in fields cannot establish a pass for an untested claim.</p>
+<p><strong>References</strong>　The agent replaces <code>{id}</code> in commands with an actual ID, as in <code>play/P1</code> or <code>system/scoring</code>. Specialist IDs contain 1–48 ASCII letters, digits, hyphens or underscores and start with a letter or digit. Avoid reserved device names. T and D IDs use only the uppercase letter followed by digits. Keep IDs unique across workspaces and never infer the stage from the number. Append retries of the same experiment and keep originals when recording separate evidence for a new version.</p>
+<p><strong>Index and permissions</strong>　<code>Review</code> identifies the current target. <code>Also</code> lists only additional documents required for this review, separated by ASCII commas. Use <code>-</code> for no references. Register new documents in Sources. Use <code>open</code> before editing a draft and write in the original file. Formal authorization requires an original source. Never infer dates or approval boundaries from model judgment. The template checks only registered documents.</p>
+<p><strong>Existing projects</strong>　Keep equivalent originals. Migrate section by section to the standard structure or list old paths in Sources and verify them manually. Scripts recognize only the prescribed paths and formats. Report unmigrated projects as unassessed by the tools. Never create empty duplicates to bypass checks.</p>
+<h3 id="s3-2"><a href="#s3-2"><span>3.2</span>Project index (index)</a></h3>
+<p><strong>Location</strong>　<code>PROJECT.md</code>　·　<strong>Contributor</strong>　Lead agent</p>
+<p><strong>When to use</strong>　Present from the start. When resuming, read only this page and relevant documents.　<strong>Read first</strong>　Actual workspace, applicable rules, valid confirmations and latest evidence.</p>
+<p><strong>Format</strong>　Fixed keys and five short sections focused on current facts and document paths.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec index</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field or section</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td><code>Stage</code></td><td>Stage number 1–7. Keep work position separate from acceptance status.</td></tr>
+<tr><td><code>Revision</code></td><td>Current design or architecture baseline ID, such as G1. Use - until established.</td></tr>
+<tr><td><code>Version</code></td><td>Current reproducible experiment or build ID. Use 未构建 (not built) if none exists.</td></tr>
+<tr><td><code>Review</code></td><td>Use - for 01–03. For 04 use play/P1 or slice/S1, or T4 on the minimal track. Use T5 for 05. For 06 use polish/F1, or T6 on the minimal track. For 07 use release/RC1. IDs are examples.</td></tr>
+<tr><td><code>Also</code></td><td>Additional required references for this review, such as art, system/score. Use - for none.</td></tr>
+<tr><td><code>Assessment</code></td><td>unassessed or a status of failed, concerns or ready with the document fingerprint written by assess. Reset for a new review.</td></tr>
+<tr><td><code>Active</code></td><td>List of unfinished T records.</td></tr>
+<tr><td><code>Pending</code></td><td>List of D records awaiting decisions.</td></tr>
+<tr><td><code>Latest</code></td><td>Last T in the Writing list at completion of this save cycle. Keep the previous value if there is no T.</td></tr>
+<tr><td><code>Writing</code></td><td>IDs of writes in progress, including T, D and specialist references.</td></tr>
+<tr><td><code>Direction</code></td><td>Known direction and unproven assumptions, with a link to the GDD.</td></tr>
+<tr><td><code>Current</code></td><td>Current result, owner, boundaries, evidence, items reserved for people, next step and stopping conditions.</td></tr>
+<tr><td><code>Baseline</code></td><td>Repository root, Unity root, environment versions, branch or snapshot and verified entry points.</td></tr>
+<tr><td><code>Sources</code></td><td>Current rules, effective decisions and document paths. For legacy master lists, include path, section and original ID.</td></tr>
+<tr><td><code>Stage history</code></td><td>Append by date with stage, version, outcome, source and approved scope, gaps and stopping conditions.</td></tr>
+<tr><td><code>Track</code></td><td>minimal or standard. Default to minimal. Choose based on cross-system dependencies and delivery risk.</td></tr>
+<tr><td><code>Scale</code></td><td>Use - until requesting batch production. To scale up, point to a valid D and verify the actual approval and evidence.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update when objectives, versions, scope, dependencies, acceptance or handoff change.</p>
+<p><strong>Avoid</strong>　Long logs, detailed long-term plans, raw assets, complete requirements or a full decision archive.</p>
+<p><strong>Example</strong>　Stage is 4, Version is P2 and Review is play/P2. Results from the previous build P1 are for reference only.</p>
+<h3 id="s3-3"><a href="#s3-3"><span>3.3</span>Task handoffs and production batches (task)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Handoffs/{id}.md</code>　·　<strong>Contributor</strong>　Lead agent</p>
+<p><strong>When to use</strong>　Work that can be paused, retested or delegated independently. On the minimal track, prototype, production and polish can each reuse a single T.　<strong>Read first</strong>　PROJECT, relevant rules and D records, actual baseline and changes to take over.</p>
+<p><strong>Format</strong>　Fixed single-line English keys and a Timeline. Keep the same T after a failure or reply.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec task
+node Studio/memory.cjs open T4</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field or section</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td>T followed by digits, matching the filename.</td></tr>
+<tr><td><code>State</code></td><td>active, blocked, review or done, reflecting actual progress.</td></tr>
+<tr><td><code>Updated</code></td><td>Last save date in YYYY-MM-DD format.</td></tr>
+<tr><td><code>Version</code></td><td>Build or prototype under test. Use 未构建 (not built) until created.</td></tr>
+<tr><td><code>Owner</code></td><td>Integration lead and necessary collaborators.</td></tr>
+<tr><td><code>Goal</code></td><td>One observable outcome in one sentence.</td></tr>
+<tr><td><code>Scope</code></td><td>Scope, exclusions, permitted paths and paths reserved for people.</td></tr>
+<tr><td><code>Criteria</code></td><td>Expectations, counterexamples, dependencies and stopping conditions. During polish, list commitments to keep and limits on cuts.</td></tr>
+<tr><td><code>Baseline</code></td><td>Commit or snapshot, last successful version and entry point.</td></tr>
+<tr><td><code>Worktree</code></td><td>Branch, directory, staging status, uncommitted changes and untracked files.</td></tr>
+<tr><td><code>Changes</code></td><td>Actual paths changed and impact. Include quantity and unit cost for production batches.</td></tr>
+<tr><td><code>Checks</code></td><td>Entry point, environment, expectations, results, regressions, untested cases and evidence. During polish, check each commitment and the entire flow.</td></tr>
+<tr><td><code>Attempts</code></td><td>Failed attempts and reasons. Explicitly state when none occurred.</td></tr>
+<tr><td><code>Risks</code></td><td>Gaps, blockers, remaining effort and conditions for review.</td></tr>
+<tr><td><code>Decisions</code></td><td>Standalone D file IDs separated by ASCII commas. Use - for none.</td></tr>
+<tr><td><code>Next</code></td><td>First reproducible action for the next contributor and the next stopping point.</td></tr>
+<tr><td><code>Recovery</code></td><td>Specific restore point, rollback steps and verification entry point.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update after interruptions, failures, handoffs, evidence changes, merges, blockers and deliveries. Keep completed files.</p>
+<p><strong>Avoid</strong>　Chat transcripts, full logs, unverified completion claims, duplicate GDD content or granting permission on the producer's behalf.</p>
+<p><strong>Example</strong>　T6 adds just one room. Both old and new rooms must restart. The old room failed regression testing, so the task remains blocked.</p>
+<h3 id="s3-4"><a href="#s3-4"><span>3.4</span>Formal decisions and specific authorizations (decision)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Decisions/{id}.md</code>　·　<strong>Contributor</strong>　Lead agent records the decision, actual decision-maker confirms it</p>
+<p><strong>When to use</strong>　A choice affects several tasks, carries high costs or needs traceable authorization. Update rules directly for ordinary clarifications.　<strong>Read first</strong>　Current rules, latest explicit response, related decisions and subsequent amendments.</p>
+<p><strong>Format</strong>　Fixed single-line keys and a Timeline. Resolve a proposal under its original ID.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec decision
+node Studio/memory.cjs open D01</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field or section</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td><code>ID</code></td><td>D followed by digits, matching the filename.</td></tr>
+<tr><td><code>State</code></td><td>proposed, accepted, rejected or superseded.</td></tr>
+<tr><td><code>Date</code></td><td>Date of the current state in YYYY-MM-DD format.</td></tr>
+<tr><td><code>Version</code></td><td>Applicable design revision or build. Tie scale-up and external delivery to a specific version.</td></tr>
+<tr><td><code>Title</code></td><td>One independently reversible question or authorization.</td></tr>
+<tr><td><code>Options</code></td><td>Viable options, costs and consequences of keeping the status quo.</td></tr>
+<tr><td><code>Choice</code></td><td>Recommendation for a proposal. Actual choice and limits for a resolved decision.</td></tr>
+<tr><td><code>Reason</code></td><td>Basis for the trade-off and why the alternative was declined.</td></tr>
+<tr><td><code>Impact</code></td><td>Affected content, restrictions, risks and consequences of leaving the decision open.</td></tr>
+<tr><td><code>Revisit</code></td><td>Signals for reassessment or conditions that invalidate the decision.</td></tr>
+<tr><td><code>Owner</code></td><td>Actual decision-maker. Name the producer for specific authorizations.</td></tr>
+<tr><td><code>Evidence</code></td><td>Exact words or a traceable explicit source. Mark pending confirmation honestly.</td></tr>
+<tr><td><code>By</code></td><td>Latest safe decision point. For a resolved decision, record the point at the time.</td></tr>
+<tr><td><code>Action</code></td><td>decision, scale, revoke or release for an ordinary decision, scale-up, withdrawal of scale-up or specific delivery authorization, respectively.</td></tr>
+<tr><td><code>Supersedes</code></td><td>ID of the D fully replaced, or - for none. Record partial changes in both Timelines.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Preserve the original basis when resolving, rejecting, revising or withdrawing. Recheck affected tasks and tests.</p>
+<p><strong>Avoid</strong>　A separate record for every exchange, taking silence as consent or treating general permission as authorization for spending or external transfer.</p>
+<p><strong>Example</strong>　D02 permits only two more rooms based on sample V5. Review again if rework per room exceeds the agreed limit.</p>
+<h3 id="s3-5"><a href="#s3-5"><span>3.5</span>Producer brief (brief)</a></h3>
+<p><strong>Location</strong>　<code>brief/brief.json</code>　·　<strong>Contributor</strong>　Lead agent</p>
+<p><strong>When to use</strong>　A blank page exists initially. Refresh it for meaningful progress, decisions, risks or acceptance.　<strong>Read first</strong>　Stage history, T and D records, runtime evidence and human participation needed next.</p>
+<p><strong>Format</strong>　UTF-8 JSON input generates the offline Brief.html. See brief/README.md for field conventions.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec brief</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Field or section</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Short game title.</td></tr>
+<tr><td><code>mode</code></td><td>待定 (undecided), 单人 (single-player), 同机多人 (local multiplayer), 实时联网 (real-time online) or 异步多人 (asynchronous multiplayer).</td></tr>
+<tr><td><code>date</code></td><td>Date the facts were checked. Initially, 待更新 (pending update) is allowed.</td></tr>
+<tr><td><code>summary</code></td><td>One sentence covering the result and most important limitation.</td></tr>
+<tr><td><code>goal</code></td><td>What to observe during this review.</td></tr>
+<tr><td><code>time</code></td><td>Personal time range and trigger conditions. Use null if unknown.</td></tr>
+<tr><td><code>wait</code></td><td>Optional. Conditions for waiting on equipment, participants or external receipts.</td></tr>
+<tr><td><code>areas</code></td><td>Status, outcome, evidence, gap, owner and next step by area.</td></tr>
+<tr><td><code>changes</code></td><td>Key differences from the previous version.</td></tr>
+<tr><td><code>try</code></td><td>Playtest entry point and instructions. Explain why if still unplayable.</td></tr>
+<tr><td><code>next</code></td><td>Next action, decisions needed and stopping conditions.</td></tr>
+<tr><td><code>multi</code></td><td>Multiplayer only. Roles, human players, rounds and evidence for technical behavior, interaction and target scale.</td></tr>
+<tr><td>Derived fields (<code>生成字段</code>)</td><td>finish synchronizes stage, version, asks, history, reviews and workflow. Keep their sources.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update at stage transitions, build changes, blockers, acceptance, revocation and changes to untested status.</p>
+<p><strong>Avoid</strong>　Line-by-line logs, private workspace details, unconfirmed percentages, calendars, tokens or hiding risks that affect judgment.</p>
+<p><strong>Example</strong>　The build runs. Human cooperation remains untested. Allow 15–25 minutes for a short two-player test once the partner arrives.</p>
+<h3 id="s3-6"><a href="#s3-6"><span>3.6</span>One-page game design (gdd)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Design/GDD.md</code>　·　<strong>Contributor</strong>　Game designer</p>
+<p><strong>When to use</strong>　Start in Stage 01 when you can describe a loop. Mark it as a draft while direction remains open.　<strong>Read first</strong>　Confirmed constraints, target devices and key decisions.</p>
+<p><strong>Format</strong>　One page, five short sections and one counterexample.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec gdd
+node Studio/memory.cjs new gdd</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Players and setting (玩家与场景)</td><td>Who plays, on what platform, in which mode and with what expectations? Specify the minimum roles required for interaction.</td></tr>
+<tr><td>One choice (一次选择)</td><td>What players see in the first minute, their goal, actions A and B, the cost of each and immediate feedback.</td></tr>
+<tr><td>Loop and ending (循环与结局)</td><td>How the next choice changes, when players succeed, fail or finish, how they restart and what motivates replay.</td></tr>
+<tr><td>Scope and boundaries (范围与边界)</td><td>Separate confirmed commitments, experiences to avoid and exclusions for this round. Include necessary rules, unknowns and the shortest production sequence.</td></tr>
+<tr><td>Counterexample and experiment (反例与实验)</td><td>An observable result that would disprove the idea, the cheapest test, stopping signals and commitments requiring confirmation.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Revise when choices, player goals or core feedback change. Identify any earlier conclusions invalidated by new rules.</p>
+<p><strong>Avoid</strong>　Long lore, complete item or balance tables, class diagrams, chat transcripts and unconfirmed commitments.</p>
+<p><strong>Example</strong>　Two players share a door. If one can always pass alone without looking at the partner, the cooperation hypothesis fails.</p>
+<h3 id="s3-7"><a href="#s3-7"><span>3.7</span>Systems index (map)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Design/Systems.md</code>　·　<strong>Contributor</strong>　Systems designer</p>
+<p><strong>When to use</strong>　Stage 02 on the standard track or when rules begin to share state.　<strong>Read first</strong>　One-page design, main counterexamples and unresolved gameplay questions.</p>
+<p><strong>Format</strong>　One systems table and one call chain. Link detailed rules to their own pages.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec map
+node Studio/memory.cjs new map</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Player flow (玩家路径)</td><td>For one action, describe visible information, input, resolution and consequences.</td></tr>
+<tr><td>Systems and dependencies (系统与依赖)</td><td>One row per system with purpose, inputs, outputs, dependencies, state owner and rule reference. Identify implicit restart or failure paths.</td></tr>
+<tr><td>Order and conflicts (顺序与冲突)</td><td>Implementation order, circular dependencies, shared state conflicts and suggested breakdowns or experiments.</td></tr>
+<tr><td>Key counterexample (关键反例)</td><td>Most important boundary, expected result, disconfirming signal and where to recheck.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Check dependencies whenever systems are added, combined, cut, reordered or assigned to a different owner.</p>
+<p><strong>Avoid</strong>　Every class and interface, unrelated future systems and duplicate copies of complete rules.</p>
+<p><strong>Example</strong>　Input selects a door. Opening the gate changes passability. Passage creates a delivery request. Scoring accepts a valid delivery only once.</p>
+<h3 id="s3-8"><a href="#s3-8"><span>3.8</span>Technical architecture (arch)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Technical/Architecture.md</code>　·　<strong>Contributor</strong>　Architect</p>
+<p><strong>When to use</strong>　Stage 03 on the standard track or when ownership spans systems, networking or persistence is needed, or dependencies become irreversible.　<strong>Read first</strong>　Experiment constraints, prototype, actual Unity version and package lock, and key D records.</p>
+<p><strong>Format</strong>　One complete data flow and a table of boundaries with verification and rollback entry points.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec arch
+node Studio/memory.cjs new arch</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Constraints and trade-offs (约束与取舍)</td><td>Target platforms, Unity and package versions, performance limits, prototypes kept or discarded, rationale and major D records.</td></tr>
+<tr><td>One data flow (一次数据流)</td><td>Trace input through validation, state, presentation, storage and restart. Include failure handling and asynchronous ordering.</td></tr>
+<tr><td>Boundaries and dependencies (边界与依赖)</td><td>Modules, sole writer, interfaces, allowed dependency directions and scene and prefab owners.</td></tr>
+<tr><td>Verification and recovery (验证与恢复)</td><td>Test entry point, build or debugging method, compatibility or migration, rollback point and reassessment conditions.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update when dependencies, state write authority, event timing or persistence formats change. Identify affected tests.</p>
+<p><strong>Avoid</strong>　Unverified framework lists, copies of every class, assumptions about distant platforms, line-by-line implementation and complete experiment histories.</p>
+<p><strong>Example</strong>　Input signals a delivery attempt. The rules layer awards points once. The UI displays the result. Restart clears the round registry.</p>
+<h3 id="s3-9"><a href="#s3-9"><span>3.9</span>Prototype and playtest records (play)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/Playtests/{id}.md</code>　·　<strong>Contributor</strong>　Playtest researcher</p>
+<p><strong>When to use</strong>　A standalone playtest in Stage 04 or a later independent observation.　<strong>Read first</strong>　Relevant GDD passages, previous experiment, entry point and devices, and last counterexample.</p>
+<p><strong>Format</strong>　One page per study round. Start with the plan and separate observations from interpretation in columns or sections.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec play
+node Studio/memory.cjs new play/P1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Goal and entry point (目标与入口)</td><td>One research question, observable measures, scene or build path, controls, ending and restart steps.</td></tr>
+<tr><td>Participants and method (参与与方法)</td><td>Devices, roles, distinct human players, bots, split controls, rounds and prompts. If no humans participated, state the substitute method.</td></tr>
+<tr><td>Runtime evidence (运行证据)</td><td>Record functional results, locations of actual gameplay screenshots or recordings, camera and UI readability, and exported build tests separately. Identify gaps.</td></tr>
+<tr><td>Behavioral observations (行为观察)</td><td>Log actions, visible consequences and counterexamples by time. Anonymous roles are sufficient.</td></tr>
+<tr><td>Interpretation and retest (解释与复测)</td><td>Possible and competing explanations, conclusions the evidence cannot support, the single change to make next and what to observe.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Append comparable rounds after changing gameplay, input, camera or participant mix. Create a new record for a different version or research goal.</p>
+<p><strong>Avoid</strong>　Only a fun score, leading questions, treating scripts as new players, raw personal information or passing concept art off as gameplay.</p>
+<p><strong>Example</strong>　Before the second door opened, the carrier turned back and waited six seconds. The reason remains unclear. Change only the door prompt next round.</p>
+<h3 id="s3-10"><a href="#s3-10"><span>3.10</span>Delivery roadmap and near-term tasks (roadmap)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/Roadmap.md</code>　·　<strong>Contributor</strong>　Lead agent</p>
+<p><strong>When to use</strong>　Preparing for production in Stage 04 on the standard track. Minimal projects record the sequence in the GDD.　<strong>Read first</strong>　GDD scope, architecture, outstanding risks, producer authorization and sample costs.</p>
+<p><strong>Format</strong>　A milestone table and up to two detailed cards. Move execution details into a T once work starts, retaining a summary and reference.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec roadmap
+node Studio/memory.cjs new roadmap</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Milestones (里程碑)</td><td>List playable results in order through delivery, with prerequisites, verification criteria, possible cuts if a check fails and freeze conditions.</td></tr>
+<tr><td>Current card (当前卡)</td><td>One player-visible result, scope and exclusions, owner, writable and reserved paths, dependencies, demo entry point, acceptance and recovery.</td></tr>
+<tr><td>Next card (下一张卡)</td><td>Include the same details and a trigger. Until authorized, list only a candidate. Explain why there is no next card for a final batch.</td></tr>
+<tr><td>Risks and scope (风险与范围)</td><td>Remaining risks, points requiring producer decisions, authorization limits and affected milestones.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update after delivery, cuts, blockers, withdrawal or ownership changes. Retain only versions and result links for completed batches.</p>
+<p><strong>Avoid</strong>　Day-by-day schedules, unsupported percentages, endless task trees, one ticket per file or invented long-term person-day commitments.</p>
+<p><strong>Example</strong>　Finish one room with a working restart. Check readability before considering a second layout. The two cards cannot edit a shared scene concurrently.</p>
+<h3 id="s3-11"><a href="#s3-11"><span>3.11</span>Vertical slice review (slice)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/Slices/{id}.md</code>　·　<strong>Contributor</strong>　Lead agent and art director</p>
+<p><strong>When to use</strong>　Stage 04 when demonstrating repeatable quality, proving a reusable pipeline or requesting scale-up.　<strong>Read first</strong>　Current roadmap card, system and art specifications, playtest observations and performance budget.</p>
+<p><strong>Format</strong>　One page per build or representative revision, with a quality comparison and a cost table.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec slice
+node Studio/memory.cjs new slice/S1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Sample and entry point (样段与入口)</td><td>Explain how it represents the hardest part to reproduce. Include version, platform, entry point, controls, goals and exclusions.</td></tr>
+<tr><td>Quality comparison (品质对照)</td><td>For gameplay and feel, visuals and UI, audio feedback, performance and recovery, give the target, measurement, evidence and deviation.</td></tr>
+<tr><td>Playtests and limits (试玩与局限)</td><td>First play and replay, target participants and actual observations. Separate technical, interaction and target-scale checks in multiplayer.</td></tr>
+<tr><td>Unit cost (单位成本)</td><td>Break out setup, per-item work, integration, rework, verification, waiting and external expenses. Note sample size and uncertainty.</td></tr>
+<tr><td>Disposition and limits (处置与上限)</td><td>Rework or proposed batch, quantity cap, recheck conditions and corresponding records. Cite a D for formal authorization or state that none exists.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Review again after changes to target quality, core feedback, camera, critical pipeline or material costs. Start a new record for a new build.</p>
+<p><strong>Avoid</strong>　Concept images in place of device tests, hiding rework in total time, approving scale-up on technical success alone or recording only satisfaction.</p>
+<p><strong>Example</strong>　One sample took 45 minutes to make, 12 to integrate and 18 to rework. The minimum group of human players was unavailable, so keep production at one item.</p>
+<h3 id="s3-12"><a href="#s3-12"><span>3.12</span>Scope reduction and polish checklist (polish)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/Polish/{id}.md</code>　·　<strong>Contributor</strong>　Lead agent and independent reviewer</p>
+<p><strong>When to use</strong>　Stage 06 on the standard track or when cuts and polish involve several trade-offs.　<strong>Read first</strong>　Commitments to keep, implementation, playtests, performance, authorization limits and open issues.</p>
+<p><strong>Format</strong>　A gap table and retest table for the version being frozen.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec polish
+node Studio/memory.cjs new polish/F1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Commitments and gaps (保留与差距)</td><td>Compare the GDD against implementation item by item. Mark each as met, missing, broken or untested and provide version and evidence.</td></tr>
+<tr><td>Cuts and freeze (删减与冻结)</td><td>Proposed cuts, savings, player impact, confirmation source and freeze boundaries. Wait for confirmation before acting.</td></tr>
+<tr><td>Blockers and polish (阻断与打磨)</td><td>Severity, owner, fix order, performance, control feedback, accessibility and suitability for target languages.</td></tr>
+<tr><td>End-to-end retest (全程复测)</td><td>Launch, full round, restart, key regressions, target devices and player counts, reproduction steps, remaining risks and candidate recommendation.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Recheck impact and record retests after cuts, freezes, fixes or changes to the candidate baseline.</p>
+<p><strong>Avoid</strong>　Automatically cutting commitments, hiding blockers behind percentages, adding features under the guise of fixes or drawing performance conclusions without measurements.</p>
+<p><strong>Example</strong>　Keep door-opening feedback. Cutting the new decorative theme is a proposal pending producer confirmation. Attach the low-end device frame-time retest report.</p>
+<h3 id="s3-13"><a href="#s3-13"><span>3.13</span>Candidate and delivery records (release)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Release/{id}.md</code>　·　<strong>Contributor</strong>　Build and release engineer</p>
+<p><strong>When to use</strong>　One record per immutable candidate at Stage 07. Keep the original after delivery, rollback or hotfix.　<strong>Read first</strong>　Frozen scope, build configuration, authorization, compatibility and recovery, open defects and asset origins.</p>
+<p><strong>Format</strong>　A checklist and evidence index. Store artifacts, credentials and original reports separately.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec release
+node Studio/memory.cjs new release/RC1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Candidate identity (候选身份)</td><td>Commit or recoverable snapshot, working tree cleanliness, Unity and package lock, configuration, platform, build number, immutable artifact location and checksum.</td></tr>
+<tr><td>Verification matrix (验证矩阵)</td><td>Devices and actual packages, clean installation, upgrade, full loop, restart, save compatibility, performance, target scale and regression evidence.</td></tr>
+<tr><td>Distribution conditions (分发条件)</td><td>Frozen scope, release notes, asset and font sources, platform requirements, applicable privacy and rating checks, and open items.</td></tr>
+<tr><td>Risks and rollback (风险与回退)</td><td>Known issues, impact, blockers, basis for exceptions, owner, rollback triggers, recovery version and rehearsal results.</td></tr>
+<tr><td>Acceptance and authorization (签收与授权)</td><td>Candidate outcome, actual decision-maker and source. For internal delivery, upload, store submission and public release, separately state the authorized scope or lack of permission.</td></tr>
+<tr><td>Delivery and maintenance (交付与维护)</td><td>Internal archive or actual channel, time, receipt, post-delivery smoke test, monitoring and support owners, hotfix process. If pending, give status and plan.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Create a new candidate whenever the artifact or dependencies change. Keep old results and specify retest scope. Append actual receipts and checks after delivery.</p>
+<p><strong>Avoid</strong>　Keys, tokens, signing files, unauthorized assets, equating a successful build with release or overwriting old candidates.</p>
+<p><strong>Example</strong>　RC2 is tied to a commit and build number. Internal archiving was accepted. Store submission remains unauthorized. If the upgrade fails, restore a compatible copy of RC1.</p>
+<h3 id="s3-14"><a href="#s3-14"><span>3.14</span>Risk experiment (trial)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Technical/Experiments/{id}.md</code>　·　<strong>Contributor</strong>　Architect or systems designer</p>
+<p><strong>When to use</strong>　A risk could change direction. Define the failure threshold first. Record paper exercises directly in the GDD.　<strong>Read first</strong>　Relevant GDD hypothesis, available environment, known constraints and related T records.</p>
+<p><strong>Format</strong>　One experiment sheet per independent hypothesis. Append retests on the same page.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec trial
+node Studio/memory.cjs new trial/X1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Question and criteria (问题与判据)</td><td>One risk to test, alternative explanations, thresholds set in advance and the latest point at which to stop.</td></tr>
+<tr><td>Method and environment (方法与环境)</td><td>Materials or devices, version, input, control, repetitions, reproduction steps and actual cost.</td></tr>
+<tr><td>Results and evidence (结果与依据)</td><td>Expectations, observations, failure samples and evidence locations. List untested items and reasons separately.</td></tr>
+<tr><td>Conclusion and limits (结论与边界)</td><td>Adopt, retry or abandon. State applicability, invalidation conditions, next action and what to clean up or keep.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Append a round and qualify conclusions when devices, packages, protocols, key rules or controlled variables change. Use a new ID for a new hypothesis.</p>
+<p><strong>Avoid</strong>　Rewriting success thresholds afterward, full architecture, using simulations to draw conclusions about human experience or deleting failures.</p>
+<p><strong>Example</strong>　Send the same delivery request twice in succession. More than one payout is a failure. This experiment does not test human pacing.</p>
+<h3 id="s3-15"><a href="#s3-15"><span>3.15</span>System rules (system)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Design/Systems/{id}.md</code>　·　<strong>Contributor</strong>　Systems designer</p>
+<p><strong>When to use</strong>　Two tasks depend on the same stable rule or a single rule already affects victory and fairness.　<strong>Read first</strong>　GDD, effective D records, neighboring systems and existing tests.</p>
+<p><strong>Format</strong>　One page per system. Include a state transition table or formula with input and output examples.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec system
+node Studio/memory.cjs new system/scoring</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Goals and boundaries (目标与边界)</td><td>Player intent, dependencies and behavior explicitly out of scope.</td></tr>
+<tr><td>State and rules (状态与规则)</td><td>Inputs, conditions, writer, order, result, failure and reset. Give units, precision, limits and defaults for numbers.</td></tr>
+<tr><td>Examples and counterexamples (示例与反例)</td><td>At least one verifiable input and output pair each for normal, boundary and failure cases.</td></tr>
+<tr><td>Evidence and review (依据与复查)</td><td>Verification entry point, metrics, related D records, trial values and conditions for reconsideration.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update examples and test cases when scoring, formulas, identity or order change.</p>
+<p><strong>Avoid</strong>　Repeated global explanations, complete implementations or unverified claims about balance.</p>
+<p><strong>Example</strong>　Count each item once per round. A retry should score 0. The first submission in a new round should score 1.</p>
+<h3 id="s3-16"><a href="#s3-16"><span>3.16</span>Multiplayer interaction and state (multi)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Technical/Multiplayer.md</code>　·　<strong>Contributor</strong>　Network engineer and playtest researcher</p>
+<p><strong>When to use</strong>　In Stage 01, record roles only in the GDD and brief. Create this document when technical dependencies appear and complete it before formal multiplayer production.　<strong>Read first</strong>　Interaction hypothesis, controls, technical experiments and version constraints.</p>
+<p><strong>Format</strong>　Roles and authority table, critical event sequence and verification table by layer.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec multi
+node Studio/memory.cjs new multi</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Interaction hypothesis (互动假设)</td><td>Minimum group of humans, information available to each, how they influence one another's choices, target scale and failure signals.</td></tr>
+<tr><td>Identity and authority (身份与权属)</td><td>Input ownership, visible information, sole authority, legal event order and synchronization or handoff method.</td></tr>
+<tr><td>Failure matrix (故障矩阵)</td><td>By mode, cover conflicts, local device switching, latency, disconnection, reconnection, timeout, duplicates and recovery.</td></tr>
+<tr><td>Verification by layer (分层验证)</td><td>For rules, technical behavior, minimum human interaction and target scale, list conditions, version, evidence and conclusions still unsupported.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Retest affected layers after changes to player count, identity, protocol, timing windows or authority.</p>
+<p><strong>Avoid</strong>　Assuming every mode needs a server, counting multiple instances as multiple people or using bots to infer willingness to socialize.</p>
+<p><strong>Example</strong>　Local play requires two distinguishable input sources. Real-time online play requires reconnection testing. Asynchronous turns require tests for duplicate and late submissions.</p>
+<h3 id="s3-17"><a href="#s3-17"><span>3.17</span>Art and sample standards (art)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Art/ArtBible.md</code>　·　<strong>Contributor</strong>　Art director</p>
+<p><strong>When to use</strong>　First sample, commission across workspaces or visuals that directly affect choices.　<strong>Read first</strong>　Target camera, character recognition tasks, device budget and licensed materials.</p>
+<p><strong>Format</strong>　One benchmark card and paths to comparison images from the actual camera.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec art
+node Studio/memory.cjs new art</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Visual targets (视觉目标)</td><td>Recognition distance, actual camera, interaction hierarchy, positive and negative style examples and sources.</td></tr>
+<tr><td>Production specifications (制作规格)</td><td>2D pixel scale or 3D metric units, axes, pivot, materials, textures, animations and performance budget.</td></tr>
+<tr><td>Delivery interface (交付接口)</td><td>Sample ID, source and candidate locations, naming, import settings, collisions, placeholders and replacement method.</td></tr>
+<tr><td>Sample review (验样方法)</td><td>Runtime scene, comparison screenshots, readability and performance, deviations, retest conditions and acceptance reference.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Review the sample again after changes to visuals, scale, render pipeline, camera, lighting or budget.</p>
+<p><strong>Avoid</strong>　Style keywords alone, large collections of references, assumed upload permission or offline renders in place of gameplay images.</p>
+<p><strong>Example</strong>　Compare silhouettes and interaction buttons at the same distance under the same lighting. Confirm quantity once the first item is readable.</p>
+<h3 id="s3-18"><a href="#s3-18"><span>3.18</span>Asset ledger (assets)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Art/Assets.md</code>　·　<strong>Contributor</strong>　Asset manager</p>
+<p><strong>When to use</strong>　Before the first in-house, generated or external asset intended for retention enters the project. Include audio, fonts and plugins.　<strong>Read first</strong>　Sample specifications, source terms, license evidence and actual import state.</p>
+<p><strong>Format</strong>　One row per source or group of assets with the same version and rights. Record only controlled locations for external evidence.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec assets
+node Studio/memory.cjs new assets</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Inventory and source (清单与来源)</td><td>ID, type, author or tool, source location, source version, changes and owner.</td></tr>
+<tr><td>Permitted use (使用范围)</td><td>Location of rights evidence, applicable channels, attribution, restrictions, expenses and open questions.</td></tr>
+<tr><td>Integration and replacement (接入与替换)</td><td>Source, export, project path and GUID, scene references, budget and rollback after replacement.</td></tr>
+<tr><td>Verification status (核验状态)</td><td>Candidate, integrated, accepted or quarantined, with build, recheck method and evidence.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Recheck when source, license, batch, GUID, channel or version changes. Quarantine candidates with uncertain rights.</p>
+<p><strong>Avoid</strong>　Access tokens, complete purchase receipts, large files or unconfirmed commercial-use claims.</p>
+<p><strong>Example</strong>　The export for A3 can be replaced while retaining its original GUID in the project. Keep it in the candidate area until permission is verified.</p>
+<h3 id="s3-19"><a href="#s3-19"><span>3.19</span>Interface and controls (ux)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Design/Interaction.md</code>　·　<strong>Contributor</strong>　UI and level designers</p>
+<p><strong>When to use</strong>　Multiple inputs, complex interface states, extensive guidance, accessibility issues or localization risks arise.　<strong>Read first</strong>　Player tasks, target screens and devices, system state and unguided playtests.</p>
+<p><strong>Format</strong>　Critical path state table with links to wireframes or screenshots from actual devices.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec ux
+node Studio/memory.cjs new ux</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Entry and task (入口与任务)</td><td>Starting point, successful action, exit path, user role and device.</td></tr>
+<tr><td>States and feedback (状态与反馈)</td><td>Input, focus, feedback and cancellation path for normal, empty, waiting, failure and recovery states.</td></tr>
+<tr><td>Constraints and tests (约束与实测)</td><td>Dimensions, safe areas, contrast, alternative cues, languages and input methods. Include version, runtime evidence and gaps.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Run regression tests after changes to interaction, language, resolution or input method.</p>
+<p><strong>Avoid</strong>　Static mockups instead of flows, color as the only cue or conclusions about untested controls.</p>
+<p><strong>Example</strong>　When a controller disconnects, focus moves to Reconnect. Cancel returns to the pause screen. Test small screens and long text separately.</p>
+<h3 id="s3-20"><a href="#s3-20"><span>3.20</span>Persistence and compatibility (save)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Technical/Save.md</code>　·　<strong>Contributor</strong>　Architect</p>
+<p><strong>When to use</strong>　Before first saving long-term progress or introducing an irreversible data format.　<strong>Read first</strong>　Architecture, historical samples, target platform restrictions and key decisions.</p>
+<p><strong>Format</strong>　Version table, legacy samples and recovery steps.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec save
+node Studio/memory.cjs new save</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Boundaries and format (边界与格式)</td><td>Fields and versions, sole writer, save timing, slots and minimization of sensitive data.</td></tr>
+<tr><td>Migration and failure (迁移与失败)</td><td>Compatibility range, conflict rules, interruptions, corruption, backup, recovery and downgrade limits.</td></tr>
+<tr><td>Verification samples (验证样本)</td><td>Anonymized legacy saves, empty saves, abnormal interruptions, expected and actual results, version and evidence.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Retest after changes to fields, storage location, conflict rules or version migration.</p>
+<p><strong>Avoid</strong>　Actual player data, credentials or promises of migration without a recovery method.</p>
+<p><strong>Example</strong>　Use the default volume if v1 lacks that field. Keep a backup of corrupt samples and offer recovery.</p>
+<h3 id="s3-21"><a href="#s3-21"><span>3.21</span>Content and level specifications (content)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Design/Content/{id}.md</code>　·　<strong>Contributor</strong>　Level or systems designer</p>
+<p><strong>When to use</strong>　Before repeating production of similar levels, quests, dialogue or numerical content.　<strong>Read first</strong>　Accepted sample, rules, text and asset budgets.</p>
+<p><strong>Format</strong>　One reproducible passing sample, a constraints table and a counterexample.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec content
+node Studio/memory.cjs new content/room</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Sample and purpose (样本与目的)</td><td>Passing sample, player behavior, difficulty or narrative function and constraints.</td></tr>
+<tr><td>Data and dependencies (数据与依赖)</td><td>Fields, units, ranges, prerequisites, downstream dependencies, identifiers, references, text keys and version.</td></tr>
+<tr><td>Acceptance and spot checks (验收与抽查)</td><td>Positive and negative cases, coverage, actual cost, batch limit and failure handling.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update after changes to pacing, format, budget or benchmark and spot-check earlier content.</p>
+<p><strong>Avoid</strong>　Complete level sets, lengthy story drafts, one decision per item or unapproved production targets.</p>
+<p><strong>Example</strong>　Introduce only one new action in a tutorial room. Retest restart and low-resolution prompts in existing rooms.</p>
+<h3 id="s3-22"><a href="#s3-22"><span>3.22</span>Defects and residual risks (issues)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/KnownIssues.md</code>　·　<strong>Contributor</strong>　Tester and lead agent</p>
+<p><strong>When to use</strong>　A reproducible defect persists across tasks or a risk could affect the next review. An existing tracker can serve as the source.　<strong>Read first</strong>　Failure evidence, reproduction scenario and affected tasks.</p>
+<p><strong>Format</strong>　One row or short section per item, ordered by blocking impact and retest status.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec issues
+node Studio/memory.cjs new issues</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Open items (开放项)</td><td>ID, type, impact, severity, version, owner and scope blocked.</td></tr>
+<tr><td>Reproduction and evidence (复现与证据)</td><td>Minimal steps, frequency, expected and actual results, log location and workaround. For risks, state the trigger.</td></tr>
+<tr><td>Resolution and review (处理与复查)</td><td>Status, fix reference or basis for acceptance, retest version, result and reopening conditions.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Update the original item on reproduction, assignment, fix, retest or acceptance of residual risk.</p>
+<p><strong>Avoid</strong>　Copying full logs, ideas awaiting discussion, closing without a retest or silently deleting entries.</p>
+<p><strong>Example</strong>　I4 triggers twice on restart. The fix commit is available, but the target device has not been retested. Status remains pending verification.</p>
+<h3 id="s3-23"><a href="#s3-23"><span>3.23</span>Verification matrix (qa)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Development/Verification/{id}.md</code>　·　<strong>Contributor</strong>　Test designer</p>
+<p><strong>When to use</strong>　Multiple platforms, versions, multiplayer combinations or repeated high-risk regressions make coverage difficult to explain in one T.　<strong>Read first</strong>　System invariants, user flows, past regressions and platform constraints.</p>
+<p><strong>Format</strong>　One row per risk. Reuse script and report locations.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec qa
+node Studio/memory.cjs new qa/Q1</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Scope and thresholds (范围与门槛)</td><td>High-risk behaviors, priority, samples and environments, entry and exit criteria.</td></tr>
+<tr><td>Cases and results (用例与实测)</td><td>ID, input, expected and actual results, device, repetitions, duration, counts of passed, failed and skipped tests, and evidence path.</td></tr>
+<tr><td>Gaps and regression (缺口与回归)</td><td>Reasons for skipped tests, blocking impact, retest scope and owner. Link defects and the corresponding T.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Invalidate affected rows when risk, devices or versions change. Preserve original results.</p>
+<p><strong>Avoid</strong>　Reporting only a pass rate, counting unrun tests as successes or treating emulators as physical devices.</p>
+<p><strong>Example</strong>　Q4 on V7 passed in the editor. The target device was unavailable, so the assessment remains open.</p>
+<h3 id="s3-24"><a href="#s3-24"><span>3.24</span>Platform and operational requirements (delivery)</a></h3>
+<p><strong>Location</strong>　<code>Docs/Release/Distribution.md</code>　·　<strong>Contributor</strong>　Build and release engineer</p>
+<p><strong>When to use</strong>　Address this early when platform restrictions, stores, account services, external data, subscriptions or ongoing operations enter scope.　<strong>Read first</strong>　Actual channel rules, service boundaries, data flows and budget.</p>
+<p><strong>Format</strong>　List the basis, owner, verification and version for each requirement by platform.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs spec delivery
+node Studio/memory.cjs new delivery</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level-two heading</th><th>Required content and conditions</th></tr></thead><tbody>
+<tr><td>Platform conditions (平台条件)</td><td>Devices, operating systems, input, channels, feature requirements, sources and review dates.</td></tr>
+<tr><td>Services and data (服务与资料)</td><td>External dependencies, fees, data minimization, opt-out and support, store materials and applicable reviews.</td></tr>
+<tr><td>Delivery and recovery (交付与恢复)</td><td>Permission and approval limits, reproducible build path, actual checks, monitoring, withdrawal restrictions and alternatives.</td></tr></tbody></table></div>
+<p><strong>Updates</strong>　Review changes to dependency terms, regions, data processing, pricing or channels.</p>
+<p><strong>Avoid</strong>　Blanket compliance assurances, passwords, actual signing materials or automatic publishing instructions.</p>
+<p><strong>Example</strong>　Only offline desktop distribution is planned. Before adding online analytics, review data processing and opt-out options.</p>
+<h2 id="ch04"><a href="#ch04"><span>04</span>Maintenance, troubleshooting and upgrades</a></h2>
+<h3 id="s4-1"><a href="#s4-1"><span>4.1</span>Quick diagnosis</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Symptom</th><th>What to check, in order</th><th>After recovery</th></tr></thead><tbody>
+<tr><td>Roles or hooks are inactive</td><td>Working root, client support, trust, model availability, current permissions</td><td>Test a read-only handoff. The lead agent uses the same checklist for any missing roles</td></tr>
+<tr><td>Node or the project entry point is missing</td><td>Check the Node version and Studio path from the repository root</td><td>Use a supported LTS version. Preserve source records until recovery and identify stale parts of the brief</td></tr>
+<tr><td>Writing remains open or the index changed</td><td>Check actual paths, branch, staging area, untracked files and other sessions</td><td>Have the current writer review differences, save the actual state and check again</td></tr>
+<tr><td>Review conflicts with the stage</td><td>Compare track, type, ID and target version against Section 2.1</td><td>Check Also and inherited items. Never switch tracks to hide a previous failure</td></tr>
+<tr><td>Fingerprint is stale</td><td>Compare documents, versions, mode, multiplayer observations and decisions</td><td>Verify evidence, retest affected parts and run assess again</td></tr>
+<tr><td>Brief is out of sync</td><td>Keep originals and check JSON, D records, history, source document ownership and the last write</td><td>With authorization, run finish, check and review, then refresh the browser</td></tr>
+<tr><td>Acceptance disappears after returning to an earlier stage</td><td>Check the latest chronological sequence and any reopen or backfilled entries for earlier stages</td><td>Reassess and obtain actual confirmation again. Preserve the original history</td></tr>
+<tr><td>Verification passes but work cannot proceed</td><td>Check restrictions, pending D records, sample version, quantity, devices and actual authorization</td><td>Check acceptance and permission for the next item. Advance only unaffected, authorized work</td></tr></tbody></table></div>
+<h3 id="s4-2"><a href="#s4-2"><span>4.2</span>Template maintenance and regression testing</a></h3>
+<p>Test writes only in a clean copy. Record the template version and scope of changes, then run read-only checks. Run all commands from the root.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node --version
 node Studio/memory.cjs check
 node Studio/memory.cjs next
 node Studio/memory.cjs plan
 node Studio/memory.cjs spec index
 node --test Studio/workflow.test.cjs
-node Studio/memory.cjs review
-</code></pre></div>
-<p>新模板的最后一条预期退出码为 2，原因是方向和评估尚未形成。若已有项目，按实际缺口解释。工作流测试使用隔离副本。测试通过仅证明所覆盖的工具行为，Unity 编译、试玩、角色加载和外部平台仍需各自验证。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>修改内容</th>
-<th>联动维护</th>
-<th>回归重点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>工作规则或岗位</td>
-<td>AGENTS、技能、Team、对应 TOML、第二册清单</td>
-<td>只读场景、保留路径、冲突和角色不可用时的接手</td>
-</tr>
-<tr>
-<td>资料规格或路径</td>
-<td>catalog、读写工具、规则、文档字典、迁移办法</td>
-<td>新建与继续、缺失引用、未评估、旧记录重读</td>
-</tr>
-<tr>
-<td>评审规则</td>
-<td>workflow、简报呈现、案例、测试</td>
-<td>两种档位、多人证据、退回、撤销、过期和恢复</td>
-</tr>
-<tr>
-<td>简报界面</td>
-<td>输入约定与渲染器、已跟踪快照</td>
-<td>空白、阻断、已签收、长文、小屏和离线重开</td>
-</tr>
-<tr>
-<td>手册或仓库清单</td>
-<td>Markdown、对应离线 HTML、导航、压缩包</td>
-<td>文件数量、引用、章节、命令样例、包内隐藏目录</td>
-</tr>
-</tbody></table></div>
-<h3 id="s4-3"><a href="#s4-3"><span>4.3</span>既有游戏的差异升级</a></h3>
-<p>先保存原分支、真实游戏文件和未提交工作，在独立分支或副本比较。V1.2 是模板的正式发布标识。<code>Studio/catalog.json</code> 中的 <code>version</code> 是独立的内部格式编号。示例中的 V5、V0.5 和 RC1 表示虚构游戏的版本。不要用空白模板覆盖 <code>PROJECT.md</code>、<code>Docs/</code>、<code>brief/brief.json</code> 或真实工程。仅合并需要的通用变更。已生成的游戏仓库不会随模板更新自动改动。</p>
-<p>从更早结构升级，依据真实交付物重新判断阶段。原型与切片归属 04，正式生产归属 05，06 单独收敛和打磨。补核 T 的 Version、Criteria，保留历史决定编号。手填历史先按原始来源迁入 Stage history，核对编号冲突、制作用量及既有授权后再首次同步。来源缺失的内容保留待复核状态。</p>
-<h3 id="s4-4"><a href="#s4-4"><span>4.4</span>Unity 目录检查与迁移</a></h3>
-<p>在游戏仓库根运行 <code>node Studio/layout.cjs Game</code>。已有工程位于仓库根时传 <code>.</code>，其他位置传仓库内相对路径。检查不会打开 Unity、初始化 Git、改动文件或迁移工程。仅在工程存在时使用。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>结果</th>
-<th>含义与下一步</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>0 · checked</td>
-<td>工程的三类目录、版本文件和清单存在，检查的缓存样例符合 Git 排除规则，未发现这些缓存受跟踪。没有 <code>_Project/</code> 仅提示。还需打开工程、核对实际版本、程序集和运行。</td>
-</tr>
-<tr>
-<td>1 · 参数或路径异常</td>
-<td>查找真实工程根，避免绝对路径、父级跳转、联接点和符号链接。仅有设计时跳过。</td>
-</tr>
-<tr>
-<td>2 · partial</td>
-<td>缺 Git 或仓库根不符。手动核对并记录未测项。不要为了消除提示擅自初始化仓库。</td>
-</tr>
-<tr>
-<td>2 · blocked</td>
-<td>缺少工程结构或 Git 范围不符。先查具体失败路径。改动忽略规则后仍需确认已跟踪项。</td>
-</tr>
-</tbody></table></div>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">node Studio/layout.cjs Game
+node Studio/memory.cjs review</code></pre></div>
+<p>On a fresh template, the last command should exit with code 2 because direction and assessment remain open. In an existing project, interpret the result against actual gaps. Workflow tests use isolated copies. Passing tests establish only the tool behavior covered. Verify Unity compilation, playtests, role loading and external platforms separately.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Change</th><th>Keep in sync</th><th>Regression priorities</th></tr></thead><tbody>
+<tr><td>Operating rules or roles</td><td>AGENTS, skill, Team, corresponding TOML and Volume II list</td><td>Read-only tasks, reserved paths, conflicts and handoff when roles are unavailable</td></tr>
+<tr><td>Document specifications or paths</td><td>catalog, reading and writing tools, rules, document dictionary and migration procedure</td><td>Creating and resuming, missing references, unassessed state and rereading old records</td></tr>
+<tr><td>Review rules</td><td>workflow, brief presentation, examples and tests</td><td>Both tracks, multiplayer evidence, returning to earlier stages, revocation, expiry and recovery</td></tr>
+<tr><td>Brief interface</td><td>Input contract, renderer and tracked snapshots</td><td>Empty, blocked and accepted states, long text, small screens and reopening offline</td></tr>
+<tr><td>Manuals or repository inventory</td><td>Markdown, matching offline HTML, navigation and archives</td><td>File counts, references, sections, command examples and hidden directories in the archive</td></tr></tbody></table></div>
+<h3 id="s4-3"><a href="#s4-3"><span>4.3</span>Upgrading an existing game by comparing changes</a></h3>
+<p>Preserve the original branch, actual game files and uncommitted work first. Compare in a separate branch or copy. V1.2 identifies the template release. The <code>version</code> in <code>Studio/catalog.json</code> is an independent internal format number. V5, V0.5 and RC1 in examples refer to fictional game versions. Never overwrite <code>PROJECT.md</code>, <code>Docs/</code>, <code>brief/brief.json</code> or the actual project with a blank template. Merge only the shared changes you need. Existing game repositories do not automatically inherit template updates.</p>
+<p>When migrating older structures, reassess the stage against actual deliverables. Prototypes and slices belong in 04, production in 05 and scope reduction and polish in 06. Check Version and Criteria in T records and retain historical decision IDs. Migrate handwritten history to Stage history using original sources. Before the first synchronization, check for ID conflicts, production allowance already used and existing authorizations. Leave entries without sources pending review.</p>
+<h3 id="s4-4"><a href="#s4-4"><span>4.4</span>Unity directory checks and migration</a></h3>
+<p>Run <code>node Studio/layout.cjs Game</code> from the game repository root. Pass <code>.</code> for an existing project at the root or a repository-relative path for another location. The check leaves files untouched and does not open Unity, initialize Git or migrate the project. Use it only when a project exists.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Result</th><th>Meaning and next step</th></tr></thead><tbody>
+<tr><td>0 · checked</td><td>The three required directories, version file and manifest exist. Sample cache paths match Git exclusions, and none of those caches appear tracked. A missing <code>_Project/</code> produces only a notice. Open the project and verify actual versions, assemblies and runtime behavior</td></tr>
+<tr><td>1 · Argument or path error</td><td>Find the actual project root. Avoid absolute paths, parent traversal, junctions and symbolic links. Skip if the project is still in design</td></tr>
+<tr><td>2 · partial</td><td>Git is unavailable or the repository root differs. Check manually and record untested items. Never initialize a repository without permission just to remove the notice</td></tr>
+<tr><td>2 · blocked</td><td>The project structure is incomplete or Git scope is incorrect. Inspect the failing paths first. After changing ignore rules, check for tracked files again</td></tr></tbody></table></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/layout.cjs Game
 git check-ignore -v --no-index -- Game/Library/__probe__ Game/UserSettings/__probe__
 git ls-files -- Game/Library Game/UserSettings
-git status --short
-</code></pre></div>
-<p>第一条 Git 命令应显示来自项目 <code>.gitignore</code> 的排除规则。第二条不应列出缓存。对其他根目录替换为实际相对路径。在自定义根内，可用该目录专属的 <code>.gitignore</code>，列出 <code>/Library/</code>、<code>/Temp/</code>、<code>/Logs/</code>、<code>/Obj/</code>、<code>/UserSettings/</code>、<code>/Build/</code>、<code>/Builds/</code>、<code>/MemoryCaptures/</code> 和 <code>/Recordings/</code>。不要泛化到所有同名资产文件夹。已跟踪时先审阅具体文件并取得清理许可。检查也不负责扫描密钥、凭据、所有二进制或 Git 历史。</p>
-<p><strong>第一方边界</strong>　新项目的功能实现放 <code>Game/Assets/_Project/Runtime/Features/&lt;Feature&gt;/</code>。测试创建对应测试程序集，指定目标平台、程序集引用和测试类型。确认测试能被发现且数量大于零。编辑器程序集限制于 Editor 平台，验证 Player 构建。包与插件保持其固定目录。保留原始 <code>.meta</code> 和 GUID，迁移后检查场景、预制体与地址引用。参阅 <a href="https://docs.unity.com/en-us/engine/6000.0/manual/get-started/project-configuration/special-folders">Unity 保留目录</a>、<a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/getting-started/workflow-create-test-assembly">创建测试程序集</a> 和 <a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/assembly-definition-files/assembly-definitions-creating">程序集定义</a>。</p>
-<p><strong>从 V1.1 升级</strong>　合并 <code>AGENTS.md</code>、局部技能、<code>Studio/catalog.json</code>、<code>Studio/layout.cjs</code>、测试与 Git 规则，保留当前 <code>PROJECT.md</code>、游戏署名和实际决策。将适用于模板的许可和第三方说明与项目自身许可分开存放，避免覆盖现有许可文件。确认主会话、岗位约束、入口场景与工作区实际匹配。新版本号只标识模板发行。</p>
-<h2 id="ch05"><a href="#ch05"><span>05</span>可选 Art Studio 接驳</a></h2>
-<h3 id="s5-1"><a href="#s5-1"><span>5.1</span>运行条件与作用域</a></h3>
-<p>游戏记录工具与接驳工具分开运行。<code>node Studio/memory.cjs</code>、常规钩子及简报页面不读取工作室。接驳使用 Python 3.11 或以上的标准库。Windows 可用 <code>.\Studio\art.ps1</code>，其顺序为 <code>PROP_PYTHON</code>、随本机 Node 环境找到的配套解释器、<code>python.exe</code>。直接运行 <code>python -B -X utf8 Studio/art_bridge.py</code> 可使用同一组子命令。解释器、工作室脚本和资产来源分别核实可信性。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>范围</th>
-<th>要求</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>游戏根</td>
-<td>游戏仓库根包含 <code>AGENTS.md</code>、<code>PROJECT.md</code> 与 <code>Studio/art_bridge.py</code>。只绑定日常集成副本，不绑定原模板、样例或第二个工作树</td>
-</tr>
-<tr>
-<td>工作室根</td>
-<td>兼容 Art Studio V1.2。包含 <code>Tools/art_studio.py</code>、<code>Tools/game_assets.py</code>、<code>Config/catalog.json</code> 的 <code>schema_version = 2</code>、<code>Library/</code> 与 <code>Projects/</code>。工具检查结构，操作者核对实现和来源</td>
-</tr>
-<tr>
-<td>路径</td>
-<td>优先采用当前进程明确设置的 <code>ART_STUDIO_ROOT</code>，值为可信绝对路径。否则读取用户目录下的 <code>.config/unity-codex-studio/root.json</code>，由工作室 <code>flow register</code> 创建。两者都没有时独立运行。两个根目录互不包含，避免符号链接、目录联接和上跳路径</td>
-</tr>
-<tr>
-<td>本地权限</td>
-<td><code>status</code> 只读。连接与断开需能写工作室本机绑定。处理交付需能运行受信任的工作室脚本。游戏写权限和工作室写权限分别核对</td>
-</tr>
-<tr>
-<td>项目标识</td>
-<td>首字符为英文字母，其后允许英文字母、数字、短横线和下划线。代号最多 62 字符，单号最多 64 字符，格式为 <code>&lt;代号&gt;-&lt;非空后缀&gt;</code>，保留足够后缀空间。避开 Windows 设备名与项目代号 Library</td>
-</tr>
-<tr>
-<td>本机保管</td>
-<td>绑定在工作室 <code>Production/Sources/&lt;代号&gt;.json</code>，保存代号和游戏本机路径。不能写入游戏仓库。不要通过订单或下载内容设置可执行程序位置</td>
-</tr>
-</tbody></table></div>
-<p><strong>本机定位与游戏绑定</strong>　首次在可信工作室根运行 <code>python -B Tools/workflow.py register</code>，查询用 <code>location</code>。如要解除某一游戏，在其原副本运行 <code>python -B Studio/art_bridge.py disconnect Forest</code> 并验证。V1.2 的 <code>unregister</code> 只在绑定为零时取消机器定位，仍有绑定则返回 2，保留登记。环境变量 <code>ART_STUDIO_ROOT</code> 单独生效。旧版本没有这一保护。</p>
-<h3 id="s5-2"><a href="#s5-2"><span>5.2</span>游戏端命令</a></h3>
-<p>以下各行示范不同时间点。请勿整段执行。<code>Forest</code> 与 <code>Forest-A001</code> 是虚构代号，写操作必须换成当前项目的真实标识和授权范围。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-powershell">.\Studio\art.ps1 status
-</code></pre></div>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>命令及参数</th>
-<th>行为与检查边界</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>status [ID]</code></td>
-<td>返回 <code>state</code>、<code>project</code> 和本地需求对应的 <code>orders</code>。恢复单个任务用 <code>status Forest-A001</code>，只返回该单，避免把整个历史带入会话。尚未绑定时，项目名只是建议，可为空。只读，不调用生产程序</td>
-</tr>
-<tr>
-<td><code>connect [PROJECT]</code></td>
-<td>无参数时复用已有项目或可用的目录名。中文目录等无法推导时指定英文代号。先检查已有单据及绑定再调用工作室注册。复查同一绑定不重复发单</td>
-</tr>
-<tr>
-<td><code>disconnect PROJECT</code></td>
-<td>仅归档本游戏和指定代号完全匹配的绑定到工作室 <code>Production/Disconnected/</code>。共用工作室写锁。其他项目、订单及交付均保留</td>
-</tr>
-<tr>
-<td><code>request ID PROJECT TITLE GOAL TARGET ACCEPTANCE BUDGET STOP</code></td>
-<td>保存本地原单，未绑定时可用于单次交接。相同内容可重复检查，拒绝同号覆盖</td>
-</tr>
-<tr>
-<td><code>adopt ID PROJECT</code></td>
-<td>从受信任工作室的既有工单取得相同原单。先核实范围和归属，避免重复派单</td>
-</tr>
-<tr>
-<td><code>inspect ID</code></td>
-<td>调用工作室校验已交付或已登记接入的版本，匹配本地原单、审批、来源、许可记录与交付指纹。还需人或 Agent 判断真实授权范围及内容安全</td>
-</tr>
-<tr>
-<td><code>receipt ID BUILD OWNER CHECK --passed --asset PATH</code></td>
-<td>重新核对交付、实际文件和相邻 <code>.meta</code>，写入回执。每个文件一个 <code>--asset</code>。工具不能判断测试是否真实执行</td>
-</tr>
-</tbody></table></div>
-<p><strong>发单样例</strong>　单号和代号之后依次为标题、玩家目标、目标环境、验收依据、预算、停止条件。仅在确认本单范围后执行。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-powershell">.\Studio\art.ps1 request Forest-A001 Forest &#39;道具箱&#39; &#39;从斜俯视辨认开合&#39; &#39;Windows URP，96 px&#39; &#39;轮廓可辨，底部中心枢轴&#39; &#39;一件，本地，不付费&#39; &#39;先评估，等待确认&#39;
-</code></pre></div>
-<p><strong>接入路径</strong>　仅使用仓库相对路径和正斜线。可用 <code>Game/Assets/_Project/Art/Box.fbx</code> 或已有根工程的 <code>Assets/Art/Box.fbx</code>。不要把 <code>.meta</code> 作为资源提交给回执命令。若导入后字节变化，须加 <code>--derived-from</code> 指向交付清单内的源文件，并以 <code>--conversion</code> 说明实际转换、映射和验证证据。一次回执只支持一个转换来源，多个不同转换来源应提前拆单。</p>
-<h3 id="s5-3"><a href="#s5-3"><span>5.3</span>单据格式与版本关系</a></h3>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>文件</th>
-<th>字段与约束</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>Docs/Art/Requests/&lt;ID&gt;.json</code></td>
-<td>UTF-8 对象。<code>id</code> 和 <code>project</code> 精确匹配单号与代号。<code>title</code>、<code>goal</code>、<code>target</code>、<code>acceptance</code>、<code>budget</code>、<code>stop</code> 均为非空事实文字，去空白后每项最多 6000 字符，拒绝占位词</td>
-</tr>
-<tr>
-<td><code>Docs/Art/Receipts/&lt;ID&gt;.json</code></td>
-<td><code>schema</code> 为 1。<code>id</code>、<code>project</code>、<code>asset</code>、<code>deliveryHash</code> 绑定该次交付。<code>build</code>、<code>owner</code>、<code>check</code> 记录实测依据。<code>passed</code> 必须为真，<code>imports</code> 非空</td>
-</tr>
-<tr>
-<td><code>imports</code> 中每一项</td>
-<td><code>path</code> 为实际游戏文件，<code>guid</code> 为相邻元数据的 32 个十六进制字符，<code>hash</code> 为文件 SHA-256，<code>source</code> 为交付清单内来源。直接匹配时 <code>conversion</code> 为空，转换后须保留证据</td>
-</tr>
-<tr>
-<td>工作室侧</td>
-<td><code>Production/Jobs/&lt;ID&gt;.json</code> 保存阶段和原单，<code>Production/Deliveries/&lt;ID&gt;.json</code> 保存交付快照。工作室在核对接入后将回执保存到工单</td>
-</tr>
-</tbody></table></div>
-<p>两类游戏附件按单号留存。不要修改已出具的原单或回执来适配另一版本。重做或换源时在 T 说明原单、变更原因、新单和回退关系。若旧单尚未接收，先通知工作室处理其状态，避免后续全量同步把旧要求当成新任务。</p>
-<p><code>art</code> 和 <code>assets</code> 依照第 3 章按需进入 <code>Also</code>。附件以单号和相对路径链接到 T 与资产台账。<code>finish</code> 和 <code>check</code> 检查游戏工作流，不能证明附件、版权、实测或工作室当前状态。简报由主 Agent 按最后一次核查的事实更新。</p>
-<h3 id="s5-4"><a href="#s5-4"><span>5.4</span>同步方向与状态判断</a></h3>
-<p><strong>工作室端</strong>　仅在独立的 GameAssets 根使用 <code>.\Tools\studio.ps1</code>。先用 <code>inbox</code> 查看待处理文件与异常。<code>sync</code> 会扫描所有已连接项目并写入工作室，须核对涉及范围。只获准处理一个文件时使用 <code>request &lt;需求单绝对路径&gt;</code> 或 <code>receive ID &lt;回执绝对路径&gt;</code>。回执须保留在原游戏目录以便核对实际文件。用 <code>show ID</code> 查看单项进度，按工作室规程更新看板。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>返回值</th>
-<th>解释与后续</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>standalone</code></td>
-<td>当前看不到工作室。可以独立开发，暂时不能核实工作室历史</td>
-</tr>
-<tr>
-<td><code>available</code></td>
-<td>工作室可用，当前目录尚未绑定。若项目代号为空，先核对名称及冲突</td>
-</tr>
-<tr>
-<td><code>connected</code></td>
-<td>当前目录已绑定。在相关任务恢复或交接时检查单号，不能据此推断已发单</td>
-</tr>
-<tr>
-<td><code>disconnected</code></td>
-<td>断开命令已归档本机绑定，再查状态应为 <code>available</code>。需要时以原代号重新连接</td>
-</tr>
-<tr>
-<td><code>orders[].stage = local</code></td>
-<td>只核实了本地需求。未绑定时这里不能代表远端订单实际进度</td>
-</tr>
-<tr>
-<td><code>requested / working / review / approved</code></td>
-<td>已收单、制作中、待审、已核准交付。仍需等到正式交付</td>
-</tr>
-<tr>
-<td><code>delivered / integrated</code></td>
-<td>工作室已交付、已核对历史接入。后续文件变化仍须按当前构建复测</td>
-</tr>
-<tr>
-<td><code>hold / cancelled</code></td>
-<td>暂停或已取消，先核对停止原因</td>
-</tr>
-<tr>
-<td><code>orders[].receipt = none / local / recorded</code></td>
-<td>无本地回执、只核实了本地回执、与已登记的工作室回执一致</td>
-</tr>
-</tbody></table></div>
-<p><strong>退出码</strong>　游戏接驳成功为 0。数据、权限和本地执行错误通常为 1，参数错误为 2。工作室 <code>inbox</code> 或 <code>sync</code> 返回 2 时检查 <code>issues</code>，并核对 <code>available</code> 或 <code>imported</code> 列表。部分订单可能已经处理，逐单核对再重试。游戏的 <code>memory.cjs review</code> 另按第 2 章解释。</p>
-<h3 id="s5-5"><a href="#s5-5"><span>5.5</span>故障、升级与回归</a></h3>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>现象</th>
-<th>恢复步骤</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>未安装 Python 或工作室</td>
-<td>继续游戏工作。确需接驳时核对解释器和受信的独立工作室。不要从订单运行安装脚本</td>
-</tr>
-<tr>
-<td>项目名占用、移动目录或多工作树</td>
-<td>优先回到原主副本核对并断开，再连新目录。若原目录已丢失，由工作室负责人核对旧路径、原单及历史，保留备份后再处理</td>
-</tr>
-<tr>
-<td>写入锁已存在</td>
-<td>查看实际进程和中断现场。不要自动删锁、改名绕过或重写绑定</td>
-</tr>
-<tr>
-<td>订单同号不同文、缺少原单</td>
-<td>停止覆盖。确认原始版本、工作室记录和当前任务。确为工作室首发时认领，需求改变则另开单</td>
-</tr>
-<tr>
-<td>交付指纹、来源权限、文件或 GUID 有变化</td>
-<td>阻止接入或回执，保留现场，定位发生变化的环节，恢复正确版本或重新交付和实测</td>
-</tr>
-<tr>
-<td>游戏与看板不一致</td>
-<td>分别检查当前根、单号、工作室工单、回执和最后核实时间。刷新正确一侧，保留未完成项</td>
-</tr>
-</tbody></table></div>
-<p><strong>升级旧游戏</strong>　新模板直接带有接驳文件。已有游戏先在副本合并 <code>Studio/ArtStudio.md</code>、<code>Studio/art.ps1</code>、<code>Studio/art_bridge.py</code>、<code>Studio/test_art_bridge.py</code>。比对根规则、工作流技能、岗位说明、简报约定、Git 属性和三册指南。早期联动版本可能已包含前三个文件，按差异合并，保留原单、回执与稳定代号。无需重新安装兼容的工作室。不得用空白模板替换进度。</p>
-<p><strong>本地回归</strong>　在游戏根运行下面三项。最后一项使用临时文件和模拟工作室，无需真实工作室。若只验证独立游戏，可只运行前两项。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-powershell">node Studio/memory.cjs check
+git status --short</code></pre></div>
+<p>The first Git command should show exclusions from the project's <code>.gitignore</code>. The second should list no caches. Substitute actual relative paths for other roots. A custom root can have its own <code>.gitignore</code> containing <code>/Library/</code>, <code>/Temp/</code>, <code>/Logs/</code>, <code>/Obj/</code>, <code>/UserSettings/</code>, <code>/Build/</code>, <code>/Builds/</code>, <code>/MemoryCaptures/</code> and <code>/Recordings/</code>. Avoid matching every asset directory with these names. Review tracked files individually and obtain permission before cleanup. This check does not scan for keys, credentials, all binary files or Git history.</p>
+<p><strong>First-party code</strong>　In new projects, place features in <code>Game/Assets/_Project/Runtime/Features/&lt;Feature&gt;/</code>. Create corresponding test assemblies and specify target platforms, assembly references and test types. Confirm that test discovery finds more than zero tests. Restrict editor assemblies to the Editor platform and verify a Player build. Keep packages and plugins in their required directories. Preserve original <code>.meta</code> files and GUIDs. After migration, check scene, prefab and address references. See <a href="https://docs.unity.com/en-us/engine/6000.0/manual/get-started/project-configuration/special-folders">Unity special folders</a>, <a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/getting-started/workflow-create-test-assembly">Creating a test assembly</a> and <a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/assembly-definition-files/assembly-definitions-creating">Assembly definitions</a>.</p>
+<p><strong>Upgrading from V1.1</strong>　Merge <code>AGENTS.md</code>, local skills, <code>Studio/catalog.json</code>, <code>Studio/layout.cjs</code>, tests and Git rules. Preserve the current <code>PROJECT.md</code>, game credits and actual decisions. Keep template licensing and third-party notices separate from the project's own license to avoid overwriting existing license files. Confirm that the main session, role constraints and entry scene match the actual workspace. The new version number identifies only the template release.</p>
+<h2 id="ch05"><a href="#ch05"><span>05</span>Optional Art Studio integration</a></h2>
+<h3 id="s5-1"><a href="#s5-1"><span>5.1</span>Requirements and scope</a></h3>
+<p>Game record tools and the bridge run separately. <code>node Studio/memory.cjs</code>, regular hooks and the brief page do not read Art Studio. The bridge uses the Python 3.11+ standard library. On Windows, <code>.\Studio\art.ps1</code> tries <code>PROP_PYTHON</code>, then the companion interpreter found through the local Node environment, then <code>python.exe</code>. Run <code>python -B -X utf8 Studio/art_bridge.py</code> directly for the same subcommands. Verify the interpreter, Art Studio scripts and asset sources independently.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Scope</th><th>Requirements</th></tr></thead><tbody>
+<tr><td>Game root</td><td>The game repository root contains <code>AGENTS.md</code>, <code>PROJECT.md</code> and <code>Studio/art_bridge.py</code>. Connect only the regular integration checkout. Leave the original template, samples and second worktrees unbound</td></tr>
+<tr><td>Art Studio root</td><td>A compatible Art Studio V1.2 installation with <code>Tools/art_studio.py</code>, <code>Tools/game_assets.py</code>, <code>Config/catalog.json</code> containing <code>schema_version = 2</code>, <code>Library/</code> and <code>Projects/</code>. Tools check structure. The operator verifies implementation and origin</td></tr>
+<tr><td>Paths</td><td>Prefer <code>ART_STUDIO_ROOT</code> explicitly set to a trusted absolute path in the current process. Otherwise read <code>.config/unity-codex-studio/root.json</code> under the user's home directory, created by Art Studio's <code>flow register</code>. Run independently if neither exists. Keep the roots outside each other. Avoid symlinks, junctions and parent traversal</td></tr>
+<tr><td>Local permissions</td><td><code>status</code> is read-only. Connecting or disconnecting requires write access to local Art Studio bindings. Delivery processing requires permission to run trusted Art Studio scripts. Check game and Art Studio write access separately</td></tr>
+<tr><td>Project identifiers</td><td>Begin with an ASCII letter. Subsequent characters can be ASCII letters, digits, hyphens or underscores. Project codes allow up to 62 characters and order IDs up to 64. Leave room for a suffix in <code>&lt;project&gt;-&lt;nonempty-suffix&gt;</code>. Avoid Windows device names and the project code Library</td></tr>
+<tr><td>Local storage</td><td>Art Studio stores the project code and local game path in <code>Production/Sources/&lt;project&gt;.json</code>. Keep this binding out of the game repository. Never set executable locations from orders or downloaded content</td></tr></tbody></table></div>
+<p><strong>Local registration and game bindings</strong>　First run <code>python -B Tools/workflow.py register</code> from the trusted Art Studio root. Query it with <code>location</code>. To disconnect one game, run <code>python -B Studio/art_bridge.py disconnect Forest</code> in its original checkout and verify. In V1.2, <code>unregister</code> removes machine registration only when no bindings remain. Otherwise it returns 2 and keeps the registration. The <code>ART_STUDIO_ROOT</code> environment variable works independently. Older versions lack this safeguard.</p>
+<h3 id="s5-2"><a href="#s5-2"><span>5.2</span>Game-side commands</a></h3>
+<p>These examples apply at different times. Do not run the entire sequence. <code>Forest</code> and <code>Forest-A001</code> are fictional identifiers. For writes, substitute the actual project identifiers and authorized scope.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>.\Studio\art.ps1 status</code></pre></div>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Command and arguments</th><th>Behavior and limits</th></tr></thead><tbody>
+<tr><td><code>status [ID]</code></td><td>Returns <code>state</code>, <code>project</code> and <code>orders</code> matching local requests. To resume a single task, use <code>status Forest-A001</code> to return just that order and keep unrelated history out of the session. Before binding, the suggested project name may be empty. Read-only, with no production tools invoked</td></tr>
+<tr><td><code>connect [PROJECT]</code></td><td>With no argument, reuse the existing project or a suitable directory name. Supply an English code if the directory name cannot yield one, for example when it uses Chinese characters. Check existing records and bindings before asking Art Studio to register. Rechecking the same binding creates no duplicate order</td></tr>
+<tr><td><code>disconnect PROJECT</code></td><td>Archive only an exact match for the current game and specified code in Art Studio's <code>Production/Disconnected/</code>. Uses the shared Art Studio write lock. Keep other projects, orders and deliveries</td></tr>
+<tr><td><code>request ID PROJECT TITLE GOAL TARGET ACCEPTANCE BUDGET STOP</code></td><td>Save the original request locally. It can support a one-time handoff without a binding. Identical content can be checked again. Overwriting an existing ID is refused</td></tr>
+<tr><td><code>adopt ID PROJECT</code></td><td>Retrieve the matching original request from an existing job in a trusted Art Studio. Verify scope and ownership first to avoid duplicate orders</td></tr>
+<tr><td><code>inspect ID</code></td><td>Ask Art Studio to validate a delivered or recorded integrated version against the local request, approvals, origins, licensing records and delivery fingerprint. A person or agent must still assess actual permission scope and content safety</td></tr>
+<tr><td><code>receipt ID BUILD OWNER CHECK --passed --asset PATH</code></td><td>Recheck the delivery, actual file and adjacent <code>.meta</code> before writing a receipt. Supply one <code>--asset</code> per file. The tool cannot determine whether tests actually ran</td></tr></tbody></table></div>
+<p><strong>Example request</strong>　After the order ID and project code, supply title, player goal, target environment, acceptance criteria, budget and stopping conditions, in that order. Run only after confirming the scope of this order.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>.\Studio\art.ps1 request Forest-A001 Forest 'Prop chest' 'Recognize open and closed states from an angled overhead view' 'Windows URP, 96 px' 'Readable silhouette, bottom-center pivot' 'One item, local, no fees' 'Assess first and await confirmation'</code></pre></div>
+<p><strong>Import paths</strong>　Use only repository-relative paths with forward slashes, such as <code>Game/Assets/_Project/Art/Box.fbx</code> or <code>Assets/Art/Box.fbx</code> for an existing root project. Never pass a <code>.meta</code> file as an asset to the receipt command. If importing changes file bytes, add <code>--derived-from</code> pointing to the source in the delivery manifest and use <code>--conversion</code> to explain the actual conversion, mapping and verification evidence. Each receipt supports one conversion source. Split orders in advance for multiple distinct conversion sources.</p>
+<h3 id="s5-3"><a href="#s5-3"><span>5.3</span>Record formats and version relationships</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>File</th><th>Fields and constraints</th></tr></thead><tbody>
+<tr><td><code>Docs/Art/Requests/&lt;ID&gt;.json</code></td><td>UTF-8 object. <code>id</code> and <code>project</code> must match the order ID and project code exactly. <code>title</code>, <code>goal</code>, <code>target</code>, <code>acceptance</code>, <code>budget</code> and <code>stop</code> must contain factual, nonempty text. Each allows up to 6,000 characters after trimming. Placeholders are rejected</td></tr>
+<tr><td><code>Docs/Art/Receipts/&lt;ID&gt;.json</code></td><td><code>schema</code> is 1. <code>id</code>, <code>project</code>, <code>asset</code> and <code>deliveryHash</code> identify the delivery. <code>build</code>, <code>owner</code> and <code>check</code> record test evidence. <code>passed</code> must be true and <code>imports</code> nonempty</td></tr>
+<tr><td>Each item in <code>imports</code></td><td><code>path</code> is the actual game file. <code>guid</code> is the 32-character hexadecimal ID in adjacent metadata. <code>hash</code> is the file's SHA-256 and <code>source</code> is its origin in the delivery manifest. Leave <code>conversion</code> empty for a direct match and keep evidence for converted files</td></tr>
+<tr><td>Art Studio</td><td><code>Production/Jobs/&lt;ID&gt;.json</code> stores the stage and original request. <code>Production/Deliveries/&lt;ID&gt;.json</code> stores the delivery snapshot. Art Studio saves the receipt in the job after verifying integration</td></tr></tbody></table></div>
+<p>Keep both game-side attachments by order ID. Never edit an issued request or receipt to fit a different version. For rework or a source change, document the original order, reason, new order and rollback relationship in the T. If the previous order has not been received, notify Art Studio to handle its status first so a later full sync cannot mistake old requirements for a new task.</p>
+<p>Add <code>art</code> and <code>assets</code> to <code>Also</code> as needed under Chapter 3. Link attachments to the T and asset ledger by order ID and relative path. <code>finish</code> and <code>check</code> verify the game workflow. They cannot establish attachment validity, copyright, actual tests or current Art Studio status. The lead agent updates the brief from the latest verified facts.</p>
+<h3 id="s5-4"><a href="#s5-4"><span>5.4</span>Synchronization direction and status</a></h3>
+<p><strong>Art Studio side</strong>　Use <code>.\Tools\studio.ps1</code> only from the separate GameAssets root. Start with <code>inbox</code> to inspect pending files and exceptions. <code>sync</code> scans every connected project and writes to Art Studio, so verify the affected scope. When authorized for just one file, use <code>request &lt;absolute-request-path&gt;</code> or <code>receive ID &lt;absolute-receipt-path&gt;</code>. Keep the receipt in the original game directory for verification against actual files. Use <code>show ID</code> to check one job and update the dashboard under Art Studio procedures.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Return value</th><th>Meaning and next action</th></tr></thead><tbody>
+<tr><td><code>standalone</code></td><td>Art Studio is currently unavailable. Continue independently. Art Studio history cannot be verified for now</td></tr>
+<tr><td><code>available</code></td><td>Art Studio is available and this directory is unbound. If the project code is empty, check names and conflicts first</td></tr>
+<tr><td><code>connected</code></td><td>This directory is bound. Check the order ID when resuming or handing off relevant tasks. A connection alone proves no order was sent</td></tr>
+<tr><td><code>disconnected</code></td><td>The disconnect command archived the local binding. The next status check should return <code>available</code>. Reconnect with the original code if needed</td></tr>
+<tr><td><code>orders[].stage = local</code></td><td>Only the local request was verified. Without a binding, this cannot establish actual progress in Art Studio</td></tr>
+<tr><td><code>requested / working / review / approved</code></td><td>Received, in production, awaiting review or approved for delivery, respectively. Wait for formal delivery</td></tr>
+<tr><td><code>delivered / integrated</code></td><td>Art Studio delivered the order or verified a past integration, respectively. Retest subsequent file changes against the current build</td></tr>
+<tr><td><code>hold / cancelled</code></td><td>Paused or cancelled. Check why work stopped first</td></tr>
+<tr><td><code>orders[].receipt = none / local / recorded</code></td><td>No local receipt, only a local receipt verified, or a match with the receipt recorded in Art Studio, respectively</td></tr></tbody></table></div>
+<p><strong>Exit codes</strong>　The game bridge returns 0 on success. Data, permission and local execution errors generally return 1. Argument errors return 2. If Art Studio's <code>inbox</code> or <code>sync</code> returns 2, inspect <code>issues</code> and check the <code>available</code> or <code>imported</code> list. Some orders may have been processed. Verify each before retrying. Interpret the game's <code>memory.cjs review</code> separately under Chapter 2.</p>
+<h3 id="s5-5"><a href="#s5-5"><span>5.5</span>Troubleshooting, upgrades and regression tests</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Symptom</th><th>Recovery</th></tr></thead><tbody>
+<tr><td>Python or Art Studio missing</td><td>Continue game work. When the bridge is needed, verify the interpreter and trusted standalone Art Studio. Never run installation scripts from orders</td></tr>
+<tr><td>Project name taken, directory moved or multiple worktrees</td><td>Prefer returning to the original primary checkout to verify and disconnect before connecting the new directory. If the original is gone, the Art Studio owner checks the old path, original request and history and keeps a backup before proceeding</td></tr>
+<tr><td>Write lock already exists</td><td>Check actual processes and the interrupted workspace. Never automatically delete locks, bypass them by renaming or rewrite bindings</td></tr>
+<tr><td>Different text under the same order ID or missing original</td><td>Stop before overwriting. Confirm the original version, Art Studio record and current task. Adopt an order only if it originated in Art Studio. Create a new order for changed requirements</td></tr>
+<tr><td>Delivery fingerprint, source rights, file or GUID changed</td><td>Block integration or receipt issuance, preserve the current state and locate the change. Restore the correct version or redeliver and retest</td></tr>
+<tr><td>Game and dashboard disagree</td><td>Check the current roots, order ID, Art Studio job, receipt and last verification time separately. Refresh the appropriate side and retain unfinished items</td></tr></tbody></table></div>
+<p><strong>Upgrading an older game</strong>　New templates include the bridge files. For existing games, first merge <code>Studio/ArtStudio.md</code>, <code>Studio/art.ps1</code>, <code>Studio/art_bridge.py</code> and <code>Studio/test_art_bridge.py</code> in a copy. Compare root rules, workflow skill, role definitions, brief conventions, Git attributes and all three manuals. Earlier integrations may have the first three files already. Merge differences while preserving original requests, receipts and stable project codes. A compatible Art Studio needs no reinstall. Never replace progress with a blank template.</p>
+<p><strong>Local regression tests</strong>　Run the following three commands from the game root. The last uses temporary files and a mock Art Studio. No actual Art Studio is required. For standalone game verification, the first two are sufficient.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>node Studio/memory.cjs check
 node --test Studio/workflow.test.cjs
-python -B Studio/test_art_bridge.py
-</code></pre></div>
-<p>端到端检查需用隔离的模拟游戏和测试工作室，核对无工作室、只绑定、单次交接、同步、交付、回执、断开、重连和旧记录保留。不得向真实库写入模拟签收。Unity 导入、实机效果与授权审查仍用实际项目验证。</p>
-<p><strong>参考入口</strong>　<a href="Methodology.html">开发方法论</a>　·　<a href="Template.html">模板使用手册</a>　·　<a href="../Team.md">调度规则</a>　·　<a href="../brief/README.md">简报输入约定</a>　·　<a href="Research.md">研究依据</a></p>
-<h3 id="s5-6"><a href="#s5-6"><span>5.6</span>V1.2 的隐私和兼容性</a></h3>
-<p><code>inspect ID</code> 在工作室内部重新验证订单、审批、版本、依赖权限与交付指纹。游戏控制台只返回身份、范围、警告与交付校验摘要。不得通过复制原始交付 JSON 绕开信息边界。<code>warningNote</code> 等业务文本仍需脱敏。回执继续绑定原始交付指纹，工作室兼容旧桥接按校验摘要计算的指纹。保留生产记录，避免手工改写交付文件。</p>
-<p>工作室的 <code>summary</code> 仅输出资产数、质量状态计数和工单数。<code>dashboard</code>、<code>show</code>、<code>scope</code>、原始工单和日志仅供受信本机使用。<code>set</code>、<code>apply</code>、<code>reset</code> 在目标流程存在阻断时返回 2 和 <code>saved=false</code>，不会覆盖旧值。修复多个缺失环节可一次使用 <code>apply</code>。开关和路径配置另行变更。像素专用 Unity 交付需 Windows、Unity 6000.7、Built-in 与 Unity CLI。文件交付不依赖这些条件。</p>
-<p>自动回执限 <code>Game/Assets/</code> 或根工程的 <code>Assets/</code>。其他根可执行通用目录自检，接入前需在双方审核路径适配。未适配时在任务中记录真实验证和缺口，保持未回填状态，避免把资源复制到伪造路径。</p>
-</article><footer><a href="#top" >↑ 回到顶部</a><a href="Handbook.html" >手册总览</a><a href="Reference.md" >Markdown 原文</a></footer></main></div><script>'use strict'
+python -B Studio/test_art_bridge.py</code></pre></div>
+<p>For end-to-end checks, use an isolated mock game and test studio. Cover an absent studio, connection only, one-time handoff, synchronization, delivery, receipt, disconnection, reconnection and preservation of previous records. Never write simulated acceptance to a real library. Verify Unity imports, device results and permissions in the actual project.</p>
+<p><strong>Related reading</strong>　<a href="Methodology.html">Development Methodology</a>　·　<a href="Template.html">Template Guide</a>　·　<a href="../Team.md">Delegation rules</a>　·　<a href="../brief/README.md">Brief input contract</a>　·　<a href="Research.md">Research</a></p>
+<h3 id="s5-6"><a href="#s5-6"><span>5.6</span>V1.2 privacy and compatibility</a></h3>
+<p><code>inspect ID</code> revalidates the order, approval, version, dependency rights and delivery fingerprint inside Art Studio. The game console returns only identity, scope, warnings and a delivery verification summary. Never bypass this boundary by copying raw delivery JSON. Redact sensitive information in business text such as <code>warningNote</code>. Receipts remain bound to the original delivery fingerprint. Art Studio also supports fingerprints calculated from verification summaries by older bridges. Preserve production records and avoid manual changes to delivery files.</p>
+<p>Art Studio's <code>summary</code> reports only asset counts, counts by quality status and job counts. Restrict <code>dashboard</code>, <code>show</code>, <code>scope</code>, raw jobs and logs to trusted local use. If the target workflow is blocked, <code>set</code>, <code>apply</code> and <code>reset</code> return 2 and <code>saved=false</code>, preserving previous values. Use one <code>apply</code> operation to repair several missing steps. Change switches and paths separately. Pixel-specific Unity delivery requires Windows, Unity 6000.7, the Built-in Render Pipeline and Unity CLI. File delivery has no such prerequisites.</p>
+<p>Automatic receipts support only <code>Game/Assets/</code> or <code>Assets/</code> in a root project. Other roots can run general directory checks. Both sides must review path support before integration. Until supported, document actual verification and gaps in the task and leave the receipt pending. Never copy assets into fabricated paths.</p></article><footer><a href="#top" >↑ Back to top</a><a href="Handbook.html" >Handbook</a><a href="Reference.md" >Markdown source</a></footer></main></div><script>'use strict'
 const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)]
 one('#print').onclick=()=>window.print()
 const show=one('#show'),toc=one('#toc'),results=one('#results'),search=one('#query'),clear=one('#clear'),count=one('#count')
 function menu(b){
  toc.classList.toggle('open',b)
  show.setAttribute('aria-expanded',String(b))
- show.textContent=b?'收起目录':'展开目录'
+ show.textContent=b?'Hide contents':'Show contents'
 }
 show.onclick=()=>menu(!toc.classList.contains('open'))
 for(const t of many('article table')){
  const head=[...t.querySelectorAll('th')].map(cell=>cell.textContent)
  for(const r of t.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.setAttribute('data-col',head[i]||''))
 }
-let current='导读'
+let current='Introduction'
 const rows=many('article h2,article h3,article>p,article tr,article li,article pre').map((el,j)=>{
  if(el.tagName==='H2'||el.tagName==='H3')current=el.querySelector('span').textContent+'　'+el.querySelector('a').lastChild.textContent
  if(!el.id)el.id='hit-'+j
@@ -1710,9 +689,9 @@ function mark(el){
 function find(){
  const val=search.value.trim().toLowerCase(),terms=val.split(/\s+/)
  clear.hidden=!val;toc.hidden=!!val;results.hidden=!val;results.replaceChildren()
- if(!val){count.textContent='本册目录';return}
+ if(!val){count.textContent='Contents';return}
  const hits=rows.filter(r=>terms.every(t=>r.lower.includes(t)))
- count.textContent=hits.length?'找到 '+hits.length+' 处':'未找到。试用文件名或短关键词'
+ count.textContent=hits.length?'Matches: '+hits.length+'':'No matches. Try a filename or a shorter term.'
  for(const r of hits){
   const i=Math.max(0,r.lower.indexOf(terms[0])-14)
   const a=document.createElement('a'),b=document.createElement('b')
@@ -1756,9 +735,9 @@ for(const link of entries)link.addEventListener('click',()=>menu(false))
 for(const button of many('.copy')){
  button.addEventListener('click',async()=>{
   const node=button.nextElementSibling
-  try{await navigator.clipboard.writeText(node.textContent.trim());button.textContent='已复制'}
-  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(node);button.textContent='已选中'}
-  setTimeout(()=>button.textContent='复制',2000)
+  try{await navigator.clipboard.writeText(node.textContent.trim());button.textContent='Copied'}
+  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(node);button.textContent='Selected'}
+  setTimeout(()=>button.textContent='Copy',2000)
  })
 }
 </script></body></html>

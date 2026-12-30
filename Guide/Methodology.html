@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Unity 游戏开发方法论 · V1.2</title><style>:root{--key:#175580}*{box-sizing:border-box}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Unity Game Development Methodology · V1.2</title><style>:root{--key:#175580}*{box-sizing:border-box}
 :root{--ink:#1b2d3c;--grey:#536776;--line:#d8e1e5;--paper:#fff;--pale:color-mix(in srgb,var(--key) 6%,white);--bar:67px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}
 a{color:var(--key);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
@@ -68,1277 +68,457 @@ body .tab tbody td:not(:first-child)::before{display:block;content:attr(data-col
 body .tab tbody td code{font-size:14px}
 }
 @media print{@page{margin:15mm}body{font:10pt/1.55 "Microsoft YaHei",sans-serif}header,aside,.quick,.stage,.copy,footer,.spec,.skip{display:none!important}.layout{display:block;max-width:100%;padding:0}main{padding:0}h1{font-size:21pt}h2,h3{break-after:avoid}h2{margin:22px 0 10px;font-size:16pt}h3{font-size:13pt}tr,.code{break-inside:avoid}thead{display:table-header-group}.tab,pre{overflow:visible}table,.t3 table,.t4 table,.t5 table{min-width:0!important;font-size:9pt}td,th{padding:5px}td code{font-size:8pt}pre{border:1px solid #aaa;color:#111;background:none;padding:10px}.found{background:transparent!important;outline:0}}
-</style></head><body class="book1" id="top"><a class="skip" href="#main">跳至正文</a><header><div class="top"><a class="brand" href="Handbook.html"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7v14M29 9l-13 7M9 6l13 7v8"/></svg>Unity × Codex</a><nav aria-label="手册切换"><a href="Handbook.html" >手册总览</a><a href="Methodology.html" aria-current="page">开发方法论</a><a href="Template.html" >模板使用手册</a><a href="Reference.html" >技术参考手册</a></nav><a href="../brief/Brief.html" class="brief">项目简报 ↗</a><button id="print">打印</button></div></header><div class="layout"><aside><div class="side"><div class="search"><input type="search" id="query" autocomplete="off" aria-label="搜索本册" placeholder="搜索本册 · 文件、命令、术语"><button id="clear" aria-label="清空搜索" hidden>×</button></div><div class="toclabel"><b id="count" aria-live="polite">本册目录</b><button id="show" aria-expanded="false">展开目录</button></div><nav id="toc" aria-label="目录"><a href="#ch01" class="lev2"><b>01</b><span>制作原则与职责</span></a><a href="#s1-1" class="lev3"><b>1.1</b><span>职责分配</span></a><a href="#s1-2" class="lev3"><b>1.2</b><span>将设计讨论变成实验</span></a><a href="#s1-3" class="lev3"><b>1.3</b><span>安排生产节奏</span></a><a href="#s1-4" class="lev3"><b>1.4</b><span>交付状态</span></a><a href="#s1-5" class="lev3"><b>1.5</b><span>选择工作量</span></a><a href="#ch02" class="lev2"><b>02</b><span>七阶段开发与验收</span></a><a href="#s2-1" class="lev3"><b>2.1</b><span>七阶段总览</span></a><a href="#s2-2" class="lev3"><b>2.2</b><span>概念与方向</span></a><a href="#s2-3" class="lev3"><b>2.3</b><span>系统设计</span></a><a href="#s2-4" class="lev3"><b>2.4</b><span>技术准备</span></a><a href="#s2-5" class="lev3"><b>2.5</b><span>预制作</span></a><a href="#s2-6" class="lev3"><b>2.6</b><span>正式生产</span></a><a href="#s2-7" class="lev3"><b>2.7</b><span>收敛与打磨</span></a><a href="#s2-8" class="lev3"><b>2.8</b><span>发布与维护</span></a><a href="#s2-9" class="lev3"><b>2.9</b><span>多人游戏的分层验证</span></a><a href="#ch03" class="lev2"><b>03</b><span>文档、交接与决策</span></a><a href="#s3-1" class="lev3"><b>3.1</b><span>何时建立文档</span></a><a href="#s3-2" class="lev3"><b>3.2</b><span>任务交接</span></a><a href="#s3-3" class="lev3"><b>3.3</b><span>决策记录的适用范围</span></a><a href="#s3-4" class="lev3"><b>3.4</b><span>决定的生效与修订</span></a><a href="#s3-5" class="lev3"><b>3.5</b><span>设计发生变化时</span></a><a href="#s3-6" class="lev3"><b>3.6</b><span>交接合格标准</span></a><a href="#ch04" class="lev2"><b>04</b><span>制作人简报与评审</span></a><a href="#s4-1" class="lev3"><b>4.1</b><span>简报阅读顺序</span></a><a href="#s4-2" class="lev3"><b>4.2</b><span>签收与范围控制</span></a><a href="#s4-3" class="lev3"><b>4.3</b><span>异常报告与复盘</span></a><a href="#s4-4" class="lev3"><b>4.4</b><span>固定汇报口径</span></a><a href="#ch05" class="lev2"><b>05</b><span>代码质量与验证</span></a><a href="#s5-1" class="lev3"><b>5.1</b><span>风险分级</span></a><a href="#s5-2" class="lev3"><b>5.2</b><span>状态归属与重复计分</span></a><a href="#s5-3" class="lev3"><b>5.3</b><span>验收用例</span></a><a href="#s5-4" class="lev3"><b>5.4</b><span>性能与持续集成</span></a><a href="#s5-5" class="lev3"><b>5.5</b><span>实现与独立审查</span></a><a href="#s5-6" class="lev3"><b>5.6</b><span>把工程布局纳入第一次实现</span></a><a href="#ch06" class="lev2"><b>06</b><span>Git 版本管理</span></a><a href="#s6-1" class="lev3"><b>6.1</b><span>工作区与项目基线</span></a><a href="#s6-2" class="lev3"><b>6.2</b><span>提交与合并</span></a><a href="#s6-3" class="lev3"><b>6.3</b><span>并行工作与恢复</span></a><a href="#s6-4" class="lev3"><b>6.4</b><span>从模板到新游戏</span></a><a href="#s6-5" class="lev3"><b>6.5</b><span>许可、隐私和发行边界</span></a><a href="#ch07" class="lev2"><b>07</b><span>专业分工与资源管理</span></a><a href="#s7-1" class="lev3"><b>7.1</b><span>任务分派</span></a><a href="#s7-2" class="lev3"><b>7.2</b><span>推理强度与用量</span></a><a href="#s7-3" class="lev3"><b>7.3</b><span>美术与建模工作区</span></a><a href="#s7-4" class="lev3"><b>7.4</b><span>角色配置与调用</span></a><a href="#s7-5" class="lev3"><b>7.5</b><span>独立素材项目的交付接口</span></a><a href="#s7-6" class="lev3"><b>7.6</b><span>可选的 Art Studio 协作</span></a><a href="#ch08" class="lev2"><b>08</b><span>技术负责人参与方式</span></a><a href="#s8-1" class="lev3"><b>8.1</b><span>参与范围</span></a><a href="#s8-2" class="lev3"><b>8.2</b><span>共同实现示例</span></a><a href="#s8-3" class="lev3"><b>8.3</b><span>策略实验与分工评估</span></a><a href="#ch09" class="lev2"><b>09</b><span>完整工作示例</span></a><a href="#s9-1" class="lev3"><b>9.1</b><span>轻量项目从第一轮到内部归档</span></a><a href="#s9-2" class="lev3"><b>9.2</b><span>多人项目的原型与样件</span></a><a href="#s9-3" class="lev3"><b>9.3</b><span>评审与后续工作</span></a><a href="#s9-4" class="lev3"><b>9.4</b><span>从预制作到交付</span></a><a href="#s9-5" class="lev3"><b>9.5</b><span>复核指令</span></a></nav><nav id="results" aria-label="搜索结果" hidden></nav></div></aside><main id="main"><div class="meta"><strong>第一册  /  制作与验收</strong><span>V1.2　·　2026.12</span></div><h1>Unity 游戏开发方法论</h1><div class="quick"><a href="#ch02" >七阶段验收</a><a href="#ch05" >代码质量</a><a href="#ch06" >Git</a><a href="#ch07" >岗位与建模</a><a href="#s7-6" >Art Studio</a><a href="#ch09" >完整案例</a></div><nav class="stage" aria-label="七阶段跳转"><a href="#s2-2" ><b>01</b>概念</a><a href="#s2-3" ><b>02</b>系统</a><a href="#s2-4" ><b>03</b>技术</a><a href="#s2-5" ><b>04</b>预制作</a><a href="#s2-6" ><b>05</b>生产</a><a href="#s2-7" ><b>06</b>打磨</a><a href="#s2-8" ><b>07</b>发布</a><a href="#s2-9" >多人</a></nav><article><p><strong>适用范围</strong>　独立开发者及小型团队从概念到交付的制作管理。首轮通读第 1 至 4 章。进入实现后按风险查阅第 5 至 8 章。第 7.6 节说明何时启用 Art Studio，以及怎样在七个阶段控制美术投入。第 9 章以单人和多人项目示范一次交付如何获得继续投入的依据。</p>
-<p><strong>本册解决三个问题</strong>　如何将创意转成可观察的玩法，如何用最低成本验证最重要的未知项，如何决定继续制作、缩减范围或停止。仓库操作与文件用途见第二册。字段约束和故障排查见第三册。</p>
-<h2 id="ch01"><a href="#ch01"><span>01</span>制作原则与职责</a></h2>
-<p>一次迭代围绕一个有待证实的判断展开。先说明预期中的玩家行为，再列出足以推翻它的反例，最后确定为得到这一证据值得投入多少时间和资源。制作人的第一次签收可以只覆盖一个实验。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>提问</th>
-<th>可以执行的回答</th>
-<th>下一项交付</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>希望玩家做什么</td>
-<td>在倒计时结束前决定是否等待同伴</td>
-<td>一段可复述的操作和结果</td>
-</tr>
-<tr>
-<td>哪一项未知最危险</td>
-<td>一人能包办两项操作，合作失去意义</td>
-<td>能够检验这一点的最小规则</td>
-</tr>
-<tr>
-<td>哪种试作最省成本</td>
-<td>两个输入、一道门、一次交付、一个重开入口</td>
-<td>能反复验证的原型</td>
-</tr>
-<tr>
-<td>什么结果会改变计划</td>
-<td>换位后仍由同一个人完成所有关键选择</td>
-<td>调整分工，暂缓制作第二张地图</td>
-</tr>
-<tr>
-<td>何时值得增加内容</td>
-<td>真人行为支持原假设，代表性样件达到品质与成本目标</td>
-<td>明确上限的下一批工作</td>
-</tr>
-</tbody></table></div>
-<h3 id="s1-1"><a href="#s1-1"><span>1.1</span>职责分配</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>角色</th>
-<th>主要职责</th>
-<th>交付与权限</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>制作人</td>
-<td>确定创作方向、预算、质量标准和范围</td>
-<td>评审实际游玩体验，批准批量制作和对外发布</td>
-</tr>
-<tr>
-<td>主 Agent</td>
-<td>规划任务、分派工作、集成、验证和交接</td>
-<td>维护项目索引和简报，统一修改共享场景、Prefab 与项目设置</td>
-</tr>
-<tr>
-<td>专业 Agent</td>
-<td>在指定范围内完成设计、实现或审查</td>
-<td>返回产物、差异、证据、未解决风险和建议，不直接修改共享记录</td>
-</tr>
-<tr>
-<td>技术负责人</td>
-<td>审查架构、核心规则、数据归属和恢复方案</td>
-<td>制作人可兼任，具体分工见第 08 章</td>
-</tr>
-</tbody></table></div>
-<p>每项交付指定一名集成负责人。多个专业 Agent 可以并行调查或修改互不冲突的文件。需要编辑同一场景时，由主 Agent 汇总变更后统一操作。</p>
-<h3 id="s1-2"><a href="#s1-2"><span>1.2</span>将设计讨论变成实验</a></h3>
-<p>每轮只处理一项会改变下一步的分歧。双方各自推演同一个场景，写出操作、代价、反馈、后续选择。若分歧来自事实，安排最小测试。若分歧来自取向，制作人明确优先级。若两个方案短期都能撤回，保留一个默认值及复查触发条件即可。</p>
-<p>一页设计至少能解释第一分钟、失败和重开的理由。原型阶段先验证会改变投入的假设。只有得到新证据才增加下一层承诺。核心选择发生变化时，重新检查旧实验和已批准的投入是否仍适用。</p>
-<h3 id="s1-3"><a href="#s1-3"><span>1.3</span>安排生产节奏</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>时点</th>
-<th>制作人</th>
-<th>主 Agent</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>一轮开始</td>
-<td>给出一个目标、限制、保留项和停止点</td>
-<td>还原现场，列出可演示结果和反例</td>
-</tr>
-<tr>
-<td>进行中</td>
-<td>处理影响方向、预算或时限的例外</td>
-<td>在批准范围内实施，保留失败样本和恢复入口</td>
-</tr>
-<tr>
-<td>交付时</td>
-<td>复现关键行为，说明哪些接受、哪些待测</td>
-<td>核对最终版本，更新简报和交接，标出变化</td>
-</tr>
-<tr>
-<td>下一轮前</td>
-<td>决定继续、改向、搁置或缩减</td>
-<td>将决定写回唯一来源，准备最近一项工作</td>
-</tr>
-</tbody></table></div>
-<p>同时只推进一个主要交付目标。下一项工作准备到足以判断依赖即可。远期计划保留可玩里程碑、先后约束和可删项，避免在首次试玩之前承诺完整功能列表。评审由新证据和风险变化触发，日历单独安排。</p>
-<h3 id="s1-4"><a href="#s1-4"><span>1.4</span>交付状态</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>状态</th>
-<th>判定依据</th>
-<th>记录位置</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>已实现</td>
-<td>存在可检查的设计修订、资源、代码或构建</td>
-<td>任务交接中的变更路径和版本</td>
-</tr>
-<tr>
-<td>技术验证通过</td>
-<td>指定环境下的实测结果符合预期</td>
-<td>测试报告、复现步骤及未测范围</td>
-</tr>
-<tr>
-<td>制作人已签收</td>
-<td>制作人明确接受特定版本和范围</td>
-<td>阶段历史与简报</td>
-</tr>
-<tr>
-<td>下一批已获授权</td>
-<td>已明确工作内容、投入上限和评审节点</td>
-<td>当前目标，必要时附正式决定</td>
-</tr>
-</tbody></table></div>
-<p>四项分别记录。例如，制作人可接受本地联机实验，同时保留跨机测试，授权范围仅限下一次连接验证。</p>
-<h3 id="s1-5"><a href="#s1-5"><span>1.5</span>选择工作量</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>选择</th>
-<th>适用条件</th>
-<th>日常执行</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>minimal</code> 轻量，默认</td>
-<td>一条核心循环，一个主要负责人，风险可撤回</td>
-<td>一页设计内记录规则和顺序，技术基线在 PROJECT，按次开 T，单次验收</td>
-</tr>
-<tr>
-<td><code>standard</code> 标准</td>
-<td>相互依赖的系统、多位实现者、跨版本维护或高返工成本</td>
-<td>增加系统索引、架构、近期路线、打磨清单，按风险建专项页</td>
-</tr>
-</tbody></table></div>
-<p><strong>切换依据</strong>　另一位实现者无法仅据一页设计判断正确结果，或者一个变更已经同时影响两个系统时，先补最小系统页。依赖持续增加再切换 <code>Track</code>。切换前核实现有证据和确认范围，缺失签收保留为未评估。退回轻量时保留有效资料和失败历史。</p>
-<p><strong>验证强度单独决定。</strong> 单人制作的联网存档仍需严格的重复提交与恢复验证。标准项目改一行提示语，仍可只检查相关界面与语言。岗位数、文档量与测试力度可以分别调整。</p>
-<p><strong>参考资料</strong>　<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository">GitHub 模板仓库</a>　·　<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template">从模板创建项目</a>　·　<a href="https://unity.com/blog/unity-plugin-codex">Unity 与 Codex</a></p>
-<h2 id="ch02"><a href="#ch02"><span>02</span>七阶段开发与验收</a></h2>
-<p>阶段用于说明当前要解决的问题。制作进度由可运行结果与证据表达。制作人可以限定下一次试作范围，也可以要求补测、返修、改向或停止。</p>
-<h3 id="s2-1"><a href="#s2-1"><span>2.1</span>七阶段总览</a></h3>
-<div class="tab t4" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>轻量路径的最低材料</th>
-<th>标准路径的最低材料</th>
-<th>本阶段要看什么</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01 概念与方向</td>
-<td>一页 GDD</td>
-<td>同左</td>
-<td>一次有代价的选择</td>
-</tr>
-<tr>
-<td>02 系统设计</td>
-<td>复用 GDD</td>
-<td>系统索引 map</td>
-<td>规则与失败反例</td>
-</tr>
-<tr>
-<td>03 技术准备</td>
-<td>项目索引 Baseline</td>
-<td>架构 arch</td>
-<td>可重现的 Unity 环境</td>
-</tr>
-<tr>
-<td>04 预制作</td>
-<td>T、试玩记录或切片</td>
-<td>试玩记录或切片，另加路线图</td>
-<td>一局与继续依据</td>
-</tr>
-<tr>
-<td>05 正式生产</td>
-<td>T</td>
-<td>T</td>
-<td>可玩增量与回归</td>
-</tr>
-<tr>
-<td>06 收敛与打磨</td>
-<td>T 或打磨清单</td>
-<td>打磨清单 polish</td>
-<td>冻结范围与质量</td>
-</tr>
-<tr>
-<td>07 发布与维护</td>
-<td>候选记录 release</td>
-<td>同左</td>
-<td>可恢复交付物</td>
-</tr>
-</tbody></table></div>
-<p><strong>轻量路径</strong>　确定 01 后，可把 02 的规则推演和 03 的技术准备并入第一次获准试作，直接在 04 交付原型。合并检查保留必要事实和未测项。未解决的阻断与已暂停的工作不能跳过。正式生产和打磨均可按主要交付复用 T。</p>
-<p><strong>标准路径</strong>　系统依赖、跨人实施或跨版本维护变复杂时，依序明确系统、架构、制作顺序与打磨清单。已存在有效资料时只补差异。两条路径在第 04 阶段都可采用切片作为本次评审对象，已有试玩记录列入关联资料。</p>
-<h3 id="s2-2"><a href="#s2-2"><span>2.2</span>概念与方向</a></h3>
-<p><strong>交付目标</strong>　一页游戏设计。开工前核对项目约束、首个玩家情境。仅在明确沿用时查看旧资料。</p>
-<p><strong>设计讨论的顺序</strong>　先给出目标玩家、场景与预期情绪。随后演示第一分钟，让同一情境出现至少两种有代价的做法。分别写出反馈与下一次行动的变化。若只能描述题材、美术或功能名，先补一轮具体操作。</p>
-<p><strong>冻结首轮边界</strong>　把内容分为必须保留、必须避免、本轮排除。必须保留的内容要能在未来构建中直接核对。无法核对的形容词应补观察方法。例如“有紧张感”可观察为玩家在倒计时临近时是否改走风险更高的短路。</p>
-<p><strong>评审与退回</strong>　制作人能复述一轮并解释为何重玩，确定最小实验、停止条件和不做项。分歧回到一个玩家情境。可以继续比较草案，暂缓动工与技术定型。</p>
-<h3 id="s2-3"><a href="#s2-3"><span>2.3</span>系统设计</a></h3>
-<p><strong>交付目标</strong>　核心规则、依赖和首个反例。开工前核对一页设计的选择、后果、保留项和失败信号。</p>
-<p><strong>规则推演</strong>　沿正常、边界和失败各走一遍。找出玩家看不见但必需的系统，例如重置、轮次身份、重复事件和结算顺序。两条规则冲突时，先判断是否影响玩家权益或结局。能从已有原则推导的行为用反例测试固定。</p>
-<p><strong>实验方法</strong>　若疑问来自顺序或概率，先纸面推演或固定输入模拟。若来自操作、摄像机或网络，转入第 03、04 阶段做隔离实验。先定失败阈值，再看结果。只有需要独立复验的实验才开 <code>trial/X1</code>。</p>
-<p><strong>评审与退回</strong>　能用同一规则推演正常路径与反例，最先验证的风险已明确。数值规则具备单位与样例。只澄清会改变结果的缺口。核心选择失效回到 01，技术不确定则做一次隔离实验。</p>
-<h3 id="s2-4"><a href="#s2-4"><span>2.4</span>技术准备</a></h3>
-<p>本阶段同时确认模块归属、共享文件集成者和 Git 排除规则。第 5.6 节列出阶段分工，第二册第 7 章给出位置。已有项目优先保留现有布局。</p>
-<p><strong>交付目标</strong>　可复现的 Unity 基线。开工前核对核心规则、首个技术风险、目标设备、实际工程版本与包依赖。</p>
-<p><strong>工程建立顺序</strong>　核对已有工程和设备需求，选择实际可用的编辑器与渲染方案，记录根目录、版本与依赖锁。建立可恢复基线，再跑一次空场景启停、脚本编译、最小断言或等价的手动检查。明确入口、运行方式、退出与恢复路径。</p>
-<p><strong>设计边界</strong>　架构从一条操作开始。输入谁接收、合法性谁判断、谁唯一写入、表现何时刷新、谁负责清空旧状态。先写已知约束和可改动的接口，首轮原型后再根据失败记录修订。编辑器打不开时保留控制台和最小复现，避免同时更换引擎版本、管线与依赖。</p>
-<p><strong>评审与退回</strong>　能在指定环境重现启动、验证和回退。关键技术边界有依据，缺失的环境和替代验证已区分。环境或关键风险未解时，先缩小实验范围。允许纸面试作，但不能把它记作 Unity 运行通过。</p>
-<h3 id="s2-5"><a href="#s2-5"><span>2.5</span>预制作</a></h3>
-<p><strong>交付目标</strong>　可重复的一局与继续依据。开工前核对一页设计、技术基线、最近实验、已知问题和需要保留的体验。</p>
-<p><strong>原型回答体验问题。</strong> 保证进入、选择、反馈、结束、重开能反复运行。将首轮计划中的每个保留项标记为已实现、缺失、损坏或未测，附复现入口。先排除无法操作，再判断规则是否易懂，最后观察关键取舍是否真的发生。灰盒看不出行动后果时，先补足必要的镜头、声音与反馈。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>原型判断</th>
-<th>依据</th>
-<th>下一步</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>继续</td>
-<td>关键选择可观察，有证据支持继续投入</td>
-<td>核对能否在目标品质下重复制作</td>
-</tr>
-<tr>
-<td>改向</td>
-<td>一个关键假设受反例挑战，仍有小成本替代方案</td>
-<td>保留可用部分，只改一个主要变量</td>
-</tr>
-<tr>
-<td>搁置</td>
-<td>关键选择失效，替代方案超出范围</td>
-<td>保存基线、失败依据与重启条件，停止制作</td>
-</tr>
-<tr>
-<td>未评估</td>
-<td>缺少实际运行、观察对象或关键证据</td>
-<td>说明缺口与最小可行补测，不推断体验</td>
-</tr>
-</tbody></table></div>
-<p><strong>切片回答生产问题。</strong> 若首版涉及批量关卡、美术管线、多端同步或高返工成本，选择最有代表性的一段，把机制、交互、资源、性能和恢复接到一起。缩短长度，保持目标品质。采用同一设备和机位对比标杆。一次性建设、每件制作、接入、返工、等待和支出分别计量。只做一件小作品时可以用已经验证的原型继续，保留未解决的切片失败。</p>
-<p><strong>生产准备</strong>　先排出可玩里程碑并给出删减顺序，只细化当前与下一项。第一张卡从玩家可感知的结果命名。例如“交付后所有参与者只看到一次加分”，再拆成输入、裁决、界面和复测。每个分项可检查，整张卡在最终集成后验收。</p>
-<p><strong>评审与退回</strong>　可复现一轮并逐项核对保留项。提出继续、改向、搁置或未评估。批量前验证标杆质量、单位成本及最小真人组合。分开技术故障和体验问题。未验证的人际体验仅保留试作，不扩量。若切片已做且关键标准失败，先返修。</p>
-<h3 id="s2-6"><a href="#s2-6"><span>2.6</span>正式生产</a></h3>
-<p><strong>交付目标</strong>　一项可玩增量与回归证据。开工前核对批准范围及剩余额度、样件与系统规范、当前卡、上一批未结项。</p>
-<p><strong>单项的完整循环</strong>　确认现行规则与依赖 → 先写验收和失败条件 → 明确负责人及保留路径 → 实现最小变化 → 主 Agent 集成 → 在最终版本复测 → 对照标准逐项报告 → 制作人决定接收、返修或删减。</p>
-<p><strong>同一版本上的比较</strong>　使用相同输入、机位、设备和必要的随机种子。核对新增行为、原有主路径以及受影响的边界。重放失败样本后再增加不同种子，降低只对单一样本有效的风险。若实现与原规则产生偏差，先说明原因和影响，再按批准结果修正规则或实现。</p>
-<p><strong>单项与扩量</strong>　单项工作按明确批准的范围开展。批量复制须关联第 04 阶段的样件与数量上限，逐批扣减。数量用完或假设改变即停止扩量。制作人可以只接收本批并暂缓下一批。</p>
-<p><strong>评审与退回</strong>　本批达到验收标准，原有路径未退化。收尾前须能从头玩到结尾、通过启动与重开检查，且无已知致命问题。失败时暂停新增内容，修复或退回最后可玩版本。范围变化回 02，标杆变化回 04。</p>
-<h3 id="s2-7"><a href="#s2-7"><span>2.7</span>收敛与打磨</a></h3>
-<p><strong>交付目标</strong>　冻结清单与最终质量证据。开工前核对一页设计的保留项、可玩构建、当前批次、试玩记录和未结缺陷。</p>
-<p><strong>第一轮只评范围。</strong> 把已经承诺的保留项与可运行版本并排核对。删减建议应优先挑选不支撑核心循环、尚未开始且代价高的项目。写明能节省的工作、玩家可见影响、材质或数据依赖以及恢复条件。未经制作人确认不移除功能。</p>
-<p><strong>第二轮只修质量。</strong> 先处理崩溃、进度损坏、不能完成主要路径等阻断问题，再解决反馈错误、可读性、等待、性能和辅助操作。用目标设备验证首次进入、完整游玩、重开与退出。根据实际发行范围检查输入方式、屏幕比例、文本、语言与音量反馈。冻结后出现的新玩法进入下一版本。</p>
-<p><strong>评审与退回</strong>　保留项可玩，无致命阻断。目标设备的启动、重开、主要路径及多人目标环境有证据，剩余风险和支持人已明确。不在打磨中悄悄加功能。涉及玩法变化回 02 或 04，实装问题回 05，复测受影响路径。</p>
-<h3 id="s2-8"><a href="#s2-8"><span>2.8</span>发布与维护</a></h3>
-<p><strong>交付目标</strong>　绑定产物的候选与交付记录。开工前核对冻结范围、确切源版本、目标平台、测试证据、授权与未结问题。</p>
-<p><strong>候选生成</strong>　从可定位的代码、资源、包锁与设置生成带唯一编号的包。保留平台、配置、构建号、产物位置和校验值。对同一包执行新装、升级、完整游玩、退出重启、数据兼容、目标机性能和恢复演练。修改构建内容后使用新候选号。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>交付状态</th>
-<th>需要具备的事实</th>
-<th>停止边界</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>候选可评审</td>
-<td>提交、产物、验证与缺口一一对应</td>
-<td>等待指定范围的验收</td>
-</tr>
-<tr>
-<td>内部项目完成</td>
-<td>可从归档恢复源码、依赖、构建与说明，目标设备复验，未结项有归属</td>
-<td>项目只要求内部交付时可在此收尾</td>
-</tr>
-<tr>
-<td>允许对外交付</td>
-<td>制作人批准明确版本、渠道、范围和时点，平台条件已核实</td>
-<td>上传、提审和公开发布按各自许可执行</td>
-</tr>
-<tr>
-<td>已交付</td>
-<td>有实际回执、渠道可见性及交付后启动记录</td>
-<td>记录支持入口、监测人和回退触发条件</td>
-</tr>
-<tr>
-<td>维护或归档</td>
-<td>归档可恢复版本，遗留问题有处置方式</td>
-<td>热修重新开 T，复测并换候选编号</td>
-</tr>
-</tbody></table></div>
-<p><strong>发布后异常</strong>　先保存故障版本、影响范围和复现条件。区分可回滚的客户端、不可逆数据变更与在线服务配置。核实可用的回退权限和兼容性后执行获准动作。修复完成后重跑受影响路径，追加实际交付回执。</p>
-<p><strong>评审与退回</strong>　候选有可核验产物、兼容结果、剩余风险、回退步骤和责任人。实际交付另有凭据。阻断项回到 05 修复并重走打磨。变更产物须另建候选并复测。无发布授权时只做已授权的内部归档。</p>
-<h3 id="s2-9"><a href="#s2-9"><span>2.9</span>多人游戏的分层验证</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>验证对象</th>
-<th>方法</th>
-<th>可以支持的结论</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>规则</td>
-<td>纸面推演、单人分控、脚本或机器人</td>
-<td>是否存在死局、重复结算、单人包办等情况</td>
-</tr>
-<tr>
-<td>同步</td>
-<td>实时联机使用多实例或独立设备，同机玩法检查输入归属，异步玩法模拟重复提交</td>
-<td>特定版本、设备与网络条件下的状态一致性</td>
-</tr>
-<tr>
-<td>互动体验</td>
-<td>由不同真人承担核心角色，交换角色后复测</td>
-<td>角色之间能否相互影响，等待、合作或竞争是否符合预期</td>
-</tr>
-<tr>
-<td>目标规模</td>
-<td>按目标人数、设备和环境组织完整对局</td>
-<td>满员条件下的节奏、稳定性及资源消耗</td>
-</tr>
-</tbody></table></div>
-<p>真人不足时，预制作阶段可继续已批准且可撤回的试作。简报应保留实际人数、缺失角色和未验证结论。从第 04 阶段扩大制作前，应取得当前版本的技术证据、最少有效真人组合的试玩记录和明确授权。第 06 阶段结束前还应完成目标规模验证。若新的构建会影响体验，必须补做相应验证。</p>
-<p><strong>短测示例。</strong> 双人合作原型可安排 20 分钟。前 2 分钟说明目标，随后进行两轮各 6 分钟的试玩，第二轮交换角色。最后 6 分钟分别询问两位玩家在哪一刻因队友改变了决定。记录操作时间、角色、实际行为和不同解释，区分观察与推断。</p>
-<p><strong>参考资料</strong>　<a href="https://unity.com/blog/one-page-game-design-document">Unity 一页设计方法</a>　·　<a href="https://unity.com/blog/find-your-core-game-loop">核心循环</a>　·　<a href="https://unity.com/blog/when-is-your-video-game-ready-to-publish">发布检查</a>　·　<a href="https://docs.unity.com/en-us/multiplayer/quickstarts/casual-co-op-quickstart">Unity 合作原型</a>　·　<a href="https://docs.unity.com/en-us/multiplayer/quickstarts/competitive-quickstart">竞技原型</a>　·　<a href="https://unity.com/blog/how-to-playtest-your-first-video-game">Unity 试玩指南</a></p>
-<h2 id="ch03"><a href="#ch03"><span>03</span>文档、交接与决策</a></h2>
-<p>制作人简报用于了解成果、决定和个人投入。项目索引用于找到正在进行的工作。规则、任务与授权各有一处正式来源，其他文档通过引用保持一致。</p>
-<h3 id="s3-1"><a href="#s3-1"><span>3.1</span>何时建立文档</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>用途</th>
-<th>创建与更新</th>
-<th>应避免</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>AGENTS.md</code></td>
-<td>启动时已有。长期执行规则或反复出现的错误发生变化时修改</td>
-<td>项目进度、单次任务、空泛要求</td>
-</tr>
-<tr>
-<td><code>PROJECT.md</code></td>
-<td>启动时已有。交付、接手、版本变化与评审时同步</td>
-<td>详细规则、原始日志、每次回复全文</td>
-</tr>
-<tr>
-<td><code>brief/Brief.html</code></td>
-<td>主 Agent 根据已核对的记录生成，制作人直接阅读</td>
-<td>手改页面、推测工时、隐藏未测信息</td>
-</tr>
-<tr>
-<td><code>Docs/Design/GDD.md</code></td>
-<td>核心场景能够说明后建。方向改变时更新一页</td>
-<td>功能愿望清单、完整设定集、架构和技术日志</td>
-</tr>
-<tr>
-<td><code>Docs/Handoffs/T数字.md</code></td>
-<td>一项可独立恢复的工作开始前建，贯穿复测与交接</td>
-<td>每条消息建一单、整段复制旧需求</td>
-</tr>
-<tr>
-<td><code>Docs/Decisions/D数字.md</code></td>
-<td>跨任务重大取舍、昂贵反转或需要追溯的专项授权时建</td>
-<td>普通问答、已有规则的推论、无范围的批准</td>
-</tr>
-</tbody></table></div>
-<p>系统、架构、路线图、试玩、切片、打磨和候选按第 02 章选择。<a href="Reference.html">第三册第 3 章</a>提供每个类型的路径、查阅对象、必要内容、排除项、更新时机和示例。各专业资料只在出现实际任务后生成。</p>
-<h3 id="s3-2"><a href="#s3-2"><span>3.2</span>任务交接</a></h3>
-<p>可独立暂停、恢复和验收的一项工作使用一个 T 编号。<code>Docs/Handoffs/T3.md</code> 表示任务 T3 的交接记录。补充问题、失败尝试、复测和负责人变更沿用原编号。</p>
-<ol>
-<li><strong>恢复现场。</strong> 从 <code>PROJECT.md</code> 查看正在写入的记录、未完成任务、最近任务和待决定事项。核对分支、提交、暂存区、未暂存和未跟踪文件。无 Git 时使用带日期的路径快照。</li>
-<li><strong>限定范围。</strong> 记录目标、负责人、可写路径、保留给开发者的文件、当前版本和完成条件。并行工作区提前分配不同编号。</li>
-<li><strong>保存进展。</strong> 实验得出结论、方案失败、任务受阻、即将进行高风险操作或交接人员时，补充检查点。保留最后成功步骤和失败原因。</li>
-<li><strong>集成验证。</strong> 主 Agent 核对实际差异，分别列出预期、实测、未测和证据路径。子 Agent 只提交本次变更与发现。</li>
-<li><strong>结束本轮。</strong> 记录未提交内容、首个可执行的后续步骤和恢复路径。同步简报。完成的任务退出 <code>Active</code>，原文件继续保留。</li>
-</ol>
-<h3 id="s3-3"><a href="#s3-3"><span>3.3</span>决策记录的适用范围</a></h3>
-<p>正式决定使用 D 编号，适用于影响多项后续工作的重大取舍、撤回成本高的变更，以及需要追溯范围的授权。先检查现行规则和后续修订，再按下表处理。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>事项</th>
-<th>保存位置</th>
-<th>处理方式</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>已有规则能推导的边界行为</td>
-<td>验收用例或自动化测试</td>
-<td>补充反例，注明依据</td>
-</tr>
-<tr>
-<td>局部玩法澄清</td>
-<td>GDD 或系统章节</td>
-<td>更新现行结论，保留必要的简短理由</td>
-</tr>
-<tr>
-<td>临时参数、尚待观察的体验</td>
-<td>试玩计划</td>
-<td>标明试值、观察指标和复查条件</td>
-</tr>
-<tr>
-<td>可逆的实现选择</td>
-<td>T 记录或提交说明</td>
-<td>说明影响范围与撤回方法</td>
-</tr>
-<tr>
-<td>核心取舍或专项授权</td>
-<td><code>Docs/Decisions/D01.md</code> 等正式记录</td>
-<td>记录备选、理由、证据、影响、决定人和复议条件</td>
-</tr>
-</tbody></table></div>
-<p><strong>归并原则。</strong> 理由相同且需要一同撤回的细节可以合并。能够分别接受或拒绝的方案应分别保留依据。例行签收写入阶段历史。只有当前确实需要制作人裁定的正式提案才标记为 <code>proposed</code>。</p>
-<p><strong>示例。</strong> 若规则已规定每局每件物品只计分一次，断线重发属于测试场景。若同一物品可以重新生成，是否获得新的计分资格需要先检查物品身份规则。规则未覆盖且两种处理会影响胜负时，由制作人明确原则。</p>
-<h3 id="s3-4"><a href="#s3-4"><span>3.4</span>决定的生效与修订</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>状态</th>
-<th>含义</th>
-<th>主 Agent 的操作</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>proposed</code></td>
-<td>当前待裁定</td>
-<td>列出建议、备选、延后影响和最晚决定节点，进入简报待办</td>
-</tr>
-<tr>
-<td><code>accepted</code></td>
-<td>已明确接受</td>
-<td>更新同一编号，记录决定人、版本、日期和依据，同步关联规则和测试</td>
-</tr>
-<tr>
-<td><code>rejected</code></td>
-<td>已明确否决</td>
-<td>保留原提案、否决依据及对后续工作的影响</td>
-</tr>
-<tr>
-<td><code>superseded</code></td>
-<td>已被完整替代</td>
-<td>新决定用 <code>Supersedes</code> 引用原编号，新决定生效后再更新旧状态</td>
-</tr>
-</tbody></table></div>
-<p>提问、沉默和测试通过均不构成批准。仅修改部分内容时，双方记录在 <code>Timeline</code> 中互相引用，写明仍然有效的部分。扩大制作和撤销授权分别使用 <code>scale</code> 与 <code>revoke</code>，记录适用构建及制作人明确确认的范围。对外操作用 <code>release</code> 记录具体渠道、对象与动作。</p>
-<p><strong>旧资料兼容。</strong> 原始答复、需求、验收案例和项目决定保留原有编号。旧总表通过 <code>Sources</code> 和交接正文中的路径、章节及原编号引用。<code>Decisions</code> 和 <code>Supersedes</code> 仅填写有独立记录文件的 D 编号，无对应文件时填写 <code>-</code>。无需将旧问卷逐条转换为决定文件。</p>
-<h3 id="s3-5"><a href="#s3-5"><span>3.5</span>设计发生变化时</a></h3>
-<ol>
-<li><strong>定位现行结论。</strong> 记录旧行为和新行为各一个例子。先确认变更触及玩家体验、难以撤销的投入或外部承诺中的哪一项。</li>
-<li><strong>查找受影响对象。</strong> 从规则向下追踪状态所有者、数据、界面、资源、用例、构建及已授范围。用一张 T 记下受影响、无需改变及需要复核的部分。</li>
-<li><strong>更新唯一来源。</strong> 先改规则，再改实现与测试。已经完成的实验保留原始条件和结果。无效证据注明原因，保留失败样本。</li>
-<li><strong>重新建立依据。</strong> 换构建号，复测受影响路径。必要时在阶段历史追加 <code>reopen</code>，撤回失效的扩量决定，更新简报并说明对已有成果的影响。</li>
-</ol>
-<p><strong>示例</strong>　允许电池在同一局中重新生成后，“按物品编号去重”可能与规则冲突。先确认新实例是否有得分资格。若属于新物品，更新身份定义、同步消息和重发测试。若仍是同一件，保留原规则并增加重生反例。仅在身份原则影响多个系统或代价较高时增加一条正式决定。</p>
-<h3 id="s3-6"><a href="#s3-6"><span>3.6</span>交接合格标准</a></h3>
-<p>新会话在不读全部历史的条件下，应能回答五个问题。当前版本可以完成什么，哪些路径由谁保留，最后一次失败排除了什么，哪些结果尚无依据，下一步怎样复现并在何处停止。任何一项无法回答，优先补原记录。</p>
-<p><strong>读取顺序</strong>　有效指令 → 项目索引 → 当前 T 或本次资料 → 相关规则和生效 D → 最近一份证据的定位。仅在结论冲突时追溯更早原件。原始模型、长日志、历史截图和已关闭任务保留位置，按问题打开。</p>
-<h2 id="ch04"><a href="#ch04"><span>04</span>制作人简报与评审</a></h2>
-<p><code>brief/Brief.html</code> 是最近一次成功生成的项目快照。主 Agent 维护摘要和证据，制作人据此安排试玩、评审和决策时间。日历与人员排期单独管理。</p>
-<h3 id="s4-1"><a href="#s4-1"><span>4.1</span>简报阅读顺序</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>顺序</th>
-<th>核对内容</th>
-<th>评审动作</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>更新日期、设计修订或构建号</td>
-<td>确认报告与实际评审对象一致</td>
-</tr>
-<tr>
-<td>2</td>
-<td>本轮变化、启动入口和复现步骤</td>
-<td>先体验主要变化，再查技术细节</td>
-</tr>
-<tr>
-<td>3</td>
-<td>待决定、受阻和待验收事项</td>
-<td>查看备选、影响、建议和最晚决定时间</td>
-</tr>
-<tr>
-<td>4</td>
-<td>各区域的证据与缺口</td>
-<td>区分实际完成、环境限制和未测部分</td>
-</tr>
-<tr>
-<td>5</td>
-<td>制作人投入与下一步</td>
-<td>分开估算当下工作、需要其他人员到场的工作以及外部等待</td>
-</tr>
-</tbody></table></div>
-<p>例如，方案裁定需要 5 分钟，双人试玩及复盘需要 15 至 25 分钟，制作人预计投入合计 20 至 30 分钟。招募等待和 Agent 执行时间另列。</p>
-<h3 id="s4-2"><a href="#s4-2"><span>4.2</span>签收与范围控制</a></h3>
-<p>简报中的阶段标记以明确签收记录为准。点击阶段可查看应交付的成果，展开区域可查证据和缺口。复制回复只生成草稿。制作人提交结论后，主 Agent 更新记录并重新生成简报。</p>
-<p><strong>部分签收示例</strong></p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">评审对象　V0.5，任务 T3
-签收范围　本地双端计分一致，重开后旧请求失效
-未测项目　跨机连接、真人协作体验
-后续授权　仅验证第二台设备的启动与退出，提交结果后复核
-</code></pre></div>
-<p>若技术验证通过但关键体验尚待判断，对应区域保持“待验收”。全部验收条件满足后再标记阶段通过。退回前一阶段时保留旧证据，将失效的结论标为需复核。</p>
-<h3 id="s4-3"><a href="#s4-3"><span>4.3</span>异常报告与复盘</a></h3>
-<p>涉及核心玩法、隐私、存档、费用、交付范围或公开发布的重大风险，应在发现时直接报告。说明影响范围、已采取的措施、待确定事项和可继续进行的独立工作。</p>
-<p>迭代结束时，主 Agent 汇总实际成果、依据、未测范围、待决定事项和下一步。同类失误反复出现时，优先补充一条可执行的检查或可重复的验收用例。</p>
-<h3 id="s4-4"><a href="#s4-4"><span>4.4</span>固定汇报口径</a></h3>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>看到的状态</th>
-<th>对制作人的含义</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>未通过</td>
-<td>已确认必要条件失败。先看复现、影响和恢复方案</td>
-</tr>
-<tr>
-<td>未评估</td>
-<td>关键证据缺失、过期，或负责人尚未复核。可以决定是否允许有限试作</td>
-</tr>
-<tr>
-<td>有保留</td>
-<td>已知风险或阻塞需处理，保留影响与复查条件</td>
-</tr>
-<tr>
-<td>可送审</td>
-<td>负责人提交了当前依据，可以开始验收</td>
-</tr>
-<tr>
-<td>已记录签收</td>
-<td>有对应范围的确认。仍需查看未测项与下一步界限</td>
-</tr>
-</tbody></table></div>
-<p>简报区分本次增量、历史签收、当前证据与待决定事项。失败优先于未评估，未评估优先于保留意见。历史签收不会自动批准新版本。制作人需要估算个人安排时，以具体任务的时间区间为准，避免将阶段号转换为项目完成比例。</p>
-<p><strong>参考资料</strong>　<a href="https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex">OpenAI 开发工作流教程</a></p>
-<h2 id="ch05"><a href="#ch05"><span>05</span>代码质量与验证</a></h2>
-<p>验证范围取决于改动可能造成的后果。验收前先明确预期行为和失败条件，再确定测试层次。报告将通过、失败、跳过、未发现用例和缺少报告分别列出。</p>
-<h3 id="s5-1"><a href="#s5-1"><span>5.1</span>风险分级</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>改动类型</th>
-<th>基础检查</th>
-<th>追加检查</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>文案、布局、局部参数</td>
-<td>检查差异与游戏内效果</td>
-<td>相关分辨率、语言和输入方式</td>
-</tr>
-<tr>
-<td>玩法规则</td>
-<td>正常、边界、反例和重复输入</td>
-<td>涉及时钟、事件或生命周期时增加 Play Mode 测试</td>
-</tr>
-<tr>
-<td>场景、Prefab、交互</td>
-<td>编译、控制台、组件引用、退出再进入</td>
-<td>切换角色或重开后验证监听与状态清理</td>
-</tr>
-<tr>
-<td>联网、存档、共享状态</td>
-<td>独立审查、异常路径、兼容与恢复方案</td>
-<td>多端读数、真实网络、存档副本上的升级和恢复</td>
-</tr>
-<tr>
-<td>候选版本</td>
-<td>从已知提交构建，在目标设备上完整运行</td>
-<td>干净环境安装、关键性能、回退和遗留风险</td>
-</tr>
-</tbody></table></div>
-<h3 id="s5-2"><a href="#s5-2"><span>5.2</span>状态归属与重复计分</a></h3>
-<p>以下采用虚构合作游戏《电池快递员》的任务 T3。两名玩家将同一块电池送达终点。系统须保证该电池在本局只计一次分。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">交互层提交请求（局号、物品编号、操作者）
-  → 裁决方校验当前局、操作者权限和物品状态
-  → 首次有效交付更新计分状态
-  → 各端读取结算结果，刷新界面和音效
-</code></pre></div>
-<p>排查时先比较裁决端的累计分数、客户端状态和显示事件。如果累计分数正确而音效重复，应检查订阅与事件分发。若累计分数已经增加两次，调整界面动画无法修复计分。</p>
-<h3 id="s5-3"><a href="#s5-3"><span>5.3</span>验收用例</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>层次</th>
-<th>输入与条件</th>
-<th>预期结果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Edit Mode</td>
-<td>第 7 局依次交付 A、A、B</td>
-<td>累计分数依次为 1、1、2</td>
-</tr>
-<tr>
-<td>Edit Mode</td>
-<td>第 8 局先收到第 7 局的 A，再收到本局 A</td>
-<td>累计分数依次为 0、1</td>
-</tr>
-<tr>
-<td>Edit Mode</td>
-<td>无权限玩家先交付 A，随后合法玩家交付 A</td>
-<td>前者被拒，后者正常得分</td>
-</tr>
-<tr>
-<td>Play Mode</td>
-<td>重复进出触发区、重载场景、重新交付</td>
-<td>每次有效交付只触发一次，旧监听不再生效</td>
-</tr>
-<tr>
-<td>多进程</td>
-<td>两端同时交付 A，交换请求顺序并模拟延迟</td>
-<td>裁决端和两端最终分数均为 1</td>
-</tr>
-</tbody></table></div>
-<p>使用 Unity Test Runner 或项目既有命令保存用例名称、版本、执行环境与结果。无法自动执行的场景应提供手动复现方法。测试脚本未编译和行为断言失败应分开报告。</p>
-<h3 id="s5-4"><a href="#s5-4"><span>5.4</span>性能与持续集成</a></h3>
-<p>根据目标设备、代表场景和负载设定性能预算。60 FPS 的整帧时间约为 16.7 毫秒，30 FPS 约为 33.3 毫秒。固定设备、构建、操作路线与采样时长，比较典型帧和慢帧耗时、内存峰值、加载时间及网络指标。</p>
-<p>原型阶段保留可复现的关键用例。流程稳定后，将编译和快速回归纳入常规提交检查。场景、网络或存档变更追加专项测试。配置持续集成（CI）前核实运行环境、许可证、凭据管理与成本。</p>
-<h3 id="s5-5"><a href="#s5-5"><span>5.5</span>实现与独立审查</a></h3>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>合并前应能回答的问题</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>职责</td>
-<td>哪个组件拥有状态，哪些代码只能读或发出意图，谁负责重置</td>
-</tr>
-<tr>
-<td>可测试性</td>
-<td>纯规则能否脱离场景验证，随机源、时钟与输入能否复现失败</td>
-</tr>
-<tr>
-<td>生命周期</td>
-<td>事件订阅是否成对，销毁或重开能否结束旧协程、计时器与异步回调</td>
-</tr>
-<tr>
-<td>数据与资源</td>
-<td>默认值、单位、范围是否可追踪，序列化字段变更是否破坏既有场景或存档</td>
-</tr>
-<tr>
-<td>依赖</td>
-<td>新增包或公共接口是否确有必要，版本、使用范围、替代方案与恢复成本是否清楚</td>
-</tr>
-<tr>
-<td>正确性</td>
-<td>正常、拒绝、重试、穿越轮次、多个参与者同时操作时是否有明确期望</td>
-</tr>
-<tr>
-<td>审查</td>
-<td>审查对象是否为实际合并差异，发现项能否通过路径、输入和结果复现</td>
-</tr>
-</tbody></table></div>
-<p><strong>验证顺序</strong>　先查编译与控制台，再跑规则、场景及集成验证。等待编辑器重载完成后核对实际工程及场景。对可见变化，保留真实机位截图或短录制的位置。对输入和动态反馈，记录操作及结果。最终候选需要验证目标平台构建。单张截图无法证明交互或声音反馈。</p>
-<p><strong>最小报告示例</strong></p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">对象　T3 / V0.5 / 同机双进程
-输入　局 7 连续交付 A、A、B，重开后重投旧请求
-预期　累计 1、1、2，重开后忽略旧请求
-实测　两端与预期一致
-证据　T3 的 Checks 与报告定位
-缺口　第二台设备、不同网络和真人换位
-</code></pre></div>
-<p><strong>参考资料</strong>　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/running-tests/workflow-run-playmode-test-standalone">在 Player 中测试</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profiles-reference">Build Profiles</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler/profiling-applications/profiling-target-device">目标设备性能采样</a>　·　<a href="https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/edit-mode-vs-play-mode-tests.html">Unity 测试模式说明</a>　·　<a href="https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands">命令参考</a></p>
-<h3 id="s5-6"><a href="#s5-6"><span>5.6</span>把工程布局纳入第一次实现</a></h3>
-<p>目录服务于三个问题。新文件放在哪里，哪些改动需要联合验证，以及出现冲突时谁负责整合。模板预设第一方、第三方、测试与编辑器代码的边界，主 Agent 在技术准备阶段根据真实工程落实。多人、单人、2D 和 3D 都能使用这一做法。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>时间</th>
-<th>主 Agent 的交付</th>
-<th>制作人需要决定的事项</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01–02 设计</td>
-<td>保持设计资料独立于 Assets。标明是否有既有工程和必须保留的约束。</td>
-<td>核心玩法、目标设备与投入范围。没有实现许可时不建空工程。</td>
-</tr>
-<tr>
-<td>03 技术准备</td>
-<td>确认 Unity 根、版本、管线、入口、可写路径和测试命令。运行布局检查并将结果写入 Baseline。轻量流程在首次实施时完成同样的确认。</td>
-<td>需要付费、迁移、引入长期依赖或更换平台时作决定。</td>
-</tr>
-<tr>
-<td>04–05 预制作与生产</td>
-<td>为每项任务标明模块归属、可写路径和集成者。先证明复用，再将有第二个实际调用方的内容移入 Shared。</td>
-<td>验收可见结果，判断是否扩大规模。</td>
-</tr>
-<tr>
-<td>06–07 打磨与交付</td>
-<td>用干净检出复核包、资源、引用和测试数量，在目标平台验证实际构建。清理样件前核对引用与恢复点。</td>
-<td>确认已知缺陷、授权范围、上线与回退条件。</td>
-</tr>
-</tbody></table></div>
-<p><strong>工作示例</strong>　背包规则、背包专用面板和默认容量配置共同归属于 <code>Runtime/Features/Inventory/</code>。测试放 <code>Tests/EditMode/Inventory/</code>。图标首次被商店和背包共同使用时可提取到 <code>UI/Icons/</code>。只影响该模块的文件选择写进任务即可。引入共用存档格式、变更包边界或批量迁移 GUID 时才评估是否需要 D。</p>
-<p><strong>分工示例</strong>　玩法工程师只写背包规则，测试工程师只写对应测试。主 Agent 集成共享场景、共享预制体与依赖。美术可交付原稿与预览，游戏端仅接入经批准的运行文件。保留原稿的独立备份。Unity 导入和玩家机位验证完成后，才能填写接入回执。</p>
-<p><strong>维护策略</strong>　一个功能文件夹无需对应一个程序集。在存在实际编译隔离、平台依赖或测试需求时划分程序集并复核引用。不要为了对齐新模板搬迁已有工程。Unity 特殊目录与供应商的固定路径优先。参见 <a href="https://unity.com/how-to/organizing-your-project">Unity 项目组织建议</a> 及 <a href="https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata">资源元数据</a>。</p>
-<h2 id="ch06"><a href="#ch06"><span>06</span>Git 版本管理</a></h2>
-<p>以下示例使用 <code>main</code> 作为主分支，并假设 Unity 工程位于仓库内的 <code>Game/</code> 目录。命令按步骤执行，先核对实际分支、文件路径与操作权限。已采用合并请求的仓库遵循既有审核流程。</p>
-<h3 id="s6-1"><a href="#s6-1"><span>6.1</span>工作区与项目基线</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>检查范围</th>
-<th>命令</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>仓库根目录</td>
-<td><code>git rev-parse --show-toplevel</code></td>
-<td>检查外层仓库，避免误建嵌套仓库</td>
-</tr>
-<tr>
-<td>当前工作区</td>
-<td><code>git status --short --branch</code></td>
-<td>查看分支、已修改、已暂存和未跟踪文件</td>
-</tr>
-<tr>
-<td>未暂存差异</td>
-<td><code>git diff</code></td>
-<td>显示已跟踪文件的未暂存变化</td>
-</tr>
-<tr>
-<td>暂存区</td>
-<td><code>git diff --cached</code></td>
-<td>核对下一次普通提交包含的全部变更</td>
-</tr>
-<tr>
-<td>提交历史</td>
-<td><code>git log -5 --oneline --decorate</code></td>
-<td>定位基线、分支和已有标签</td>
-</tr>
-</tbody></table></div>
-<p>仅在确认需要新建独立仓库时执行 <code>git init -b main</code>。已有仓库先保留未提交内容。若暂存区包含其他人的工作，应协调处理或使用独立工作区。</p>
-<p><strong>应纳入版本控制的内容</strong>包括 Unity 根目录内的 <code>Assets/</code> 及其资源与目录的 <code>.meta</code>、<code>ProjectSettings/</code>、<code>Packages/manifest.json</code>、生成的 <code>packages-lock.json</code> 和项目使用的嵌入包。项目协作规则、脚本和文档经审核后按路径提交。</p>
-<p><strong>应排除的内容</strong>包括 <code>Library/</code>、<code>Temp/</code>、<code>Logs/</code>、<code>Obj/</code>、个人编辑器设置和构建输出。私钥、令牌、未经授权的素材及含个人信息的试玩记录不得提交。新增忽略规则不会自动移除已经跟踪的文件。</p>
-<p>模板已提供根目录忽略和文本规则。旧工程按实际目录核对差异。Unity 资源移动时保留原有 GUID，优先通过 Project 面板操作。检查可见元数据和文本序列化设置。旧工程批量重序列化应单独审查。</p>
-<h3 id="s6-2"><a href="#s6-2"><span>6.2</span>提交与合并</a></h3>
-<p><strong>建立初始版本。</strong> 以下示例适用于文件已经存在、内容已经审阅的新工程。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">git status --short --branch
+.top nav{flex-wrap:wrap}.stage a{min-width:95px}.meta{flex-wrap:wrap;gap:8px} @media(max-width:1000px){.top{gap:8px;font-size:13px}} @media(max-width:850px){.top nav{justify-content:flex-start;gap:14px}} </style></head><body class="book1" id="top"><a class="skip" href="#main">Skip to content</a><header><div class="top"><a class="brand" href="Handbook.html"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7v14M29 9l-13 7M9 6l13 7v8"/></svg>Unity × Codex</a><nav aria-label="Manuals"><a href="Handbook.html" >Handbook</a><a href="Methodology.html" aria-current="page">Methodology</a><a href="Template.html" >Template Guide</a><a href="Reference.html" >Reference</a></nav><a href="../brief/Brief.html" class="brief">Brief ↗</a><button id="print">Print</button></div></header><div class="layout"><aside><div class="side"><div class="search"><input type="search" id="query" autocomplete="off" aria-label="Search this volume" placeholder="Search this volume"><button id="clear" aria-label="Clear search" hidden>×</button></div><div class="toclabel"><b id="count" aria-live="polite">Contents</b><button id="show" aria-expanded="false">Show contents</button></div><nav id="toc" aria-label="Contents"><a href="#ch01" class="lev2"><b>01</b><span>Production principles and responsibilities</span></a><a href="#s1-1" class="lev3"><b>1.1</b><span>Assign responsibilities</span></a><a href="#s1-2" class="lev3"><b>1.2</b><span>Turn design discussions into experiments</span></a><a href="#s1-3" class="lev3"><b>1.3</b><span>Set the production rhythm</span></a><a href="#s1-4" class="lev3"><b>1.4</b><span>Track delivery status</span></a><a href="#s1-5" class="lev3"><b>1.5</b><span>Choose how much process you need</span></a><a href="#ch02" class="lev2"><b>02</b><span>Seven stages of development and acceptance</span></a><a href="#s2-1" class="lev3"><b>2.1</b><span>The seven stages at a glance</span></a><a href="#s2-2" class="lev3"><b>2.2</b><span>Concept and direction</span></a><a href="#s2-3" class="lev3"><b>2.3</b><span>Systems design</span></a><a href="#s2-4" class="lev3"><b>2.4</b><span>Technical setup</span></a><a href="#s2-5" class="lev3"><b>2.5</b><span>Pre-production</span></a><a href="#s2-6" class="lev3"><b>2.6</b><span>Production</span></a><a href="#s2-7" class="lev3"><b>2.7</b><span>Scope freeze and polish</span></a><a href="#s2-8" class="lev3"><b>2.8</b><span>Release and support</span></a><a href="#s2-9" class="lev3"><b>2.9</b><span>Layers of multiplayer verification</span></a><a href="#ch03" class="lev2"><b>03</b><span>Documentation, handoffs and decisions</span></a><a href="#s3-1" class="lev3"><b>3.1</b><span>When to create documents</span></a><a href="#s3-2" class="lev3"><b>3.2</b><span>Task handoffs</span></a><a href="#s3-3" class="lev3"><b>3.3</b><span>When to record a decision</span></a><a href="#s3-4" class="lev3"><b>3.4</b><span>Applying and revising decisions</span></a><a href="#s3-5" class="lev3"><b>3.5</b><span>When the design changes</span></a><a href="#s3-6" class="lev3"><b>3.6</b><span>Handoff quality</span></a><a href="#ch04" class="lev2"><b>04</b><span>Producer brief and reviews</span></a><a href="#s4-1" class="lev3"><b>4.1</b><span>How to read the brief</span></a><a href="#s4-2" class="lev3"><b>4.2</b><span>Acceptance and scope control</span></a><a href="#s4-3" class="lev3"><b>4.3</b><span>Reporting exceptions and running retrospectives</span></a><a href="#s4-4" class="lev3"><b>4.4</b><span>Consistent status reporting</span></a><a href="#ch05" class="lev2"><b>05</b><span>Code quality and verification</span></a><a href="#s5-1" class="lev3"><b>5.1</b><span>Classify risk</span></a><a href="#s5-2" class="lev3"><b>5.2</b><span>State ownership and double scoring</span></a><a href="#s5-3" class="lev3"><b>5.3</b><span>Acceptance cases</span></a><a href="#s5-4" class="lev3"><b>5.4</b><span>Performance and continuous integration</span></a><a href="#s5-5" class="lev3"><b>5.5</b><span>Implementation and independent review</span></a><a href="#s5-6" class="lev3"><b>5.6</b><span>Plan the project layout during the first implementation</span></a><a href="#ch06" class="lev2"><b>06</b><span>Version control with Git</span></a><a href="#s6-1" class="lev3"><b>6.1</b><span>Working tree and project baseline</span></a><a href="#s6-2" class="lev3"><b>6.2</b><span>Commit and merge</span></a><a href="#s6-3" class="lev3"><b>6.3</b><span>Parallel work and recovery</span></a><a href="#s6-4" class="lev3"><b>6.4</b><span>From template to new game</span></a><a href="#s6-5" class="lev3"><b>6.5</b><span>Licensing, privacy and distribution boundaries</span></a><a href="#ch07" class="lev2"><b>07</b><span>Specialist roles and asset management</span></a><a href="#s7-1" class="lev3"><b>7.1</b><span>Assign work</span></a><a href="#s7-2" class="lev3"><b>7.2</b><span>Reasoning effort and usage</span></a><a href="#s7-3" class="lev3"><b>7.3</b><span>Art and modeling workspaces</span></a><a href="#s7-4" class="lev3"><b>7.4</b><span>Configure and invoke roles</span></a><a href="#s7-5" class="lev3"><b>7.5</b><span>Deliveries from a separate asset project</span></a><a href="#s7-6" class="lev3"><b>7.6</b><span>Optional collaboration with Art Studio</span></a><a href="#ch08" class="lev2"><b>08</b><span>How the technical lead participates</span></a><a href="#s8-1" class="lev3"><b>8.1</b><span>Areas of involvement</span></a><a href="#s8-2" class="lev3"><b>8.2</b><span>Joint implementation example</span></a><a href="#s8-3" class="lev3"><b>8.3</b><span>Strategy experiments and evaluating the division of work</span></a><a href="#ch09" class="lev2"><b>09</b><span>Complete worked examples</span></a><a href="#s9-1" class="lev3"><b>9.1</b><span>A minimal project from the first round to internal archiving</span></a><a href="#s9-2" class="lev3"><b>9.2</b><span>Multiplayer prototypes and samples</span></a><a href="#s9-3" class="lev3"><b>9.3</b><span>Review and follow-up</span></a><a href="#s9-4" class="lev3"><b>9.4</b><span>From pre-production to delivery</span></a><a href="#s9-5" class="lev3"><b>9.5</b><span>Review prompt</span></a></nav><nav id="results" aria-label="Search results" hidden></nav></div></aside><main id="main"><div class="meta"><a lang="zh-CN" href="Methodology.zh-CN.html">简体中文</a><strong>Volume 1 / Production and acceptance</strong><span>V1.2　·　2026.12</span></div><h1>Unity Game Development Methodology</h1><div class="quick"><a href="#ch02" >Stage reviews</a><a href="#ch05" >Code quality</a><a href="#ch06" >Git</a><a href="#ch07" >Roles and modeling</a><a href="#s7-6" >Art Studio</a><a href="#ch09" >Worked examples</a></div><nav class="stage" aria-label="Jump to stage"><a href="#s2-2" ><b>01</b>Concept</a><a href="#s2-3" ><b>02</b>Systems</a><a href="#s2-4" ><b>03</b>Setup</a><a href="#s2-5" ><b>04</b>Pre-production</a><a href="#s2-6" ><b>05</b>Production</a><a href="#s2-7" ><b>06</b>Polish</a><a href="#s2-8" ><b>07</b>Release</a><a href="#s2-9" >Multiplayer</a></nav><article><p><strong>Who this is for</strong> Independent developers and small teams managing production from concept to delivery. Start with Chapters 1–4. During implementation, consult Chapters 5–8 as risks arise. Section 7.6 explains when to use Art Studio and how to manage art costs across all seven stages. Chapter 9 uses single-player and multiplayer examples to show how one delivery can inform the next investment decision.</p>
+<p><strong>Three questions guide this volume.</strong> How do you turn an idea into observable gameplay? How can you test the most consequential unknown at the lowest cost? How do you decide whether to continue, cut scope or stop? See Volume 2 for repository operations and file purposes, and Volume 3 for field constraints and troubleshooting.</p>
+<h2 id="ch01"><a href="#ch01"><span>01</span>Production principles and responsibilities</a></h2>
+<p>Build each iteration around one claim you can test. Describe the player behavior you expect, identify a counterexample that would disprove the claim and decide how much time and effort that evidence is worth. The producer's first sign-off can cover just one experiment.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Question</th><th>Actionable answer</th><th>Next deliverable</th></tr></thead><tbody>
+<tr><td>What should the player do?</td><td>Decide whether to wait for a teammate before the timer runs out</td><td>An action and outcome someone can describe</td></tr>
+<tr><td>Which unknown poses the greatest risk?</td><td>One person could perform both actions, making cooperation pointless</td><td>The smallest rule set that tests this possibility</td></tr>
+<tr><td>What is the cheapest prototype?</td><td>Two inputs, one door, one delivery and a restart option</td><td>A prototype you can test repeatedly</td></tr>
+<tr><td>What would change the plan?</td><td>After swapping roles, the same person still makes every key decision</td><td>Redistribute responsibilities and defer the second map</td></tr>
+<tr><td>When should we add content?</td><td>Human behavior supports the hypothesis and a representative sample meets quality and cost targets</td><td>A clearly bounded next batch</td></tr></tbody></table></div>
+<h3 id="s1-1"><a href="#s1-1"><span>1.1</span>Assign responsibilities</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Role</th><th>Main duties</th><th>Deliverables and authority</th></tr></thead><tbody>
+<tr><td>Producer</td><td>Set creative direction, budget, quality standards and scope</td><td>Review actual play, approve batch production and external releases</td></tr>
+<tr><td>Lead agent</td><td>Plan tasks, assign work, integrate, verify and hand off</td><td>Maintain the project index and brief, coordinate all edits to shared scenes, prefabs and project settings</td></tr>
+<tr><td>Specialist agent</td><td>Design, implement or review within an assigned scope</td><td>Return artifacts, diffs, evidence, unresolved risks and recommendations. Leave shared records to the lead</td></tr>
+<tr><td>Technical lead</td><td>Review architecture, core rules, data ownership and recovery plans</td><td>The producer can also fill this role. See Chapter 8 for the division of work</td></tr></tbody></table></div>
+<p>Name one integration lead for each delivery. Specialists can investigate in parallel or edit separate files. When several changes affect one scene, the lead agent consolidates and applies them.</p>
+<h3 id="s1-2"><a href="#s1-2"><span>1.2</span>Turn design discussions into experiments</a></h3>
+<p>Resolve one disagreement per round that could change the next step. Each side should walk through the same situation and describe the action, cost, feedback and subsequent choice. For a factual dispute, run the smallest useful test. For a question of direction, the producer sets priorities. If both options are easy to reverse in the near term, choose a default and define when to revisit it.</p>
+<p>A one-page design should explain at least the first minute of play, what failure means and why someone would try again. Prototype the assumptions that could change investment decisions first. Increase commitments only as new evidence comes in. When the core choice changes, revisit earlier experiments and approved spending.</p>
+<h3 id="s1-3"><a href="#s1-3"><span>1.3</span>Set the production rhythm</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>When</th><th>Producer</th><th>Lead agent</th></tr></thead><tbody>
+<tr><td>Start of a round</td><td>State one goal, constraints, reserved work and a stopping point</td><td>Reconstruct the current state and list what to demonstrate and what could disprove the idea</td></tr>
+<tr><td>During work</td><td>Handle exceptions affecting direction, budget or timing</td><td>Work within approved scope and preserve failure cases and recovery options</td></tr>
+<tr><td>At delivery</td><td>Reproduce the key behavior and identify what is accepted and what needs testing</td><td>Verify the final version, update the brief and handoff, and highlight changes</td></tr>
+<tr><td>Before the next round</td><td>Decide whether to continue, pivot, pause or cut scope</td><td>Update the authoritative record and prepare the next task</td></tr></tbody></table></div>
+<p>Keep one primary deliverable in progress. Prepare the next task just far enough to identify dependencies. For later work, keep playable milestones, ordering constraints and possible cuts. Avoid committing to a full feature list before the first playtest. Trigger reviews when evidence or risks change and schedule them separately.</p>
+<h3 id="s1-4"><a href="#s1-4"><span>1.4</span>Track delivery status</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Status</th><th>Basis</th><th>Where to record it</th></tr></thead><tbody>
+<tr><td>Implemented</td><td>A design revision, asset, code change or build is available for inspection</td><td>Changed paths and version in the task handoff</td></tr>
+<tr><td>Technically verified</td><td>Observed results in the specified environment match expectations</td><td>Test report, reproduction steps and untested areas</td></tr>
+<tr><td>Accepted by the producer</td><td>The producer has explicitly accepted a specific version and scope</td><td>Stage history and brief</td></tr>
+<tr><td>Next batch authorized</td><td>Work, spending limits and review points are clear</td><td>Current objective and, when needed, a formal decision</td></tr></tbody></table></div>
+<p>Record all four independently. For example, the producer may accept a local networking experiment, leave cross-machine testing open and authorize only the next connection test.</p>
+<h3 id="s1-5"><a href="#s1-5"><span>1.5</span>Choose how much process you need</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Track</th><th>When to use it</th><th>Daily practice</th></tr></thead><tbody>
+<tr><td><code>minimal</code> (default)</td><td>One core loop, one primary owner and reversible risks</td><td>Record rules and sequence in the one-page design and the technical baseline in PROJECT. Open a T for each delivery and review it once</td></tr>
+<tr><td><code>standard</code></td><td>Interdependent systems, several implementers, maintenance across versions or expensive rework</td><td>Add a systems index, architecture, near-term roadmap and polish checklist. Create dedicated pages as risks warrant</td></tr></tbody></table></div>
+<p><strong>When to switch</strong> If another developer cannot determine the correct outcome from the one-page design, or a change already affects two systems, start with a short system page. Switch <code>Track</code> if dependencies keep growing. Check existing evidence and confirmed scope first. Leave missing sign-offs unevaluated. When returning to the minimal track, preserve useful records and past failures.</p>
+<p><strong>Choose test depth separately.</strong> Even a solo developer needs rigorous duplicate-submission and recovery tests for online saves. A one-line prompt change on a standard project may need only a check of the affected screen and language. Adjust staffing, documentation and test depth independently.</p>
+<p><strong>Further reading</strong> <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository">GitHub template repositories</a> · <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template">Create a repository from a template</a> · <a href="https://unity.com/blog/unity-plugin-codex">Unity and Codex</a></p>
+<h2 id="ch02"><a href="#ch02"><span>02</span>Seven stages of development and acceptance</a></h2>
+<p>The stage tells you which question the team is tackling. Show progress through working results and evidence. The producer can limit the next experiment, request more testing or rework, change direction or stop.</p>
+<h3 id="s2-1"><a href="#s2-1"><span>2.1</span>The seven stages at a glance</a></h3>
+<div class="tab t4" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Stage</th><th>Minimum on the minimal track</th><th>Minimum on the standard track</th><th>What to review</th></tr></thead><tbody>
+<tr><td>01 Concept and direction</td><td>One-page GDD</td><td>Same</td><td>A choice with a cost</td></tr>
+<tr><td>02 Systems design</td><td>Reuse the GDD</td><td>Systems index (map)</td><td>Rules and failure cases</td></tr>
+<tr><td>03 Technical setup</td><td>Baseline in the project index</td><td>Architecture (arch)</td><td>A reproducible Unity environment</td></tr>
+<tr><td>04 Pre-production</td><td>T, playtest record or vertical slice</td><td>Playtest record or vertical slice, plus a roadmap</td><td>One round and grounds to continue</td></tr>
+<tr><td>05 Production</td><td>T</td><td>T</td><td>A playable increment and regression checks</td></tr>
+<tr><td>06 Scope freeze and polish</td><td>T or polish checklist</td><td>Polish checklist (polish)</td><td>Frozen scope and quality</td></tr>
+<tr><td>07 Release and support</td><td>Candidate record (release)</td><td>Same</td><td>A recoverable delivery</td></tr></tbody></table></div>
+<p><strong>Minimal track</strong> Once Stage 01 is settled, fold the Stage 02 rule walkthrough and Stage 03 setup into the first approved experiment and deliver a prototype in Stage 04. Preserve essential facts and untested areas when combining checks. Address unresolved blockers and paused work explicitly. Production and polish can each use a T for the main deliverable.</p>
+<p><strong>Standard track</strong> As system dependencies, shared implementation or maintenance across versions get more complex, define the systems, architecture, production sequence and polish checklist in order. Update only what has changed in valid existing records. Both tracks can use a vertical slice for the Stage 04 review, with existing playtest records linked as supporting material.</p>
+<h3 id="s2-2"><a href="#s2-2"><span>2.2</span>Concept and direction</a></h3>
+<p><strong>Deliverable</strong> A one-page game design. Check project constraints and the first player situation before starting. Consult previous material only when reuse is explicit.</p>
+<p><strong>Design discussion</strong> Identify the target player, setting and intended emotion. Walk through the first minute and offer at least two actions in the same situation, each with a cost. Describe the feedback and how it changes the next move for each action. If all you have is a theme, visual style or list of features, work through a concrete action first.</p>
+<p><strong>Freeze the first round's scope</strong> Separate what to keep, what to avoid and what to exclude this round. Make each requirement directly verifiable in a future build. Turn vague adjectives into observations. To test “tense,” for example, watch whether players take a riskier shortcut as the timer runs down.</p>
+<p><strong>Review and revision</strong> The producer should be able to describe a round, explain why someone would replay it and define the smallest experiment, stopping conditions and exclusions. Return to one player situation to resolve disagreements. You can continue comparing drafts while deferring implementation and technical commitments.</p>
+<h3 id="s2-3"><a href="#s2-3"><span>2.3</span>Systems design</a></h3>
+<p><strong>Deliverable</strong> Core rules, dependencies and the first counterexample. Check the choices, consequences, requirements and failure signals in the one-page design before starting.</p>
+<p><strong>Walk through the rules</strong> Trace a normal case, a boundary case and a failure. Identify invisible but essential systems such as resets, round identity, duplicate events and scoring order. When rules conflict, first determine whether player entitlements or outcomes are affected. If existing principles already determine the behavior, capture it with a counterexample test.</p>
+<p><strong>Experiments</strong> For questions about sequence or probability, start on paper or simulate with fixed inputs. For controls, camera or networking, run an isolated experiment in Stages 03 and 04. Set the failure threshold before seeing the results. Open <code>trial/X1</code> only for an experiment that needs independent retesting.</p>
+<p><strong>Review and revision</strong> Use the same rules to explain the normal case and the counterexample. Identify the risk to test first. Give units and examples for numerical rules. Clarify only gaps that affect outcomes. Return to 01 if the core choice fails. Isolate technical uncertainty in a single experiment.</p>
+<h3 id="s2-4"><a href="#s2-4"><span>2.4</span>Technical setup</a></h3>
+<p>Confirm module ownership, who integrates shared files and what Git should ignore. Section 5.6 lists duties by stage, and Chapter 7 of Volume 2 gives locations. Preserve the layout of an existing project wherever possible.</p>
+<p><strong>Deliverable</strong> A reproducible Unity baseline. Check core rules, the first technical risk, target devices, actual project version and package dependencies before starting.</p>
+<p><strong>Set up the project</strong> Check the existing project and device requirements, choose an available editor and rendering pipeline, and record the root, versions and dependency lock. Establish a recoverable baseline. Start and stop an empty scene, compile scripts and run a minimal assertion or equivalent manual check. Identify the entry point, how to run and exit, and how to recover.</p>
+<p><strong>Design boundaries</strong> Trace one action through the architecture. Who receives input and checks validity? Who alone can write state? When does the display refresh, and who clears old state? Record known constraints and adjustable interfaces, then revise them in light of failures after the first prototype. If the editor will not open, preserve console output and a minimal reproduction. Avoid changing the engine version, pipeline and dependencies all at once.</p>
+<p><strong>Review and revision</strong> Reproduce startup, verification and rollback in the specified environment. Support key technical boundaries with evidence and distinguish missing environments from substitute checks. Narrow the experiment if the environment or a critical risk remains unresolved. Paper prototypes are fine. Only actual Unity runs can pass a Unity runtime check.</p>
+<h3 id="s2-5"><a href="#s2-5"><span>2.5</span>Pre-production</a></h3>
+<p><strong>Deliverable</strong> A repeatable round and evidence for a decision to continue. Check the one-page design, technical baseline, latest experiment, known issues and essential player experience before starting.</p>
+<p><strong>A prototype tests the experience.</strong> Make sure players can repeatedly enter, choose, see feedback, finish and restart. Mark each requirement in the initial plan as implemented, missing, broken or untested and provide a way to reproduce it. First confirm players can operate the game, then check whether they understand the rules and finally observe whether the key trade-off actually occurs. If a graybox obscures the consequences of an action, add the necessary camera work, sound and feedback first.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Decision</th><th>Evidence</th><th>Next step</th></tr></thead><tbody>
+<tr><td>Continue</td><td>The key choice is observable and evidence supports further investment</td><td>Check whether production can repeat the result at target quality</td></tr>
+<tr><td>Pivot</td><td>A counterexample challenges a key assumption and a low-cost alternative remains</td><td>Keep what works and change one major variable</td></tr>
+<tr><td>Pause</td><td>The key choice fails and alternatives exceed scope</td><td>Save the baseline, evidence of failure and restart conditions. Stop production</td></tr>
+<tr><td>Unevaluated</td><td>An actual run, participants or key evidence are missing</td><td>State the gap and smallest useful follow-up test. Leave the experience undecided</td></tr></tbody></table></div>
+<p><strong>A vertical slice tests production.</strong> If the first release involves many levels, an art pipeline, synchronization across devices or costly rework, select a representative segment and integrate mechanics, interaction, assets, performance and recovery. Shorten the segment while maintaining target quality. Compare it with the benchmark on the same device from the same camera position. Measure one-time setup, per-item production, integration, rework, waiting and expenses separately. A small one-off game can proceed from a verified prototype. Keep unresolved slice failures visible.</p>
+<p><strong>Prepare for production</strong> Order playable milestones and identify what to cut first. Detail only the current and next tasks. Name the first card after a player-visible outcome, such as “After a delivery, every participant sees the score increase exactly once.” Break that down into input, adjudication, UI and retesting. Make each part testable and review the whole card after final integration.</p>
+<p><strong>Review and revision</strong> Reproduce a round and check each requirement. Recommend continuing, pivoting, pausing or leaving the result unevaluated. Before batch production, check benchmark quality, unit cost and the smallest valid group of human players. Separate technical faults from experience issues. Limit unverified social interactions to experiments. Repair any failed critical criteria in an existing slice first.</p>
+<h3 id="s2-6"><a href="#s2-6"><span>2.6</span>Production</a></h3>
+<p><strong>Deliverable</strong> One playable increment and regression evidence. Check approved scope, remaining allowance, samples, system specifications, the current card and open items from the previous batch before starting.</p>
+<p><strong>One complete cycle</strong> Confirm current rules and dependencies → write acceptance and failure criteria → assign owners and reserve paths → implement the smallest change → have the lead agent integrate → retest the final version → report against each criterion → let the producer accept, request revisions or cut scope.</p>
+<p><strong>Compare on the same version</strong> Use the same inputs, camera position, device and random seed where needed. Check new behavior, the existing main path and affected boundaries. Replay failure cases before adding other seeds to guard against a fix that works for only one sample. If implementation diverges from the original rule, explain the cause and impact before updating the rule or implementation as approved.</p>
+<p><strong>Individual work and scaling up</strong> Work within the scope explicitly approved for each item. Tie batch production to a Stage 04 sample and a quantity limit. Deduct each batch from the allowance. Stop expanding when the allowance runs out or assumptions change. The producer can accept this batch and defer the next one.</p>
+<p><strong>Review and revision</strong> The batch meets its acceptance criteria and existing paths still work. Before wrapping up, ensure the game is playable from start to finish, launch and restart checks pass and no known critical issues remain. If a check fails, pause new content and repair or roll back to the last playable build. Return to 02 for scope changes and 04 for benchmark changes.</p>
+<h3 id="s2-7"><a href="#s2-7"><span>2.7</span>Scope freeze and polish</a></h3>
+<p><strong>Deliverable</strong> A frozen scope list and final quality evidence. Check the requirements in the one-page design, playable build, current batch, playtest records and open defects before starting.</p>
+<p><strong>Review only scope in the first pass.</strong> Compare commitments side by side with the running build. Propose cuts first for expensive work that has yet to start and contributes little to the core loop. Describe effort saved, visible effects on players, material or data dependencies and restoration conditions. Remove features only with producer confirmation.</p>
+<p><strong>Address only quality in the second pass.</strong> Fix blockers such as crashes, corrupted progress and an impossible main path first. Then address incorrect feedback, readability, waiting, performance and accessibility. Verify first launch, a complete playthrough, restart and exit on target hardware. Check input methods, aspect ratios, text, languages and volume feedback for the intended release. Defer new gameplay ideas after the freeze to the next version.</p>
+<p><strong>Review and revision</strong> Required features are playable and critical blockers are resolved. Evidence covers launch, restart, the main path on target devices and the intended multiplayer environment. Identify remaining risks and support owners. Keep new features out of polish. Return to 02 or 04 for gameplay changes and 05 for implementation issues, then retest affected paths.</p>
+<h3 id="s2-8"><a href="#s2-8"><span>2.8</span>Release and support</a></h3>
+<p><strong>Deliverable</strong> Candidate and delivery records tied to an artifact. Check frozen scope, exact source revision, target platform, test evidence, permissions and open issues before starting.</p>
+<p><strong>Build a candidate</strong> Create a uniquely numbered package from traceable code, assets, package lock and settings. Record platform, configuration, build number, artifact location and checksum. Test fresh installation, upgrades, a full playthrough, exit and relaunch, data compatibility, target-device performance and recovery on that same package. Assign a new candidate number whenever the build contents change.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Delivery status</th><th>Required facts</th><th>Where to stop</th></tr></thead><tbody>
+<tr><td>Candidate ready for review</td><td>The commit, artifact, checks and gaps map to each other</td><td>Wait for acceptance of the specified scope</td></tr>
+<tr><td>Internal project complete</td><td>Source, dependencies, build and instructions can be recovered from the archive. Target hardware was retested and open items have owners</td><td>Stop here if the project requires only internal delivery</td></tr>
+<tr><td>External delivery authorized</td><td>The producer approved the specific version, channel, scope and timing. Platform requirements are verified</td><td>Obtain the respective permissions for upload, submission and public release</td></tr>
+<tr><td>Delivered</td><td>Actual receipt, channel visibility and a post-delivery launch record are available</td><td>Record the support contact, monitoring owner and rollback triggers</td></tr>
+<tr><td>Maintenance or archive</td><td>A recoverable version is archived and remaining issues have a plan</td><td>Open a new T for a hotfix, retest and assign a new candidate number</td></tr></tbody></table></div>
+<p><strong>Post-release incidents</strong> Preserve the affected version, impact and reproduction conditions first. Distinguish reversible client releases, irreversible data changes and online service configuration. Check available rollback permissions and compatibility before carrying out approved actions. After a fix, rerun affected paths and append the actual delivery receipt.</p>
+<p><strong>Review and revision</strong> The candidate has a verifiable artifact, compatibility results, residual risks, rollback steps and an owner. Actual delivery requires separate evidence. Return blockers to 05 for repair and repeat polish. Create and retest a new candidate when an artifact changes. Without release authorization, limit work to approved internal archiving.</p>
+<h3 id="s2-9"><a href="#s2-9"><span>2.9</span>Layers of multiplayer verification</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>What to test</th><th>Method</th><th>What the evidence can establish</th></tr></thead><tbody>
+<tr><td>Rules</td><td>Paper walkthroughs, one person controlling multiple roles, scripts or bots</td><td>Whether deadlocks, duplicate scoring or one person doing everything are possible</td></tr>
+<tr><td>Synchronization</td><td>Use multiple instances or separate devices for live networking, check input ownership for local multiplayer and simulate duplicate submissions for asynchronous play</td><td>State consistency for specific versions, devices and network conditions</td></tr>
+<tr><td>Social interaction</td><td>Assign core roles to different people, then swap roles and retest</td><td>Whether roles influence each other and waiting, cooperation or competition works as intended</td></tr>
+<tr><td>Target scale</td><td>Run a full match with the intended player count, devices and environment</td><td>Pacing, stability and resource use at full capacity</td></tr></tbody></table></div>
+<p>When too few people are available, approved reversible experiments can continue during pre-production. Keep the actual participant count, missing roles and unverified conclusions in the brief. Before expanding production from Stage 04, obtain technical evidence for the current version, a playtest record for the smallest valid group of people and explicit approval. Complete target-scale checks before Stage 06 ends. Repeat the relevant checks if a new build affects the experience.</p>
+<p><strong>A short test</strong> Allow 20 minutes for a two-player cooperative prototype. Explain the goal for two minutes, then play two six-minute rounds, swapping roles in the second. Spend the final six minutes asking each person separately when a teammate made them change their decision. Record action times, roles, actual behavior and differing explanations. Separate observation from inference.</p>
+<p><strong>Further reading</strong> <a href="https://unity.com/blog/one-page-game-design-document">Unity's one-page design method</a> · <a href="https://unity.com/blog/find-your-core-game-loop">Core game loop</a> · <a href="https://unity.com/blog/when-is-your-video-game-ready-to-publish">Release checks</a> · <a href="https://docs.unity.com/en-us/multiplayer/quickstarts/casual-co-op-quickstart">Unity cooperative prototype</a> · <a href="https://docs.unity.com/en-us/multiplayer/quickstarts/competitive-quickstart">Competitive prototype</a> · <a href="https://unity.com/blog/how-to-playtest-your-first-video-game">Unity playtesting guide</a></p>
+<h2 id="ch03"><a href="#ch03"><span>03</span>Documentation, handoffs and decisions</a></h2>
+<p>Use the producer brief to see results, decisions and personal time commitments. Use the project index to find work in progress. Give each rule, task and authorization one authoritative source and reference it elsewhere to keep documents consistent.</p>
+<h3 id="s3-1"><a href="#s3-1"><span>3.1</span>When to create documents</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Document</th><th>When to create or update it</th><th>What to avoid</th></tr></thead><tbody>
+<tr><td><code>AGENTS.md</code></td><td>Supplied at startup. Revise when standing rules or recurring mistakes change</td><td>Project progress, one-off tasks and vague requirements</td></tr>
+<tr><td><code>PROJECT.md</code></td><td>Supplied at startup. Sync at delivery, takeover, version changes and reviews</td><td>Detailed rules, raw logs and full transcripts of every reply</td></tr>
+<tr><td><code>brief/Brief.html</code></td><td>The lead agent generates it from verified records for the producer to read directly</td><td>Manual page edits, guesses about hours and hidden test gaps</td></tr>
+<tr><td><code>Docs/Design/GDD.md</code></td><td>Create once you can describe the core situation. Update the one-page design when direction changes</td><td>Feature wish lists, exhaustive lore, architecture and technical logs</td></tr>
+<tr><td><code>Docs/Handoffs/T&lt;number&gt;.md</code></td><td>Create before starting independently resumable work. Use it through retesting and handoff</td><td>Opening a new task for each message or copying entire old requirements</td></tr>
+<tr><td><code>Docs/Decisions/D&lt;number&gt;.md</code></td><td>Create for significant trade-offs across tasks, costly reversals or specific approvals that need an audit trail</td><td>Routine questions, deductions from existing rules and unbounded approval</td></tr></tbody></table></div>
+<p>Choose system, architecture, roadmap, playtest, slice, polish and candidate records according to Chapter 2. <a href="Reference.html">Volume 3, Chapter 3</a> covers each type's path, audience, required content, exclusions, update triggers and examples. Create specialist materials only when actual work calls for them.</p>
+<h3 id="s3-2"><a href="#s3-2"><span>3.2</span>Task handoffs</a></h3>
+<p>Assign one T number to a piece of work that can be paused, resumed and accepted independently. <code>Docs/Handoffs/T3.md</code> is the handoff record for task T3. Keep the same number for follow-up questions, failed attempts, retests and changes of owner.</p>
+<ol><li><strong>Recover the current state.</strong> Check <code>PROJECT.md</code> for records being edited, unfinished work, recent tasks and pending decisions. Check the branch, commit, staging area, unstaged changes and untracked files. Without Git, use a dated snapshot of paths.</li>
+<li><strong>Define scope.</strong> Record the goal, owner, writable paths, files reserved for the developer, current version and completion criteria. Assign distinct numbers to parallel workspaces in advance.</li>
+<li><strong>Save progress.</strong> Add a checkpoint when an experiment yields a result, an approach fails, work stalls, a high-risk operation is imminent or ownership changes. Preserve the last successful step and the reason for failure.</li>
+<li><strong>Integrate and verify.</strong> The lead agent inspects the actual diff and lists expectations, observations, untested areas and evidence paths separately. Subagents submit only their changes and findings for this task.</li>
+<li><strong>Close the round.</strong> Record uncommitted work, the first actionable next step and how to recover. Sync the brief. Remove completed tasks from <code>Active</code> and keep their original files.</li></ol>
+<h3 id="s3-3"><a href="#s3-3"><span>3.3</span>When to record a decision</a></h3>
+<p>Use a D number for formal decisions involving major trade-offs across later tasks, expensive reversals or authorizations whose scope must remain traceable. Check current rules and subsequent revisions before using this table.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Issue</th><th>Where to save it</th><th>How to handle it</th></tr></thead><tbody>
+<tr><td>Boundary behavior implied by existing rules</td><td>Acceptance case or automated test</td><td>Add a counterexample and cite the basis</td></tr>
+<tr><td>Local gameplay clarification</td><td>GDD or system section</td><td>Update the current rule and keep a short explanation if needed</td></tr>
+<tr><td>Temporary parameter or experience awaiting observation</td><td>Playtest plan</td><td>State the trial value, observation metric and review conditions</td></tr>
+<tr><td>Reversible implementation choice</td><td>T record or commit message</td><td>Explain the impact and how to undo it</td></tr>
+<tr><td>Core trade-off or specific authorization</td><td>Formal record such as <code>Docs/Decisions/D01.md</code></td><td>Record alternatives, rationale, evidence, impact, decision maker and conditions for reconsideration</td></tr></tbody></table></div>
+<p><strong>Grouping decisions</strong> Combine details that share a rationale and must be reversed together. Keep separate evidence for options that can be accepted or rejected independently. Record routine acceptance in stage history. Reserve <code>proposed</code> for formal proposals that actually need a producer decision now.</p>
+<p><strong>Example</strong> If each item can score only once per round, resending after a disconnect is a test case. If the item can respawn, first check the identity rules to see whether it can score again. Ask the producer to set a principle if the rules leave this open and the choice could change the winner.</p>
+<h3 id="s3-4"><a href="#s3-4"><span>3.4</span>Applying and revising decisions</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Status</th><th>Meaning</th><th>Lead agent action</th></tr></thead><tbody>
+<tr><td><code>proposed</code></td><td>Awaiting a decision</td><td>Add the recommendation, alternatives, cost of delay and latest decision point to the brief's action list</td></tr>
+<tr><td><code>accepted</code></td><td>Explicitly approved</td><td>Update the same ID with the decision maker, version, date and rationale. Sync related rules and tests</td></tr>
+<tr><td><code>rejected</code></td><td>Explicitly declined</td><td>Preserve the original proposal, grounds for rejection and impact on later work</td></tr>
+<tr><td><code>superseded</code></td><td>Fully replaced</td><td>Reference the original ID in the new decision's <code>Supersedes</code> field. Update the old status once the new decision takes effect</td></tr></tbody></table></div>
+<p>Questions, silence and passing tests never establish approval. For a partial amendment, cross-reference both records in <code>Timeline</code> and state what remains valid. Use <code>scale</code> to expand production and <code>revoke</code> to withdraw authorization. Record the applicable build and the scope explicitly confirmed by the producer. Use <code>release</code> to specify the channel, recipient and action for external operations.</p>
+<p><strong>Legacy records</strong> Keep the original IDs of responses, requirements, acceptance cases and project decisions. Reference legacy master tables by path, section and original ID in <code>Sources</code> and the handoff body. Use only D IDs with their own record files in <code>Decisions</code> and <code>Supersedes</code>. Enter <code>-</code> when no file applies. Old questionnaires can stay in their original form.</p>
+<h3 id="s3-5"><a href="#s3-5"><span>3.5</span>When the design changes</a></h3>
+<ol><li><strong>Locate the current rule.</strong> Give one example each of the old and new behavior. Identify whether the change affects player experience, hard-to-reverse investments or external commitments.</li>
+<li><strong>Trace the impact.</strong> Follow the rule through state owners, data, interfaces, assets, test cases, builds and approved scope. Use one T to distinguish affected areas, unchanged areas and items needing review.</li>
+<li><strong>Update the authoritative source.</strong> Change the rule first, then the implementation and tests. Preserve the original conditions and results of completed experiments. Explain why any evidence is invalid and keep failure samples.</li>
+<li><strong>Rebuild the evidence.</strong> Assign a new build number and retest affected paths. When needed, append <code>reopen</code> to stage history, withdraw invalid approvals to scale, update the brief and explain the impact on existing work.</li></ol>
+<p><strong>Example</strong> Allowing a battery to respawn in the same round might conflict with deduplication by item ID. First decide whether the new instance can score. If it counts as a new item, update the identity definition, synchronization messages and resend tests. If it remains the same item, keep the rule and add a respawn counterexample. Create a formal decision only if the identity principle affects multiple systems or carries a significant cost.</p>
+<h3 id="s3-6"><a href="#s3-6"><span>3.6</span>Handoff quality</a></h3>
+<p>A new session should be able to answer five questions without reading the entire history. What can the current version do? Who has reserved which paths? What did the last failure rule out? Which results still lack evidence? How can the next step be reproduced, and where should it stop? Fill gaps in the original records first.</p>
+<p><strong>Reading order</strong> Applicable instructions → project index → current T or relevant material → related rules and active D records → location of the latest evidence. Trace older originals only if conclusions conflict. Keep pointers to raw models, long logs, historical screenshots and closed tasks, opening them as needed.</p>
+<h2 id="ch04"><a href="#ch04"><span>04</span>Producer brief and reviews</a></h2>
+<p><code>brief/Brief.html</code> is the most recent successfully generated project snapshot. The lead agent maintains the summary and evidence. The producer uses them to plan playtests, reviews and decisions. Manage calendars and staffing separately.</p>
+<h3 id="s4-1"><a href="#s4-1"><span>4.1</span>How to read the brief</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Order</th><th>Check</th><th>Review action</th></tr></thead><tbody>
+<tr><td>1</td><td>Update date, design revision or build number</td><td>Confirm the report matches the item under review</td></tr>
+<tr><td>2</td><td>Changes this round, launch point and reproduction steps</td><td>Try the main change first, then inspect technical details</td></tr>
+<tr><td>3</td><td>Pending decisions, blockers and items awaiting acceptance</td><td>Review alternatives, impact, recommendation and decision deadline</td></tr>
+<tr><td>4</td><td>Evidence and gaps by area</td><td>Distinguish completed work, environmental limits and untested areas</td></tr>
+<tr><td>5</td><td>Producer time and next steps</td><td>Estimate immediate work, work requiring others to attend and external waits separately</td></tr></tbody></table></div>
+<p>For example, allow five minutes for a decision and 15–25 minutes for a two-player test and debrief. The producer's total commitment is 20–30 minutes. List recruitment delays and agent execution time separately.</p>
+<h3 id="s4-2"><a href="#s4-2"><span>4.2</span>Acceptance and scope control</a></h3>
+<p>Stage indicators in the brief reflect explicit sign-off records. Click a stage to see expected deliverables and expand an area to inspect evidence and gaps. Copying a reply creates a draft only. Once the producer submits a decision, the lead agent updates the records and regenerates the brief.</p>
+<p><strong>Example of partial acceptance</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Review target    V0.5, task T3
+Accepted         Both local clients agree on scores. Restarting invalidates old requests.
+Untested         Cross-machine connections and cooperation between human players
+Authorized next  Verify launch and exit on a second device only. Review after reporting results.</code></pre></div>
+<p>If technical checks pass but the core experience still needs judgment, keep the area marked “Awaiting acceptance.” Mark the stage as passed only when all acceptance criteria are met. When returning to a previous stage, keep old evidence and flag invalidated conclusions for review.</p>
+<h3 id="s4-3"><a href="#s4-3"><span>4.3</span>Reporting exceptions and running retrospectives</a></h3>
+<p>Report major risks to core gameplay, privacy, saves, costs, delivery scope or public release as soon as you discover them. Describe the impact, steps already taken, pending questions and independent work that can continue.</p>
+<p>At the end of an iteration, the lead agent summarizes actual results, supporting evidence, untested areas, pending decisions and next steps. If the same mistake recurs, prioritize adding one actionable check or repeatable acceptance case.</p>
+<h3 id="s4-4"><a href="#s4-4"><span>4.4</span>Consistent status reporting</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Status</th><th>What it means for the producer</th></tr></thead><tbody>
+<tr><td>Failed</td><td>A required condition has failed. Start with reproduction, impact and recovery</td></tr>
+<tr><td>Unevaluated</td><td>Key evidence is missing, stale or awaiting owner review. Decide whether to allow a limited experiment</td></tr>
+<tr><td>Reservations</td><td>A known risk or blocker needs attention. Preserve the impact and review conditions</td></tr>
+<tr><td>Ready for review</td><td>The owner submitted current evidence and acceptance review can begin</td></tr>
+<tr><td>Acceptance recorded</td><td>Confirmation exists for a specific scope. Check untested items and the limits of the next step</td></tr></tbody></table></div>
+<p>The brief separates the latest increment, past acceptance, current evidence and pending decisions. Failure takes priority over unevaluated status, which takes priority over reservations. Earlier sign-off never automatically approves a new version. Plan the producer's time using task-specific ranges and avoid converting stage numbers into a percentage complete.</p>
+<p><strong>Further reading</strong> <a href="https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex">OpenAI development workflow tutorial</a></p>
+<h2 id="ch05"><a href="#ch05"><span>05</span>Code quality and verification</a></h2>
+<p>Let the potential consequences of a change determine the scope of verification. Define expected behavior and failure conditions before choosing test levels for acceptance. Report passes, failures, skips, zero tests discovered and missing reports separately.</p>
+<h3 id="s5-1"><a href="#s5-1"><span>5.1</span>Classify risk</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Change</th><th>Basic checks</th><th>Additional checks</th></tr></thead><tbody>
+<tr><td>Text, layout or local parameter</td><td>Review the diff and in-game result</td><td>Relevant resolutions, languages and input methods</td></tr>
+<tr><td>Gameplay rule</td><td>Normal cases, boundaries, counterexamples and repeated input</td><td>Add Play Mode tests for clocks, events or lifecycle changes</td></tr>
+<tr><td>Scene, prefab or interaction</td><td>Compilation, console, component references, exit and re-entry</td><td>Check listener and state cleanup after switching roles or restarting</td></tr>
+<tr><td>Networking, saves or shared state</td><td>Independent review, exceptional paths, compatibility and recovery plan</td><td>Compare readings across clients, test real networks, upgrade and restore copies of saves</td></tr>
+<tr><td>Release candidate</td><td>Build from a known commit and run a full playthrough on target hardware</td><td>Clean installation, critical performance metrics, rollback and residual risks</td></tr></tbody></table></div>
+<h3 id="s5-2"><a href="#s5-2"><span>5.2</span>State ownership and double scoring</a></h3>
+<p>Consider task T3 in the fictional cooperative game <em>Battery Couriers</em>. Two players deliver the same battery to the destination. The system must award points for that battery only once in the round.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>The interaction layer submits a request (round ID, item ID, actor)
+  → The authority checks the current round, actor permissions and item state
+  → The first valid delivery updates the score
+  → Each client reads the result and updates the UI and sound effects</code></pre></div>
+<p>Start debugging by comparing the authoritative total, client state and display events. If the total is correct but the sound plays twice, inspect subscriptions and event dispatch. If the total already increased twice, changing the UI animation cannot fix scoring.</p>
+<h3 id="s5-3"><a href="#s5-3"><span>5.3</span>Acceptance cases</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Level</th><th>Inputs and conditions</th><th>Expected outcome</th></tr></thead><tbody>
+<tr><td>Edit Mode</td><td>Deliver A, A, B in sequence in round 7</td><td>Running totals of 1, 1, 2</td></tr>
+<tr><td>Edit Mode</td><td>In round 8, receive A from round 7 before A from the current round</td><td>Running totals of 0, 1</td></tr>
+<tr><td>Edit Mode</td><td>An unauthorized player delivers A, then an authorized player delivers A</td><td>Reject the first attempt and award points for the second</td></tr>
+<tr><td>Play Mode</td><td>Enter and leave the trigger repeatedly, reload the scene and deliver again</td><td>Each valid delivery fires once. Old listeners stay inactive</td></tr>
+<tr><td>Multiple processes</td><td>Both clients deliver A simultaneously. Reverse request order and simulate latency</td><td>The authority and both clients all finish with a score of 1</td></tr></tbody></table></div>
+<p>Use Unity Test Runner or existing project commands to save case names, version, execution environment and results. Provide manual reproduction steps where automation is unavailable. Report test script compilation errors separately from failed behavior assertions.</p>
+<h3 id="s5-4"><a href="#s5-4"><span>5.4</span>Performance and continuous integration</a></h3>
+<p>Set performance budgets for the target device, representative scene and load. A full frame takes about 16.7 ms at 60 FPS and 33.3 ms at 30 FPS. Hold the device, build, play route and sampling duration constant. Compare typical and slow frame times, peak memory, load times and network metrics.</p>
+<p>Keep reproducible critical cases during prototyping. Once the workflow stabilizes, include compilation and quick regression tests in routine commit checks. Add dedicated tests for changes to scenes, networking or saves. Verify the environment, licenses, credential management and costs before configuring continuous integration (CI).</p>
+<h3 id="s5-5"><a href="#s5-5"><span>5.5</span>Implementation and independent review</a></h3>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Area</th><th>Questions to answer before merging</th></tr></thead><tbody>
+<tr><td>Responsibilities</td><td>Which component owns the state? Which code can only read it or express intent? Who resets it?</td></tr>
+<tr><td>Testability</td><td>Can pure rules be verified outside the scene? Can random sources, clocks and inputs reproduce a failure?</td></tr>
+<tr><td>Lifecycle</td><td>Are subscriptions paired with unsubscriptions? Can destruction or restart end old coroutines, timers and asynchronous callbacks?</td></tr>
+<tr><td>Data and assets</td><td>Can you trace defaults, units and ranges? Will serialized field changes break existing scenes or saves?</td></tr>
+<tr><td>Dependencies</td><td>Is a new package or public interface necessary? Are its version, scope, alternatives and recovery costs clear?</td></tr>
+<tr><td>Correctness</td><td>Are expectations explicit for normal use, rejection, retries, requests crossing rounds and simultaneous actions by several participants?</td></tr>
+<tr><td>Review</td><td>Did the reviewer inspect the actual merge diff? Can others reproduce findings from the paths, inputs and outcomes?</td></tr></tbody></table></div>
+<p><strong>Verification order</strong> Start with compilation and the console, then run rule, scene and integration checks. Wait for the editor to finish reloading before checking the actual project and scene. For visible changes, record where to find a screenshot or short recording from the player's camera. For input and dynamic feedback, record the actions and results. Verify the final candidate as a target-platform build. A screenshot alone cannot establish interaction or audio feedback.</p>
+<p><strong>Minimal report example</strong></p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Target      T3 / V0.5 / two processes on one machine
+Input       Deliver A, A, B in round 7, then resend an old request after restart
+Expected    Totals of 1, 1, 2. Ignore the old request after restart
+Observed    Both clients matched expectations
+Evidence    T3 Checks and the report location
+Gaps        Second device, different networks and human players swapping roles</code></pre></div>
+<p><strong>Further reading</strong> <a href="https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/running-tests/workflow-run-playmode-test-standalone">Testing in a Player</a> · <a href="https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profiles-reference">Build Profiles</a> · <a href="https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler/profiling-applications/profiling-target-device">Profiling a target device</a> · <a href="https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/edit-mode-vs-play-mode-tests.html">Unity test modes</a> · <a href="https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands">Command reference</a></p>
+<h3 id="s5-6"><a href="#s5-6"><span>5.6</span>Plan the project layout during the first implementation</a></h3>
+<p>A directory structure should answer three questions. Where do new files go? Which changes need testing together? Who integrates conflicting changes? The template separates first-party, third-party, test and editor code. The lead agent applies those boundaries to the actual project during technical setup. This works for multiplayer and single-player games in 2D or 3D.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>When</th><th>Lead agent deliverable</th><th>Producer decisions</th></tr></thead><tbody>
+<tr><td>01–02 Design</td><td>Keep design materials outside Assets. Identify any existing project and constraints to preserve.</td><td>Decide core gameplay, target devices and investment scope. Wait for implementation approval before creating an empty project.</td></tr>
+<tr><td>03 Technical setup</td><td>Confirm the Unity root, version, pipeline, entry point, writable paths and test commands. Run the layout check and record results in Baseline. On the minimal track, confirm the same details during first implementation.</td><td>Decide on costs, migration, long-term dependencies or platform changes.</td></tr>
+<tr><td>04–05 Pre-production and production</td><td>Identify the module owner, writable paths and integrator for each task. Move content to Shared once a second real caller demonstrates reuse.</td><td>Review visible outcomes and decide whether to expand.</td></tr>
+<tr><td>06–07 Polish and delivery</td><td>Check packages, assets, references and test counts in a clean checkout. Verify the actual build on the target platform. Check references and recovery points before removing samples.</td><td>Confirm known defects, authorized scope, launch and rollback conditions.</td></tr></tbody></table></div>
+<p><strong>Example</strong> Keep inventory rules, the inventory panel and default capacity settings together in <code>Runtime/Features/Inventory/</code>. Put tests in <code>Tests/EditMode/Inventory/</code>. Move an icon to <code>UI/Icons/</code> when both the store and inventory use it. The task record is enough for file choices local to a module. Consider a D record when introducing a shared save format, changing package boundaries or migrating GUIDs in bulk.</p>
+<p><strong>Division of work</strong> The gameplay engineer writes only the inventory rules and the test engineer writes only the corresponding tests. The lead agent integrates shared scenes, prefabs and dependencies. Artists can deliver source files and previews, while the game imports only approved runtime files. Back up the originals separately. Complete the integration receipt only after Unity import and verification from the player's camera.</p>
+<p><strong>Maintenance</strong> Several feature folders can share one assembly. Split assemblies for actual compilation isolation, platform dependencies or testing needs and check references afterward. Avoid moving an existing project just to match a new template. Unity special folders and fixed vendor paths take priority. See <a href="https://unity.com/how-to/organizing-your-project">Unity project organization</a> and <a href="https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata">asset metadata</a>.</p>
+<h2 id="ch06"><a href="#ch06"><span>06</span>Version control with Git</a></h2>
+<p>These examples use <code>main</code> as the primary branch and assume the Unity project is under <code>Game/</code> in the repository. Work through the commands in order after confirming the actual branch, paths and permissions. Follow the existing review process in repositories that use pull requests.</p>
+<h3 id="s6-1"><a href="#s6-1"><span>6.1</span>Working tree and project baseline</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Check</th><th>Command</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Repository root</td><td><code>git rev-parse --show-toplevel</code></td><td>Detect an enclosing repository and avoid accidental nesting</td></tr>
+<tr><td>Current working tree</td><td><code>git status --short --branch</code></td><td>Inspect the branch and modified, staged and untracked files</td></tr>
+<tr><td>Unstaged diff</td><td><code>git diff</code></td><td>Show unstaged changes in tracked files</td></tr>
+<tr><td>Staging area</td><td><code>git diff --cached</code></td><td>Check everything included in the next ordinary commit</td></tr>
+<tr><td>Commit history</td><td><code>git log -5 --oneline --decorate</code></td><td>Locate the baseline, branches and existing tags</td></tr></tbody></table></div>
+<p>Run <code>git init -b main</code> only after confirming that a new independent repository is needed. Preserve uncommitted work in existing repositories first. If someone else's work is staged, coordinate with them or use a separate working tree.</p>
+<p><strong>Track in version control</strong> Include <code>Assets/</code> under the Unity root and the <code>.meta</code> files for its assets and folders, <code>ProjectSettings/</code>, <code>Packages/manifest.json</code>, the generated <code>packages-lock.json</code> and any embedded packages the project uses. Review collaboration rules, scripts and documents, then commit them by path.</p>
+<p><strong>Exclude from version control</strong> Ignore <code>Library/</code>, <code>Temp/</code>, <code>Logs/</code>, <code>Obj/</code>, personal editor settings and build output. Never commit private keys, tokens, unauthorized assets or playtest records containing personal information. Adding an ignore rule leaves already tracked files under version control.</p>
+<p>The template supplies root-level ignore and text rules. Check differences against the actual directories of older projects. Preserve existing GUIDs when moving Unity assets, preferably through the Project window. Check visible metadata and text serialization settings. Review bulk reserialization of an older project separately.</p>
+<h3 id="s6-2"><a href="#s6-2"><span>6.2</span>Commit and merge</a></h3>
+<p><strong>Create the initial version.</strong> This example assumes a new project with existing files whose contents have been reviewed.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git status --short --branch
 git add -- .gitignore .gitattributes Game/Assets Game/Packages Game/ProjectSettings AGENTS.md PROJECT.md
 git diff --cached --stat
 git diff --cached --check
 git diff --cached
-git commit -m &quot;chore: record project baseline&quot;
-</code></pre></div>
-<p><strong>建立任务分支。</strong> 工作区与暂存区应符合预期。切换分支前保存编辑器中的工作。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">git status --short --branch
+git commit -m &quot;chore: record project baseline&quot;</code></pre></div>
+<p><strong>Create a task branch.</strong> Check that the working tree and staging area are as expected. Save your work in the editor before switching branches.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git status --short --branch
 git diff --cached
 git switch main
-git switch -c fix/t3-single-score
-</code></pre></div>
-<p><strong>提交实现。</strong> 先复现任务 T3 的计分缺陷，再完成修改并执行第 5.3 节的用例。示例中 <code>Delivery.cs</code> 已存在，测试脚本及其元数据为新增文件。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">git status --short
+git switch -c fix/t3-single-score</code></pre></div>
+<p><strong>Commit the implementation.</strong> Reproduce the T3 scoring defect, make the change and run the cases in Section 5.3. Here, <code>Delivery.cs</code> already exists. The test script and its metadata are new.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git status --short
 git diff
 git add -- Game/Assets/_Project/Runtime/Features/Delivery/Delivery.cs Game/Assets/_Project/Tests/EditMode/Delivery/DeliveryTests.cs Game/Assets/_Project/Tests/EditMode/Delivery/DeliveryTests.cs.meta
 git diff --cached --stat
 git diff --cached --check
 git diff --cached
-git commit -m &quot;fix: count a delivery once per round (T3)&quot;
-</code></pre></div>
-<p><code>git diff --cached --check</code> 可帮助发现空白错误和冲突标记。还应单独检查是否意外修改了主场景、包锁文件或项目设置。普通文本的局部修改可用 <code>git add -p</code> 审阅。Unity 序列化资源应保持引用完整。</p>
-<p><strong>合并与复测。</strong> 在允许本地快进合并的仓库中执行以下步骤。快进失败时，保留双方提交，按仓库约定解决分歧后重新验证。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">git log --oneline main..HEAD
+git commit -m &quot;fix: count a delivery once per round (T3)&quot;</code></pre></div>
+<p><code>git diff --cached --check</code> helps detect whitespace errors and conflict markers. Check separately for accidental changes to the main scene, package lock or project settings. Review individual changes in plain text with <code>git add -p</code>. Keep references intact in serialized Unity assets.</p>
+<p><strong>Merge and retest.</strong> Use these steps in a repository that permits local fast-forward merges. If a fast-forward fails, preserve both sets of commits, resolve the divergence according to repository conventions and verify again.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git log --oneline main..HEAD
 git diff --stat main...HEAD
 git switch main
 git merge --ff-only fix/t3-single-score
-git status --short --branch
-</code></pre></div>
-<p><strong>标记可复现版本。</strong> 在 Unity 中复核入口场景、引用和目标用例，确认最终提交后再创建标签。已有同名标签时使用新名称。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-bash">git tag -a playtest-05 -m &quot;T3 double delivery verified&quot;
-git log -1 --oneline --decorate
-</code></pre></div>
-<p>标签标识源码快照。构建产物还需记录平台、配置、构建号及存放位置。同步远端前核对访问范围、素材分发权和推送授权。使用合并请求时，摘要应包含修改目的、关键差异、实测范围和回退方法。</p>
-<h3 id="s6-3"><a href="#s6-3"><span>6.3</span>并行工作与恢复</a></h3>
-<p>只读审查应固定到一个提交或稳定差异。独立实现可用 <code>git worktree add -b art/b01 ../Relay-art main</code> 建立工作区。新目录从指定提交检出，不包含当前未提交修改。Unity 会为该目录生成独立缓存，需预留磁盘空间与导入时间。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>情况</th>
-<th>处理方式</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>文件误暂存</td>
-<td>已有 HEAD 时执行 <code>git restore --staged -- 路径</code>，核对工作区内容是否保留</td>
-</tr>
-<tr>
-<td>临时检查旧版</td>
-<td>在未占用的路径使用 <code>git worktree add --detach ../Relay-check playtest-05</code>，保持原工作区不变</td>
-</tr>
-<tr>
-<td>共享分支出现错误提交</td>
-<td>在干净分支上核实目标，用 <code>git revert 提交号</code> 生成反向提交并复测。合并提交需另行确认主线</td>
-</tr>
-<tr>
-<td>场景或 Prefab 冲突</td>
-<td>由指定负责人核对双方修改，必要时使用 UnityYAMLMerge，再打开场景检查组件与引用</td>
-</tr>
-<tr>
-<td>模型或贴图冲突</td>
-<td>保留双方文件，交资产负责人处理。后续采用单一写入者</td>
-</tr>
-<tr>
-<td>大型二进制资源增长</td>
-<td>核实远端和 CI 对 Git LFS 的支持及配额，再按路径配置，已有历史迁移另行评估</td>
-</tr>
-</tbody></table></div>
-<p>GitHub 模板不得包含使用 Git LFS 存储的文件。在独立游戏仓库启用 LFS 前，应先决定源文件存放位置。模板默认忽略根目录 <code>ArtSource/</code>，如需跟踪该目录，应先调整对应的忽略规则并核实来源。已启用 Git LFS 的游戏项目可用 <code>git lfs track &quot;ArtSource/**/*.psd&quot;</code> 设定源稿范围，审阅并提交 <code>.gitattributes</code>，再通过 <code>git lfs ls-files</code> 核对实际跟踪结果。</p>
-<h3 id="s6-4"><a href="#s6-4"><span>6.4</span>从模板到新游戏</a></h3>
-<p>每个新仓库从模板得到一份起始快照。日后模板改动不会自动进入已生成的游戏。升级时单独比较项目指令、技能、角色配置与工具，在副本中运行检查。保留游戏自己的 PROJECT、Docs、简报与实际工程。</p>
-<p>同一个功能尽量保持行为、测试和相关规则在可追踪的提交中。大型二进制导入与大规模格式化独立审查。交接若引用提交号，应在代码提交后再记录明确基线，避免文档引用尚未产生的自身提交。合并后用最终差异复测，不直接沿用子工作区的成功结论。</p>
-<p><strong>参考资料</strong>　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/versioncontrolintegration">Unity 版本控制</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager">编辑器序列化设置</a>　·　<a href="https://github.com/github/gitignore/blob/main/Unity.gitignore">GitHub 的 Unity 忽略模板</a>　·　<a href="https://git-scm.com/docs/gitignore">Git 忽略规则说明</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/import-assets/asset-metadata">Unity 元数据</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/dependencies-lp/upm-conflicts-auto">包锁文件</a>　·　<a href="https://git-scm.com/docs/git-diff">Git diff</a>　·　<a href="https://git-scm.com/docs/git-restore">restore</a>　·　<a href="https://git-scm.com/docs/git-merge">merge</a>　·　<a href="https://git-scm.com/docs/git-revert">revert</a>　·　<a href="https://git-scm.com/docs/git-worktree">worktree</a>　·　<a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/smart-merge">Unity 智能合并</a>　·　<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage">配置 Git LFS</a></p>
-<h3 id="s6-5"><a href="#s6-5"><span>6.5</span>许可、隐私和发行边界</a></h3>
-<p>把模板和每款新游戏视作独立的发行对象。模板的 MIT 声明随适用文件保留。新增游戏内容的授权由权利人决定。原型可以保持私有。若另行开放游戏仓库，在首页说明哪些内容采用何种许可，先检查提交身份、历史版本、Release、示例和构建产物。</p>
-<p>对每项外来依赖保留来源、版本、适用范围与证明编号。合同、发票、试玩身份及工具凭据存放在受控位置。制作人简报只保留影响判断的风险和下一项决定。对外版本从审查过的文件清单构建，工作室的运行看板和生产库不得混入。参考 <a href="https://opensource.org/license/mit">MIT 原文</a> 和 <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository">GitHub 许可说明</a>。</p>
-<h2 id="ch07"><a href="#ch07"><span>07</span>专业分工与资源管理</a></h2>
-<p>主 Agent 负责一项完整交付。只有在专业判断、独立审查或并行处理能减少等待或返工时，才调用子 Agent。启动包内的 <code>Team.md</code> 列出 19 个预设岗位，具体配置位于 <code>.codex/agents/</code>。</p>
-<h3 id="s7-1"><a href="#s7-1"><span>7.1</span>任务分派</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>工作内容</th>
-<th>适用岗位</th>
-<th>预期返回</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>玩法取舍与试玩</td>
-<td><code>game_designer</code>、<code>playtest_lead</code></td>
-<td>行为假设、反例和最小观察方案</td>
-</tr>
-<tr>
-<td>系统耦合与网络</td>
-<td><code>architect</code>、<code>netcode_engineer</code></td>
-<td>写入权限、状态转换、失败恢复和成本</td>
-</tr>
-<tr>
-<td>实现与集成</td>
-<td><code>gameplay_engineer</code>、<code>ui_engineer</code></td>
-<td>指定目录内的补丁、验证结果和接入要求</td>
-</tr>
-<tr>
-<td>美术样件</td>
-<td><code>art_director</code>、<code>model_artist</code>、<code>technical_artist</code></td>
-<td>目标机位对照、候选资源、导入参数与性能影响</td>
-</tr>
-<tr>
-<td>测试与审查</td>
-<td><code>test_runner</code>、<code>slice_reviewer</code></td>
-<td>失败步骤、风险位置、证据及复测要求</td>
-</tr>
-</tbody></table></div>
-<p>委派说明应包含任务编号、可写范围、只读依赖、验收方式和停止条件。调查任务默认只读。专业 Agent 将结果交回主 Agent 统一核验。</p>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">任务 T3　定位重复计分的来源
-范围　只读检查交付入口、计分写入点和重开逻辑
-限制　不启动编辑器，不修改文件
-交付　调用路径、最小复现步骤、尚待运行验证的假设
-</code></pre></div>
-<h3 id="s7-2"><a href="#s7-2"><span>7.2</span>推理强度与用量</a></h3>
-<p>以下分配用于估算任务需求。主会话保留客户端选择，复杂取舍可使用 Ultra。预设岗位采用各自配置的模型和推理强度，普通子 Agent 的项目默认值为 Medium。配置允许每个会话最多并发三个子线程。具体可用性取决于客户端、项目配置和账户权限。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>需要深入判断的工作</th>
-<th>可按既定标准复查的工作</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01 概念</td>
-<td>High，核心选择与反例</td>
-<td>Light，提炼已确认条目</td>
-</tr>
-<tr>
-<td>02 系统</td>
-<td>High，取舍、极端值与规则冲突</td>
-<td>Medium，执行已定义推演</td>
-</tr>
-<tr>
-<td>03 技术</td>
-<td>Extra High，跨系统架构、兼容或迁移</td>
-<td>Medium，追踪调用与核对依赖</td>
-</tr>
-<tr>
-<td>04 预制作</td>
-<td>High，试玩因果、机制失效与样件偏差</td>
-<td>Medium，按明确规格试制</td>
-</tr>
-<tr>
-<td>05 生产</td>
-<td>High，跨系统审查与疑难回归</td>
-<td>Medium，边界明确的实现</td>
-</tr>
-<tr>
-<td>06 打磨</td>
-<td>High，删减、性能归因和优先级</td>
-<td>Light，执行确定的检查与汇总结果</td>
-</tr>
-<tr>
-<td>07 发布</td>
-<td>High，发布风险与恢复取舍</td>
-<td>Medium，构建证据审查</td>
-</tr>
-</tbody></table></div>
-<p>岗位配置优先于临时请求。更改预设后应在新会话中核对实际加载结果。降低推理强度前应准备相同的验收用例，对比缺陷、返工次数和用量。不能预先保证各档位结果等同。</p>
-<p>为控制上下文长度，交接时提供当前任务、适用规则、最近一次失败证据和相关路径。原始网格、全部截图与历史日志留在工作区。连续两次尝试无改善时，先补充能够区分不同原因的观察，再安排下一次修改。</p>
-<h3 id="s7-3"><a href="#s7-3"><span>7.3</span>美术与建模工作区</a></h3>
-<p>源文件较大、迭代频繁或计划跨项目复用时，可建立独立素材工作区。游戏工程保留验收规范和已采用版本的来源记录。</p>
-<ol>
-<li>美术指导确定目标机位、比例、风格、性能预算、来源和使用范围。</li>
-<li>模型制作人员提交一件样品，附可编辑源稿、导出版本、预览和导入参数。</li>
-<li>主 Agent 在测试场景中对照实际机位，逐项检查轮廓、材质、灯光和交互可读性。</li>
-<li>制作人签收样件后，再确定批量制作范围。导入记录保留来源、版本、GUID 和可回退样件。</li>
-</ol>
-<p>上传外部素材、消耗付费额度和采购资源分别按授权执行。样件不符合预期时，每轮先修正一个可观察的偏差。</p>
-<h3 id="s7-4"><a href="#s7-4"><span>7.4</span>角色配置与调用</a></h3>
-<p>项目级角色文件的 <code>name</code> 是委派时使用的标识。<code>description</code> 说明触发条件，<code>model_reasoning_effort</code> 指定岗位档位，通用模板省略可选的 <code>model</code>，<code>developer_instructions</code> 列明任务范围、证据与禁止动作。主 Agent 按需挑选角色。命名角色明确指定的配置优先生效，未覆盖的设置按调用参数、项目默认和继承规则解析。给新角色只改模型时应同时核对它的默认推理强度。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>情况</th>
-<th>默认做法</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>目标明确，已有本地检查</td>
-<td>主 Agent 直接完成</td>
-</tr>
-<tr>
-<td>需要定位问题、比较方案或独立复核</td>
-<td>只派一位相应专家，返回定位、证据与风险</td>
-</tr>
-<tr>
-<td>两项工作独立且没有共享写入</td>
-<td>最多并行两位，主 Agent 集成并复测</td>
-</tr>
-<tr>
-<td>要改同一场景或 Prefab</td>
-<td>仅主 Agent 写入，其他岗位提供变更建议</td>
-</tr>
-<tr>
-<td>没有可用的模型、角色或委派权限</td>
-<td>按相同验收清单由主 Agent 处理可执行部分，报告实际执行方式</td>
-</tr>
-</tbody></table></div>
-<p><strong>降低用量的顺序</strong>　先减少无关上下文和重复导出，复用可重复的检查脚本，最后调整推理强度。长期使用高档位不会补齐规格或证据。对确定性步骤，只有在相同输入、验收结果、缺陷与返工成本均有可比较记录后，才调整该类任务的默认档位。</p>
-<h3 id="s7-5"><a href="#s7-5"><span>7.5</span>独立素材项目的交付接口</a></h3>
-<p>主工程提供样件编号、用途、目标机位、米制或像素单位、预算、正反例和允许使用的来源。素材工作区只处理该样件与批准的输入，提交可编辑源稿、导出文件、低成本预览、来源与许可定位、关键参数、变化摘要和已知缺陷。跨项目宜使用相对位置或受控的资源编号。原始素材与大网格不进入每次对话。</p>
-<p>主 Agent 先在预览场景验尺寸、原点、碰撞、骨骼、材质及兼容性，再到实际镜头观察反馈。通过后才接入正式场景，记下 GUID、来源版本、替换与回退路径。音效同样核对触发事件、并发、静音与重放，避免预测与确认各播放一次。同一件连续两轮无法改善时，先找出能区分原因的对照，暂停重复生成。</p>
-<h3 id="s7-6"><a href="#s7-6"><span>7.6</span>可选的 Art Studio 协作</a></h3>
-<p><strong>工作方式按资源选择。</strong> 游戏内可直接制作低成本占位物、验证性特效和单次使用的界面元素。需要保留可编辑源稿、使用专门平台、迭代多个版本或跨游戏复用时，再考虑委托独立工作室。一款游戏可同时使用两种方式，同一件资源只指定一个制作方。工作室也可在没有游戏订单时单独整理资产、建立通用基准或做工具实验。</p>
-<p><strong>项目边界</strong>　每款游戏拥有自己的设计、任务、版本库、实际导入文件和制作人简报。多款游戏可以共用一个 Art Studio。工作室独立保存源稿、制作工具、候选版本、授权依据和使用记录。游戏以“项目代号、单号、资源版本”追溯来源。共享能力不自动扩大许可，第二款游戏仍需核对来源、适用范围和目标平台。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>美术工作应解决的问题</th>
-<th>足以继续的证据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01 概念</td>
-<td>玩家必须在什么时机看清什么</td>
-<td>一项可观察的识别或反馈要求，必要时一张低成本示意图</td>
-</tr>
-<tr>
-<td>02 系统</td>
-<td>状态切换、阵营、交互与反馈如何对应</td>
-<td>正反例说明玩家可能混淆的状态，并有可行的占位方案</td>
-</tr>
-<tr>
-<td>03 技术</td>
-<td>交付规格能否被目标工程稳定读取</td>
-<td>实际机位、尺寸、渲染管线、预算、测试入口与回退点。计划联动时核对项目绑定</td>
-</tr>
-<tr>
-<td>04 预制作</td>
-<td>单件样品能否改善目标行为</td>
-<td>同一机位下比较占位物和样件，记录可读性、导入问题、单件成本与未测项</td>
-</tr>
-<tr>
-<td>05 正式生产</td>
-<td>批量替换是否维持标杆与预算</td>
-<td>在已批准数量内按小批接入，逐批检查旧场景、引用和剩余额度</td>
-</tr>
-<tr>
-<td>06 收敛</td>
-<td>哪些偏差真正影响体验或交付</td>
-<td>在目标设备复核最明显的偏差、内存、加载与表现，保留可恢复版本</td>
-</tr>
-<tr>
-<td>07 发布与维护</td>
-<td>离开工作室环境还能否恢复和合法使用</td>
-<td>干净副本能构建或按已记录步骤恢复，依赖与许可齐全，版本和回退可追溯</td>
-</tr>
-</tbody></table></div>
-<p><strong>工具替换</strong>　以单件资产为单位先决定交付要求，再选生产环节。工作室 V1.2 支持本机、游戏和单次选择。替换某个环节时固定来源和机位，先比较一件。更换供应商、增加对外传输或费用时分别核实范围。已开工的路线保留在工单历史。游戏接入、许可和验收标准继续适用。</p>
-<p><strong>一件样品的四次判断</strong></p>
-<ol>
-<li>游戏负责人提出可检验的要求。制作人确定投入和停止点。工作室先检索已有版本，说明复用限制，再推荐修改、重做或暂缓。</li>
-<li>工作室交付可定位的候选、所选文件、成本和缺陷。制作人能据此决定是否值得放进游戏测试。交付通过只说明该版本满足约定的交付条件。</li>
-<li>游戏负责人核对许可和交付内容，在可回退的环境中测试。将实际构建、导入路径、GUID、检查结果和遗漏写入台账。只有完成技术验证才回传接入回执。</li>
-<li>制作人依据实际镜头和玩家行为决定保留、返工或撤下。是否扩大制作另按数量、成本和有效期决定。多人项目缺少真人证据时，技术接入可以完成，关于协作体验的结论继续保留。</li>
-</ol>
-<p><strong>示例</strong>　双人游戏中，玩家要分辨队友能打开的箱子。先用两个灰盒测试信息是否传达。若双方都理解规则，但在目标机位无法分辨，委托一件带清晰轮廓的样品。固定摄像机与关卡，比较遮挡、尺寸和辨认结果。若玩家看清箱子仍不理解谁能操作，问题应回到规则和反馈设计。此时继续增加模型细节缺少依据。</p>
-<p><strong>向制作人汇报</strong>　美术区域显示当前单号、最后核实的结果、负责人、下一步和未测项。等待工作室时写明等待条件。需要本人看样时给出入口与预计投入。完整制作日志和源稿继续由工作室保管。日常收发用现有任务串联，只有跨任务承诺、难以逆转的取舍和需追溯的授权才进入 D。</p>
-<p>具体开局、跨项目交接与断开步骤见<a href="Template.html">第二册第 9 章</a>。工具检查范围及故障恢复见<a href="Reference.html">第三册第 5 章</a>。</p>
-<p><strong>参考资料</strong>　<a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">OpenAI 子代理说明</a></p>
-<h2 id="ch08"><a href="#ch08"><span>08</span>技术负责人参与方式</a></h2>
-<p>独立团队中，制作人可兼任技术负责人。参与深度取决于变更风险、返工成本和可用时间。技术负责人优先掌握会影响多个系统的规则、接口和验证依据。</p>
-<h3 id="s8-1"><a href="#s8-1"><span>8.1</span>参与范围</a></h3>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>领域</th>
-<th>技术负责人</th>
-<th>可委派工作</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>核心玩法</td>
-<td>定义状态转换、必须始终成立的条件和反例</td>
-<td>组件接入、表现反馈、参数化和回归</td>
-</tr>
-<tr>
-<td>架构</td>
-<td>确定共享状态的写入方、接口和引入依赖的条件</td>
-<td>调查现有约束、整理迁移范围、实施局部调整</td>
-</tr>
-<tr>
-<td>联机</td>
-<td>检查从输入到裁定的完整路径，复现关键分歧</td>
-<td>准备多端环境、执行异常组合、整理报告</td>
-</tr>
-<tr>
-<td>数值与 AI</td>
-<td>选择基线、指标、对照组和失败条件</td>
-<td>执行批量实验、整理分布和异常回放</td>
-</tr>
-<tr>
-<td>工程质量</td>
-<td>审查高风险差异、验证恢复路径</td>
-<td>静态检查、常规回归、证据索引</td>
-</tr>
-<tr>
-<td>真人体验</td>
-<td>观察玩家行为并判断设计是否达标</td>
-<td>记录匿名事件、整理不同解释与复测方案</td>
-</tr>
-</tbody></table></div>
-<h3 id="s8-2"><a href="#s8-2"><span>8.2</span>共同实现示例</a></h3>
-<p>以任务 T3 的计分逻辑为例。技术负责人保留核心判定函数，主 Agent 负责测试准备、接入和集成。下表为示例工时，合计 60 至 90 分钟，环境准备另计。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>环节</th>
-<th>时间</th>
-<th>交付要求</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>定义预期</td>
-<td>10 分钟</td>
-<td>按第 5.3 节列出正常、重发、跨局和越权用例</td>
-</tr>
-<tr>
-<td>准备接口</td>
-<td>10 分钟</td>
-<td>以可编译的占位实现展示行为断言失败，登记保留路径</td>
-</tr>
-<tr>
-<td>实现判定</td>
-<td>20 至 30 分钟</td>
-<td>核实局号和物品编号的生成方式、权限校验顺序及状态重置时机</td>
-</tr>
-<tr>
-<td>集成复核</td>
-<td>15 至 25 分钟</td>
-<td>比较两端请求顺序、延迟和重开后的状态，核对最终差异</td>
-</tr>
-<tr>
-<td>交接</td>
-<td>5 至 15 分钟</td>
-<td>记录未提交文件、测试报告、未测条件和继续工作的方法</td>
-</tr>
-</tbody></table></div>
-<p>技术负责人保留的路径应在任务记录中明确列出。主 Agent 可同步推进不依赖该路径的工作，集成前以实际文件差异为准。</p>
-<h3 id="s8-3"><a href="#s8-3"><span>8.3</span>策略实验与分工评估</a></h3>
-<p>以合作游戏中的角色等待为例。先使用固定路线和即时开门两种简单行为建立基线，再加入允许换位的策略。固定地图种子与初始条件，比较完成率、最长无决策等待时间、交换角色次数和失败场景。保存异常输入供复现。</p>
-<p>若不同策略得出相同结果，先检查指标能否区分已知差异。仅在简单脚本无法覆盖重要失败模式时考虑学习型代理。机器人数据可用于筛选异常场景，玩家是否享受合作仍需真人观察。</p>
-<p>评估分工时，可选两项规模和风险接近的任务，分别采用共同实现和委派实现。使用相同的验收标准，记录负责人投入、返工次数、遗漏缺陷与后续独立修改难度。少量样本只用于调整下一轮分工。</p>
-<h2 id="ch09"><a href="#ch09"><span>09</span>完整工作示例</a></h2>
-<p>本章案例全部为虚构的教学情境，时间和测试结果不构成实际工程的验证证据。先看单人轻量流程，再对照双人项目何时需要增加记录。</p>
-<h3 id="s9-1"><a href="#s9-1"><span>9.1</span>轻量项目从第一轮到内部归档</a></h3>
-<p>假设单人短局只有两条路线，一条路短但需要等门，另一条可以立刻通过。目标是在有限步数内抵达出口。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>时间点</th>
-<th>制作人能看到的结果</th>
-<th>实际保存</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>01</td>
-<td>相同起点的两种选择、代价、必留项及反例。确认只试做这段路线</td>
-<td>GDD 版本 G1</td>
-</tr>
-<tr>
-<td>02 与 03 合并检查</td>
-<td>比较等门步数，确认短路并非永远有利。核实工程入口和恢复方法</td>
-<td>GDD 的示例及 PROJECT 的 Baseline</td>
-</tr>
-<tr>
-<td>04</td>
-<td>原型 P1 可完成、超时和重开。确认只补一项倒计时反馈</td>
-<td>T4，含首测与缺口</td>
-</tr>
-<tr>
-<td>05</td>
-<td>构建 B1 只改变倒计时表达，原有路径仍可玩</td>
-<td>T5 的验收与复现</td>
-</tr>
-<tr>
-<td>06</td>
-<td>构建 F1 冻结两条路线，无新增成长系统，旧路径复测通过</td>
-<td>T6 的保留项、差异和回归</td>
-</tr>
-<tr>
-<td>07</td>
-<td>RC1 归档可恢复，说明没有外部发布权限</td>
-<td>release/RC1</td>
-</tr>
-</tbody></table></div>
-<p>此例只需要一份设计、三份可恢复任务与一份候选记录。没有批量复制、跨系统争议或对外操作，因此没有正式 D。游戏规模很小时，同一次交付的多个检查也可以沿用相关 T，前提是保留版本、尝试和验收范围。</p>
-<h3 id="s9-2"><a href="#s9-2"><span>9.2</span>多人项目的原型与样件</a></h3>
-<p>两位玩家分别负责搬运和开闸，并在第二轮交换角色。设计目标是让每人至少作出一次由队友行为引起的路线选择。首轮仅使用一个房间、一块电池和一道闸门，暂缓第二张地图。</p>
-<p><strong>反例。</strong> 搬运者独立安排全部路线，开闸者只需等待指令。即使两人顺利通关，仍需检查角色之间是否存在足够的决策空间。</p>
-<p><strong>资料增加的原因</strong>　双人项目《电池快递员》需要明确裁决权与重复交付，采用标准路径。先在 X1 中推演等待步数，再建立系统索引与架构。P1 只确认分控循环。V0.5 首件样品进入预制作评审，仍缺真人观察。</p>
-<div class="tab t2" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>项目</th>
-<th>示例记录</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>任务 T3</td>
-<td>同局同一块电池仅计一次分，两端读数一致</td>
-</tr>
-<tr>
-<td>版本范围</td>
-<td>起点标签 <code>playtest-04</code>，测试构建 <code>V0.5</code></td>
-</tr>
-<tr>
-<td>修改范围</td>
-<td>交付规则和测试，不修改奖励、地图或协议</td>
-</tr>
-<tr>
-<td>已排除方案</td>
-<td>限制动画播放频率只影响显示，无法消除实际重复计分</td>
-</tr>
-<tr>
-<td>本地验证</td>
-<td>第 7 局累计 1、1、2。第 8 局收到旧请求后为 0，合法交付后为 1</td>
-</tr>
-<tr>
-<td>证据缺口</td>
-<td>一人控制两个进程，未验证第二台设备、真实网络或双人体验</td>
-</tr>
-<tr>
-<td>后续工作</td>
-<td>核对保留文件，验证第二台设备首启和退房，等待试玩目标确认</td>
-</tr>
-</tbody></table></div>
-<h3 id="s9-3"><a href="#s9-3"><span>9.3</span>评审与后续工作</a></h3>
-<p><strong>D00 已确认。</strong> 首轮仅使用一个房间，避免路线差异干扰分工实验。第二张地图的复查条件为真人换位后，双方均能描述因队友改变的决定。</p>
-<p><strong>D01 待裁定。</strong> 本轮只有一次双人试玩机会。方案 A 使用熟悉的搭档观察换位后的分工，方案 B 观察首次合作的玩家能否独立理解操作。两项实验需要不同对象和观察指标，应在确定试玩脚本前选定主要目标。</p>
-<p>压缩包中的 <code>examples/Multiplayer.html</code> 与同目录 PROJECT、T3、D00 和 D01 代表这个时间点。教学资料和临时数据不进入新游戏仓库。</p>
-<h3 id="s9-4"><a href="#s9-4"><span>9.4</span>从预制作到交付</a></h3>
-<p>在第二份教学快照中，D01 已解决，P2 两位真人换位试玩的记录与 S2 代表性样件共同支持评审。D02 只授权按 V0.5b 样件增加一间房。T6 记录制作与返工、旧房间回归和剩余额度。F1 冻结两间房。RC1 绑定内部归档与复查，外部发布仍未获准。</p>
-<div class="tab t3" tabindex="0" role="region" aria-label="表格，可横向滚动"><table>
-<thead>
-<tr>
-<th>检查点</th>
-<th>有效依据</th>
-<th>不能据此推出</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>P1 分控</td>
-<td>规则可重现且能重开</td>
-<td>两名真人都会享受协作</td>
-</tr>
-<tr>
-<td>V0.5 双端</td>
-<td>同局重复提交没有加两次分</td>
-<td>真实网络和陌生人体验均正常</td>
-</tr>
-<tr>
-<td>S2 代表段</td>
-<td>当前样件成本和最小组合观察</td>
-<td>可以无限量制作</td>
-</tr>
-<tr>
-<td>D02 批准扩量</td>
-<td>限一个额外布局及返工阈值</td>
-<td>允许新增系统或继续加图</td>
-</tr>
-<tr>
-<td>RC1 内部归档</td>
-<td>归档可恢复且复查有记录</td>
-<td>允许上传或公开发布</td>
-</tr>
-</tbody></table></div>
-<p>第二份快照位于启动包 <code>examples/Delivery/Delivery.html</code>。同目录保留当前索引和源记录。只使用 GitHub 模板的项目可直接按本节对照，不需要复制案例。</p>
-<h3 id="s9-5"><a href="#s9-5"><span>9.5</span>复核指令</a></h3>
-<div class="code"><button class="copy" type="button">复制</button><pre><code class="language-text">只读核对当前项目索引、任务交接、实际工作区和最近的验证证据。
-按版本、已实现、已验证、已签收、未测范围及下一步授权分别报告。
-列出记录与现场不符的项目、开发者保留路径及首个可安全执行的操作。
-不得修改文件或将待定提案标为已接受。
-</code></pre></div>
-<p>本手册中的分工、评审顺序和投入条件属于项目管理建议。软件功能、命令及配置适用范围以项目采用的版本和各章所列技术文档为准。</p>
-<p><strong>资料依据</strong>　<a href="Research.md">项目取样、原始出处与取舍</a>提供参考项目的固定版本、可复用做法与适用边界。</p>
-</article><footer><a href="#top" >↑ 回到顶部</a><a href="Handbook.html" >手册总览</a><a href="Methodology.md" >Markdown 原文</a></footer></main></div><script>'use strict'
+git status --short --branch</code></pre></div>
+<p><strong>Tag a reproducible version.</strong> Recheck the entry scene, references and target cases in Unity. Confirm the final commit before tagging. Choose a new name if a tag already exists.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git tag -a playtest-05 -m &quot;T3 double delivery verified&quot;
+git log -1 --oneline --decorate</code></pre></div>
+<p>A tag identifies a source snapshot. For a build artifact, also record the platform, configuration, build number and storage location. Check access scope, asset distribution rights and push authorization before syncing a remote. Include the purpose, key changes, actual tests and rollback steps in a pull request summary.</p>
+<h3 id="s6-3"><a href="#s6-3"><span>6.3</span>Parallel work and recovery</a></h3>
+<p>Pin read-only reviews to a commit or stable diff. For independent implementation, create a working tree with <code>git worktree add -b art/b01 ../Relay-art main</code>. The new directory checks out the specified commit and excludes current uncommitted changes. Allow disk space and import time for Unity to create a separate cache there.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Situation</th><th>Response</th></tr></thead><tbody>
+<tr><td>File staged by mistake</td><td>With an existing HEAD, run <code>git restore --staged -- &lt;path&gt;</code> and verify the working copy is intact</td></tr>
+<tr><td>Temporarily inspect an older version</td><td>Use <code>git worktree add --detach ../Relay-check playtest-05</code> at an unused path, leaving the original working tree unchanged</td></tr>
+<tr><td>Incorrect commit on a shared branch</td><td>Verify the target on a clean branch, use <code>git revert &lt;commit&gt;</code> to create a reversing commit and retest. Confirm the mainline separately for a merge commit</td></tr>
+<tr><td>Scene or prefab conflict</td><td>Have the designated owner inspect both changes, use UnityYAMLMerge if needed, then open the scene and check components and references</td></tr>
+<tr><td>Model or texture conflict</td><td>Preserve both files for the asset owner to reconcile. Assign a single writer going forward</td></tr>
+<tr><td>Growth in large binary assets</td><td>Check remote and CI support and quotas for Git LFS before configuring it by path. Assess migration of existing history separately</td></tr></tbody></table></div>
+<p>GitHub templates cannot contain files stored with Git LFS. Decide where source files belong before enabling LFS in an independent game repository. The template ignores <code>ArtSource/</code> at the root by default. To track it, adjust the ignore rule and verify provenance first. In a game already using Git LFS, set the source art pattern with <code>git lfs track &quot;ArtSource/**/*.psd&quot;</code>, review and commit <code>.gitattributes</code>, then verify actual tracking with <code>git lfs ls-files</code>.</p>
+<h3 id="s6-4"><a href="#s6-4"><span>6.4</span>From template to new game</a></h3>
+<p>Each new repository receives a starting snapshot of the template. Later template changes do not propagate automatically to existing games. When upgrading, compare project instructions, skills, role configurations and tools separately. Run checks on a copy. Preserve the game's PROJECT, Docs, brief and actual project.</p>
+<p>Keep behavior, tests and related rules for a feature in traceable commits wherever possible. Review large binary imports and broad formatting changes separately. If a handoff cites a commit, record the baseline after committing the code to avoid referring to the document's own future commit. Retest the final diff after merging. A successful check in a separate working tree covers only that version.</p>
+<p><strong>Further reading</strong> <a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/versioncontrolintegration">Unity version control</a> · <a href="https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager">Editor serialization settings</a> · <a href="https://github.com/github/gitignore/blob/main/Unity.gitignore">GitHub's Unity ignore template</a> · <a href="https://git-scm.com/docs/gitignore">Git ignore rules</a> · <a href="https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/import-assets/asset-metadata">Unity metadata</a> · <a href="https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/dependencies-lp/upm-conflicts-auto">Package lock file</a> · <a href="https://git-scm.com/docs/git-diff">Git diff</a> · <a href="https://git-scm.com/docs/git-restore">restore</a> · <a href="https://git-scm.com/docs/git-merge">merge</a> · <a href="https://git-scm.com/docs/git-revert">revert</a> · <a href="https://git-scm.com/docs/git-worktree">worktree</a> · <a href="https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/smart-merge">Unity Smart Merge</a> · <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage">Configure Git LFS</a></p>
+<h3 id="s6-5"><a href="#s6-5"><span>6.5</span>Licensing, privacy and distribution boundaries</a></h3>
+<p>Treat the template and each new game as independent releases. Keep the template's MIT notice with applicable files. Rights holders decide how to license new game content. Prototypes can remain private. Before making a game repository public, review commit identities, history, releases, examples and build artifacts. Explain which licenses cover which content on the home page.</p>
+<p>Keep the source, version, scope of use and evidence ID for each external dependency. Store contracts, invoices, playtester identities and tool credentials in controlled locations. Limit the producer brief to risks affecting the decision and the next decision needed. Build external releases from a reviewed file list. Exclude live studio dashboards and production libraries. See the <a href="https://opensource.org/license/mit">MIT license</a> and <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository">GitHub licensing guidance</a>.</p>
+<h2 id="ch07"><a href="#ch07"><span>07</span>Specialist roles and asset management</a></h2>
+<p>The lead agent owns the entire delivery. Use subagents only when specialist judgment, independent review or parallel work can reduce waiting or rework. The starter package lists 19 preset roles in <code>Team.md</code>, with their configurations in <code>.codex/agents/</code>.</p>
+<h3 id="s7-1"><a href="#s7-1"><span>7.1</span>Assign work</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Work</th><th>Relevant roles</th><th>Expected response</th></tr></thead><tbody>
+<tr><td>Gameplay trade-offs and playtesting</td><td><code>game_designer</code>, <code>playtest_lead</code></td><td>Behavioral hypothesis, counterexample and minimal observation plan</td></tr>
+<tr><td>System coupling and networking</td><td><code>architect</code>, <code>netcode_engineer</code></td><td>Write permissions, state transitions, recovery from failure and costs</td></tr>
+<tr><td>Implementation and integration</td><td><code>gameplay_engineer</code>, <code>ui_engineer</code></td><td>Patch within the designated directory, verification results and integration requirements</td></tr>
+<tr><td>Art sample</td><td><code>art_director</code>, <code>model_artist</code>, <code>technical_artist</code></td><td>Comparison from the target camera, candidate assets, import settings and performance impact</td></tr>
+<tr><td>Testing and review</td><td><code>test_runner</code>, <code>slice_reviewer</code></td><td>Failure steps, risk locations, evidence and retest requirements</td></tr></tbody></table></div>
+<p>Include the task ID, writable scope, read-only dependencies, acceptance method and stopping conditions in each assignment. Investigations are read-only by default. Specialists return results to the lead agent for verification.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Task T3    Find the source of double scoring
+Scope      Inspect the delivery entry point, score writes and restart logic in read-only mode
+Limits     Keep the editor closed and leave all files unchanged
+Return     Call path, minimal reproduction steps and hypotheses awaiting runtime checks</code></pre></div>
+<h3 id="s7-2"><a href="#s7-2"><span>7.2</span>Reasoning effort and usage</a></h3>
+<p>Use these allocations to estimate task needs. The main session retains the client setting and can use Ultra for complex trade-offs. Preset roles follow their respective model and reasoning settings. Ordinary subagents default to Medium in this project. The configuration permits up to three concurrent child threads per session. Actual availability depends on the client, project configuration and account permissions.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Stage</th><th>Work requiring deeper judgment</th><th>Work with established review criteria</th></tr></thead><tbody>
+<tr><td>01 Concept</td><td>High for core choices and counterexamples</td><td>Light for extracting confirmed items</td></tr>
+<tr><td>02 Systems</td><td>High for trade-offs, extreme values and rule conflicts</td><td>Medium for predefined walkthroughs</td></tr>
+<tr><td>03 Technical setup</td><td>Extra High for cross-system architecture, compatibility or migration</td><td>Medium for tracing calls and checking dependencies</td></tr>
+<tr><td>04 Pre-production</td><td>High for interpreting playtests, failed mechanics and sample deviations</td><td>Medium for trials with clear specifications</td></tr>
+<tr><td>05 Production</td><td>High for cross-system review and difficult regressions</td><td>Medium for well-bounded implementation</td></tr>
+<tr><td>06 Polish</td><td>High for cuts, performance diagnosis and priorities</td><td>Light for defined checks and result summaries</td></tr>
+<tr><td>07 Release</td><td>High for release risks and recovery trade-offs</td><td>Medium for reviewing build evidence</td></tr></tbody></table></div>
+<p>Role configuration takes precedence over one-off requests. After changing a preset, check what actually loads in a new session. Before reducing reasoning effort, prepare identical acceptance cases and compare defects, rework cycles and usage. Equivalent results across settings cannot be guaranteed in advance.</p>
+<p>To keep context manageable, hand off the current task, applicable rules, latest failure evidence and relevant paths. Leave raw meshes, full screenshot collections and historical logs in the workspace. After two consecutive attempts without improvement, gather an observation that distinguishes possible causes before scheduling another change.</p>
+<h3 id="s7-3"><a href="#s7-3"><span>7.3</span>Art and modeling workspaces</a></h3>
+<p>Consider a separate asset workspace when source files are large, iteration is frequent or reuse across projects is planned. Keep acceptance specifications and provenance for adopted versions in the game project.</p>
+<ol><li>The art director defines the target camera, scale, style, performance budget, sources and scope of use.</li>
+<li>The model artist submits one sample with editable source, export, preview and import settings.</li>
+<li>The lead agent checks silhouette, materials, lighting and interaction readability individually in a test scene using the actual camera view.</li>
+<li>After the producer accepts the sample, define the batch scope. Retain the source, version, GUID and a fallback sample in the import record.</li></ol>
+<p>Obtain separate authorization for uploading external material, spending paid credits and purchasing assets. When a sample falls short, address one observable deviation per round.</p>
+<h3 id="s7-4"><a href="#s7-4"><span>7.4</span>Configure and invoke roles</a></h3>
+<p>In a project role file, <code>name</code> identifies the role for delegation. <code>description</code> specifies when to use it, <code>model_reasoning_effort</code> sets the effort level and <code>developer_instructions</code> defines scope, evidence and prohibited actions. The general template omits the optional <code>model</code>. The lead agent selects roles as needed. Explicit settings for a named role take precedence. Other settings follow invocation arguments, project defaults and inheritance rules. When changing only the model for a new role, check its default reasoning effort as well.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Situation</th><th>Default approach</th></tr></thead><tbody>
+<tr><td>Clear goal and existing local check</td><td>The lead agent handles it directly</td></tr>
+<tr><td>Diagnosis, comparison or independent review needed</td><td>Assign one relevant specialist to return the location, evidence and risks</td></tr>
+<tr><td>Two independent tasks without shared writes</td><td>Run up to two specialists in parallel. The lead agent integrates and retests</td></tr>
+<tr><td>Edits to the same scene or prefab</td><td>Only the lead agent writes. Others propose changes</td></tr>
+<tr><td>Model, role or delegation permission unavailable</td><td>The lead agent handles feasible work against the same acceptance checklist and reports how it was done</td></tr></tbody></table></div>
+<p><strong>How to reduce usage</strong> Remove irrelevant context and repeated exports first, reuse repeatable check scripts, then adjust reasoning effort. Sustained use of a high setting cannot fill gaps in specifications or evidence. For deterministic steps, change the default effort only once comparable records cover identical inputs, acceptance results, defects and rework costs.</p>
+<h3 id="s7-5"><a href="#s7-5"><span>7.5</span>Deliveries from a separate asset project</a></h3>
+<p>The game project supplies a sample ID, purpose, target camera, units in meters or pixels, budget, positive and negative examples and permitted sources. The asset workspace processes only that sample and approved inputs. Return editable source, exports, lightweight previews, source and license references, key parameters, a change summary and known defects. Use relative paths or controlled asset IDs across projects. Keep raw assets and large meshes out of routine conversations.</p>
+<p>The lead agent first checks dimensions, origin, collisions, rig, materials and compatibility in a preview scene, then observes feedback from the actual camera. Integrate into the production scene only after checks pass. Record the GUID, source version, replacement steps and rollback path. For sound effects, check triggers, concurrency, muting and replay so prediction and confirmation do not each play the sound. If the same item fails to improve twice in a row, pause regeneration and identify a comparison that can distinguish the causes.</p>
+<h3 id="s7-6"><a href="#s7-6"><span>7.6</span>Optional collaboration with Art Studio</a></h3>
+<p><strong>Choose a workflow per asset.</strong> Make cheap placeholders, experimental effects and one-off UI elements directly in the game. Consider commissioning an independent studio when you need editable source, a specialist platform, multiple revisions or reuse across games. One game can use both workflows. Assign a single maker to each asset. Even without a game order, the studio can organize assets, establish general benchmarks or experiment with tools.</p>
+<p><strong>Project boundaries</strong> Each game owns its design, tasks, repository, imported files and producer brief. Multiple games can share one Art Studio. The studio independently stores source files, production tools, candidates, evidence of rights and usage records. Trace provenance through the project code, order number and asset version. Sharing the studio leaves license scope unchanged. Check the source, permitted use and target platform again for the second game.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Stage</th><th>Question for art production</th><th>Evidence sufficient to proceed</th></tr></thead><tbody>
+<tr><td>01 Concept</td><td>What must players recognize, and when?</td><td>One observable recognition or feedback requirement and a low-cost sketch if needed</td></tr>
+<tr><td>02 Systems</td><td>How do state changes, factions, interactions and feedback correspond?</td><td>Positive and negative examples of states players might confuse and a viable placeholder plan</td></tr>
+<tr><td>03 Technical setup</td><td>Can the target project reliably read the specified delivery?</td><td>Actual camera, dimensions, rendering pipeline, budget, test entry point and rollback point. Verify the project binding if linking is planned</td></tr>
+<tr><td>04 Pre-production</td><td>Can one sample improve the target behavior?</td><td>Compare placeholder and sample from the same view. Record readability, import problems, unit cost and untested items</td></tr>
+<tr><td>05 Production</td><td>Can batch replacements maintain the benchmark and budget?</td><td>Integrate in small batches within the approved quantity. Check existing scenes, references and remaining allowance each time</td></tr>
+<tr><td>06 Scope freeze</td><td>Which deviations actually affect play or delivery?</td><td>Recheck the most visible deviations, memory, loading and presentation on target hardware. Retain a recoverable version</td></tr>
+<tr><td>07 Release and support</td><td>Can the game be recovered and used legally outside the studio environment?</td><td>A clean copy builds or can be restored by documented steps. Dependencies and licenses are complete, with traceable versions and rollback steps</td></tr></tbody></table></div>
+<p><strong>Changing tools</strong> Define delivery requirements for one asset before selecting production steps. Studio V1.2 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.</p>
+<p><strong>Four decisions for one sample</strong></p>
+<ol><li>The game lead sets a testable requirement. The producer defines the investment and stopping point. The studio searches existing versions, explains reuse limits and recommends adapting, rebuilding or deferring the asset.</li>
+<li>The studio delivers a traceable candidate, selected files, costs and defects. The producer decides whether it merits an in-game test. Passing delivery checks establishes only that this version meets the agreed delivery conditions.</li>
+<li>The game lead checks rights and delivery contents, then tests in an environment that supports rollback. Record the actual build, import path, GUID, results and gaps in the ledger. Return the integration receipt only after technical verification.</li>
+<li>The producer uses the actual camera view and player behavior to decide whether to keep, rework or remove the sample. Decide on expansion separately by quantity, cost and validity period. A multiplayer project can complete technical integration without human evidence while leaving conclusions about cooperation open.</li></ol>
+<p><strong>Example</strong> In a two-player game, players need to recognize which chest their teammate can open. Start with two grayboxes to test whether the message gets across. If both players understand the rule but cannot tell the chests apart from the intended view, commission one sample with a distinct silhouette. Hold the camera and level constant and compare occlusion, size and recognition. If players see the chest clearly and still cannot tell who can operate it, revisit the rules and feedback. More modeling detail lacks evidence at this point.</p>
+<p><strong>Reporting to the producer</strong> The art section shows the current order number, last verified result, owner, next step and untested areas. State what is pending when waiting on the studio. When the producer needs to review a sample, provide an access point and time estimate. The studio retains full production logs and source files. Use existing tasks to connect routine exchanges. Reserve D records for commitments across tasks, hard-to-reverse trade-offs and approvals requiring traceability.</p>
+<p>See <a href="Template.html">Volume 2, Chapter 9</a> for setup, cross-project handoffs and disconnection. See <a href="Reference.html">Volume 3, Chapter 5</a> for tool checks and recovery.</p>
+<p><strong>Further reading</strong> <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">OpenAI subagents</a></p>
+<h2 id="ch08"><a href="#ch08"><span>08</span>How the technical lead participates</a></h2>
+<p>On an independent team, the producer can also serve as technical lead. The depth of involvement depends on change risk, rework cost and available time. Prioritize rules, interfaces and verification evidence that affect multiple systems.</p>
+<h3 id="s8-1"><a href="#s8-1"><span>8.1</span>Areas of involvement</a></h3>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Area</th><th>Technical lead</th><th>Work to delegate</th></tr></thead><tbody>
+<tr><td>Core gameplay</td><td>Define state transitions, invariants and counterexamples</td><td>Component integration, presentation feedback, parameterization and regression tests</td></tr>
+<tr><td>Architecture</td><td>Choose shared-state writers, interfaces and conditions for new dependencies</td><td>Investigate current constraints, map migration scope and make local changes</td></tr>
+<tr><td>Networking</td><td>Inspect the full path from input to authoritative decision and reproduce critical discrepancies</td><td>Set up multiple clients, exercise combinations of failures and prepare reports</td></tr>
+<tr><td>Balancing and AI</td><td>Choose baselines, metrics, control groups and failure conditions</td><td>Run batches of experiments, summarize distributions and replay anomalies</td></tr>
+<tr><td>Engineering quality</td><td>Review high-risk diffs and verify recovery paths</td><td>Static checks, routine regression tests and evidence indexing</td></tr>
+<tr><td>Human experience</td><td>Observe players and judge whether the design meets its goal</td><td>Record anonymous events, compile alternative explanations and plan retests</td></tr></tbody></table></div>
+<h3 id="s8-2"><a href="#s8-2"><span>8.2</span>Joint implementation example</a></h3>
+<p>Consider the scoring logic in task T3. The technical lead reserves the core decision function. The lead agent prepares tests, connects components and integrates the result. The illustrative estimates below total 60–90 minutes, excluding environment setup.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Step</th><th>Time</th><th>Deliverable</th></tr></thead><tbody>
+<tr><td>Define expectations</td><td>10 minutes</td><td>List normal, resend, cross-round and unauthorized cases as in Section 5.3</td></tr>
+<tr><td>Prepare the interface</td><td>10 minutes</td><td>Use a compiling stub to demonstrate failed behavior assertions and record reserved paths</td></tr>
+<tr><td>Implement the decision</td><td>20–30 minutes</td><td>Check round and item ID generation, the order of permission checks and when state resets</td></tr>
+<tr><td>Review integration</td><td>15–25 minutes</td><td>Compare request order, latency and post-restart state on both clients. Inspect the final diff</td></tr>
+<tr><td>Hand off</td><td>5–15 minutes</td><td>Record uncommitted files, test reports, untested conditions and how to resume</td></tr></tbody></table></div>
+<p>List the technical lead's reserved paths explicitly in the task record. The lead agent can work in parallel on tasks independent of those paths. Check actual file differences before integration.</p>
+<h3 id="s8-3"><a href="#s8-3"><span>8.3</span>Strategy experiments and evaluating the division of work</a></h3>
+<p>Consider waiting between roles in a cooperative game. Establish baselines with two simple behaviors, following a fixed route and opening a door immediately. Then add a strategy that allows role swaps. Fix the map seed and starting conditions. Compare completion rates, longest wait without a decision, number of role swaps and failure scenarios. Save anomalous inputs for reproduction.</p>
+<p>If strategies yield identical results, first check whether the metrics can distinguish known differences. Consider learning agents only when simple scripts miss important failure modes. Bot data can highlight unusual scenarios. Assessing whether people enjoy cooperation still requires observing human players.</p>
+<p>To assess how work is divided, select two tasks of similar size and risk. Implement one jointly and delegate the other. Apply identical acceptance criteria and record the owner's time, rework cycles, missed defects and difficulty of making independent changes later. Use small samples only to refine the next round of assignments.</p>
+<h2 id="ch09"><a href="#ch09"><span>09</span>Complete worked examples</a></h2>
+<p>All cases in this chapter are fictional teaching scenarios. Their timings and test results provide no verification evidence for a real project. Start with a minimal single-player workflow, then see where a two-player project needs additional records.</p>
+<h3 id="s9-1"><a href="#s9-1"><span>9.1</span>A minimal project from the first round to internal archiving</a></h3>
+<p>Imagine a short single-player game with two routes. One is shorter but requires waiting for a door. The other is immediately accessible. The goal is to reach the exit within a limited number of steps.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Point in time</th><th>What the producer sees</th><th>What is saved</th></tr></thead><tbody>
+<tr><td>01</td><td>Two choices from the same starting point, their costs, requirements and a counterexample. Approval covers only a trial of this route segment</td><td>GDD revision G1</td></tr>
+<tr><td>Combined 02 and 03 checks</td><td>Compare how many steps the door takes to open and confirm the shortcut is not always better. Verify the project entry point and recovery method</td><td>GDD examples and Baseline in PROJECT</td></tr>
+<tr><td>04</td><td>Prototype P1 supports completion, timeout and restart. Approval covers only one countdown cue</td><td>T4 with initial tests and gaps</td></tr>
+<tr><td>05</td><td>Build B1 changes only the countdown display. Existing routes remain playable</td><td>T5 acceptance and reproduction steps</td></tr>
+<tr><td>06</td><td>Build F1 freezes both routes, adds no progression system and passes retests of existing paths</td><td>T6 requirements, changes and regression tests</td></tr>
+<tr><td>07</td><td>The RC1 archive is recoverable. External release remains unauthorized</td><td>release/RC1</td></tr></tbody></table></div>
+<p>This example needs just one design, three resumable tasks and one candidate record. No batch replication, cross-system dispute or external operation requires a formal D. For a very small game, several checks on a single delivery can share the relevant T if you preserve the version, attempts and acceptance scope.</p>
+<h3 id="s9-2"><a href="#s9-2"><span>9.2</span>Multiplayer prototypes and samples</a></h3>
+<p>One player carries a battery while the other operates a gate. They swap roles in the second round. The design goal is for each player to make at least one route choice in response to a teammate's behavior. The first round uses only one room, one battery and one gate. Defer the second map.</p>
+<p><strong>Counterexample</strong> The carrier plans the entire route alone while the gate operator simply waits for instructions. Even if both players finish successfully, check whether each role has enough decisions to make.</p>
+<p><strong>Why add records?</strong> The two-player game <em>Battery Couriers</em> uses the standard track because it needs explicit authority and duplicate-delivery rules. First work through waiting steps in X1, then create a systems index and architecture. P1 confirms only the loop with one person controlling both roles. The first V0.5 sample enters pre-production review with observations of human players still missing.</p>
+<div class="tab t2" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Item</th><th>Example record</th></tr></thead><tbody>
+<tr><td>Task T3</td><td>Score each battery once per round, with matching totals on both clients</td></tr>
+<tr><td>Version scope</td><td>Starting tag <code>playtest-04</code>, test build <code>V0.5</code></td></tr>
+<tr><td>Change scope</td><td>Delivery rules and tests. Leave rewards, map and protocol unchanged</td></tr>
+<tr><td>Ruled-out approach</td><td>Rate-limiting the animation affects only the display and cannot eliminate actual double scoring</td></tr>
+<tr><td>Local verification</td><td>Totals of 1, 1, 2 in round 7. In round 8 the score stays at 0 after an old request and reaches 1 after a valid delivery</td></tr>
+<tr><td>Evidence gaps</td><td>One person controlled two processes. A second device, real network and two-player experience remain untested</td></tr>
+<tr><td>Follow-up</td><td>Check reserved files, verify first launch and leaving the room on a second device, and await confirmation of the playtest goal</td></tr></tbody></table></div>
+<h3 id="s9-3"><a href="#s9-3"><span>9.3</span>Review and follow-up</a></h3>
+<p><strong>D00 confirmed.</strong> Use one room in the first round to keep route differences from interfering with the role experiment. Revisit the second map when both human players can describe a decision they changed because of their teammate after swapping roles.</p>
+<p><strong>D01 pending.</strong> Only one two-player playtest is possible this round. Option A uses an established pair to observe how duties change after a role swap. Option B checks whether first-time partners can independently understand the controls. The experiments need different participants and metrics. Choose the primary goal before finalizing the playtest script.</p>
+<p>The archive's <code>examples/Multiplayer.html</code> and the accompanying PROJECT, T3, D00 and D01 represent this point in time. Keep teaching materials and temporary data outside the new game repository.</p>
+<h3 id="s9-4"><a href="#s9-4"><span>9.4</span>From pre-production to delivery</a></h3>
+<p>In the second teaching snapshot, D01 is resolved. P2 records two human players swapping roles and supports the review alongside representative sample S2. D02 authorizes just one more room based on sample V0.5b. T6 records production and rework, regression tests on the old room and the remaining allowance. F1 freezes both rooms. RC1 links the internal archive and review. External release remains unauthorized.</p>
+<div class="tab t3" tabindex="0" role="region" aria-label="Scrollable table"><table><thead><tr><th>Checkpoint</th><th>Supported by the evidence</th><th>What remains unproven or unauthorized</th></tr></thead><tbody>
+<tr><td>P1 with split controls</td><td>Rules are reproducible and the round can restart</td><td>Both human players will enjoy cooperating</td></tr>
+<tr><td>V0.5 on two clients</td><td>Duplicate submissions in one round do not score twice</td><td>Real networking and play between strangers both work well</td></tr>
+<tr><td>S2 representative segment</td><td>Current sample cost and observations from the smallest group</td><td>Unlimited production</td></tr>
+<tr><td>D02 expansion approval</td><td>One extra layout with a rework threshold</td><td>Adding new systems or further maps</td></tr>
+<tr><td>RC1 internal archive</td><td>The archive is recoverable and the review is recorded</td><td>Upload or public release</td></tr></tbody></table></div>
+<p>The second snapshot is in the starter package at <code>examples/Delivery/Delivery.html</code>. The same directory contains the current index and source records. Projects using only the GitHub template can follow this section directly without copying the examples.</p>
+<h3 id="s9-5"><a href="#s9-5"><span>9.5</span>Review prompt</a></h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Perform a read-only review of the current project index, task handoff, actual working tree and latest verification evidence.
+Report the version, implemented work, verified work, accepted scope, untested areas and authorization for the next step separately.
+List discrepancies between the records and the working tree, developer-reserved paths and the first safe action.
+Do not modify files or mark pending proposals as accepted.</code></pre></div>
+<p>The division of work, review sequence and investment criteria in this guide are project management recommendations. For software capabilities, commands and configuration scope, refer to the versions your project uses and the technical documentation cited in each chapter.</p>
+<p><strong>Sources</strong> <a href="Research.md">Project selection, original sources and trade-offs</a> lists pinned versions of reference projects, reusable practices and limits on their use.</p></article><footer><a href="#top" >↑ Back to top</a><a href="Handbook.html" >Handbook</a><a href="Methodology.md" >Markdown source</a></footer></main></div><script>'use strict'
 const one=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)]
 one('#print').onclick=()=>window.print()
 const show=one('#show'),toc=one('#toc'),results=one('#results'),search=one('#query'),clear=one('#clear'),count=one('#count')
 function menu(b){
  toc.classList.toggle('open',b)
  show.setAttribute('aria-expanded',String(b))
- show.textContent=b?'收起目录':'展开目录'
+ show.textContent=b?'Hide contents':'Show contents'
 }
 show.onclick=()=>menu(!toc.classList.contains('open'))
 for(const t of many('article table')){
  const head=[...t.querySelectorAll('th')].map(cell=>cell.textContent)
  for(const r of t.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.setAttribute('data-col',head[i]||''))
 }
-let current='导读'
+let current='Introduction'
 const rows=many('article h2,article h3,article>p,article tr,article li,article pre').map((el,j)=>{
  if(el.tagName==='H2'||el.tagName==='H3')current=el.querySelector('span').textContent+'　'+el.querySelector('a').lastChild.textContent
  if(!el.id)el.id='hit-'+j
@@ -1353,9 +533,9 @@ function mark(el){
 function find(){
  const val=search.value.trim().toLowerCase(),terms=val.split(/\s+/)
  clear.hidden=!val;toc.hidden=!!val;results.hidden=!val;results.replaceChildren()
- if(!val){count.textContent='本册目录';return}
+ if(!val){count.textContent='Contents';return}
  const hits=rows.filter(r=>terms.every(t=>r.lower.includes(t)))
- count.textContent=hits.length?'找到 '+hits.length+' 处':'未找到。试用文件名或短关键词'
+ count.textContent=hits.length?'Matches: '+hits.length+'':'No matches. Try a filename or a shorter term.'
  for(const r of hits){
   const i=Math.max(0,r.lower.indexOf(terms[0])-14)
   const a=document.createElement('a'),b=document.createElement('b')
@@ -1399,9 +579,9 @@ for(const link of entries)link.addEventListener('click',()=>menu(false))
 for(const button of many('.copy')){
  button.addEventListener('click',async()=>{
   const node=button.nextElementSibling
-  try{await navigator.clipboard.writeText(node.textContent.trim());button.textContent='已复制'}
-  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(node);button.textContent='已选中'}
-  setTimeout(()=>button.textContent='复制',2000)
+  try{await navigator.clipboard.writeText(node.textContent.trim());button.textContent='Copied'}
+  catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(node);button.textContent='Selected'}
+  setTimeout(()=>button.textContent='Copy',2000)
  })
 }
 </script></body></html>

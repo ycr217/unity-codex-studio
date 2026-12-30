@@ -1,39 +1,39 @@
-# Unity × Codex 手册总览
+# Unity × Codex Handbook
 
-V1.2　·　适用于独立开发者和小型团队　·　[返回项目首页](../README.md)
+**English** · [简体中文](Handbook.zh-CN.md) · V1.2 · [Project home](../README.md)
 
-首次使用建议从[第二册《模板使用手册》](Template.md)开始。已有项目日常查看本地 `brief/Brief.html`。制作人无需阅读工具源码或手工维护交接表。
+Start with the [Template Guide](Template.md) if you are new to the template. For daily reviews, open `brief/Brief.html` locally. The lead agent maintains handoffs so the producer can review the game without reading tool source code or filling in forms.
 
-**使用顺序**　首次创建建议选私有仓库。只做游戏从第二册 1.1 开始。准备实现前，阅读第一册 5.6 和第二册 7.1。遇到目录或提交异常时，第三册 4.4 提供可复验的命令和处理办法。美术工作室为可选独立附件。
+**Reading order.** A private repository is recommended for a new game. Start at volume 2, section 1.1 for game development alone. Before implementation, read volume 1, section 5.6 and volume 2, section 7.1. For directory or commit problems, volume 3, section 4.4 provides reproducible checks and remedies. Art Studio is an optional, separate download.
 
-**V1.2 的范围**　模板含 MIT 许可、第三方范围说明和隐私反馈入口。资产和第三方工具需另行核实许可。旧版升级按差异合并，保留现有工程、资产与签收记录。
+**V1.2 scope.** The template includes an MIT license, third-party notices and a private reporting procedure. Verify licenses for assets and external tools separately. Upgrade by comparing changes and preserving the existing project, assets and acceptance records.
 
-## 01　三册分工
+## 01 What each volume covers
 
-| 手册 | 负责回答 | 适合何时查阅 |
+| Volume | Questions | When to use it |
 |---|---|---|
-| [第一册　开发方法论](Methodology.md) | 如何把创意变成可验证的玩法，如何决定投入、分工与验收 | 立项前通读 1–4 章，实施时查代码质量、Git 和资源管理，末章有单人与多人案例 |
-| [第二册　模板使用手册](Template.md) | 每个文件有何用途，每阶段制作人做什么，Agent 主动做什么 | 首次开局读 1–2 章，按第 3 章评审，按第 4 章看简报，第 5–7 章查文件，第 8 章恢复现场，第 9 章操作 Art Studio |
-| [第三册　技术参考手册](Reference.md) | 怎样配置、运行检查、理解每个字段和处理异常 | 调整项目规则、核对验收依据、定制或升级模板时按需检索 |
+| [1 · Development Methodology](Methodology.md) | How can you test a game idea, decide how much to invest, divide the work and accept results? | Read chapters 1–4 before starting. Consult code quality, Git and asset management during implementation. The final chapter has solo and multiplayer examples. |
+| [2 · Template Guide](Template.md) | What does each file do? What do the producer and agents handle at each stage? | Start with chapters 1–2. Use chapter 3 for reviews, 4 for the brief, 5–7 for files, 8 for recovery and 9 for Art Studio. |
+| [3 · Technical Reference](Reference.md) | How do you configure the project, run checks, interpret fields and troubleshoot? | Search when changing rules, checking acceptance evidence, customizing or upgrading. |
 
-## 02　第一次使用
+## 02 Your first session
 
-1. 从模板建立独立仓库，或复制启动包 `project/` 的全部内容。Codex 打开包含 `AGENTS.md` 和 `PROJECT.md` 的目录。
-2. 在第二册第 1.3 节复制首次会话指令。先取得一页设计和最小实验，再决定实现范围。
-3. 从本地 `brief/Brief.html` 查收结果。点击某个阶段查看预期成果，展开区域查看证据、未测项与下一步。将决定连同版本和范围发给主 Agent。
+1. Create a separate repository from the template or copy everything inside `project/` from the starter kit. Open the directory containing `AGENTS.md` and `PROJECT.md` in Codex.
+2. Copy the first-session prompt from volume 2, section 1.3. Review a one-page design and the smallest useful experiment before deciding what to implement.
+3. Open `brief/Brief.html` locally. Select a stage to see expected outcomes. Expand an area to inspect evidence, untested cases and next steps. Send your decision, version and scope to the lead agent.
 
-## 03　选择美术工作方式
+## 03 Choose an art workflow
 
-| 需求 | 起点 | 继续阅读 |
+| Need | Start here | Read next |
 |---|---|---|
-| 只开发游戏，或尚未决定美术路线 | [从 GitHub 模板创建游戏](https://github.com/ycr217/unity-codex-studio/generate)，直接开始设计 | 第二册第 1.3 节 |
-| 在游戏中使用既有工作室 | 先登记可信工作室，再在新游戏会话绑定一次，后续按单号交接 | 第二册第 1.5 节与第 9 章 |
-| 决定由谁制作、是否值得扩量 | 先约定一件样品及其镜头、预算和失败条件 | 第一册第 7.6 节 |
-| 核对环境、单据或异常 | 查看本机连接状态，按实际原因恢复 | 第三册第 5 章 |
-| 只维护资源库 | 单独打开本地 GameAssets 项目，无需创建游戏仓库 | 该工作室自带的操作手册 |
+| Develop the game alone or defer the art decision | [Create a game from the GitHub template](https://github.com/ycr217/unity-codex-studio/generate) and start designing | Volume 2, section 1.3 |
+| Use an existing studio | Register a trusted studio, bind the new game once in its session and use order IDs for handoffs | Volume 2, section 1.5 and chapter 9 |
+| Choose a maker or decide whether to scale up | Agree on one sample, its camera, budget and failure criteria | Volume 1, section 7.6 |
+| Check the environment, records or errors | Inspect local connection status and address the actual cause | Volume 3, chapter 5 |
+| Maintain only an asset library | Open the local GameAssets project independently. No game repository is needed | The studio’s own manual |
 
-游戏模板只附游戏端接驳工具。开始新游戏无需重复安装工作室、复制素材库或设置全局技能。
+The game template includes only the game side of the bridge. Each new game can use the existing studio without reinstalling it, copying the library or setting global skills.
 
-**阅读形式**　GitHub 使用 Markdown。离线版从 `Guide/Handbook.html` 进入，三册支持搜索、章节跳转和打印。压缩包另附两份虚构项目快照。旧版单册地址保留为本总览。
+**Reading formats.** Read Markdown on GitHub. Open `Guide/Handbook.html` offline to search, navigate and print the three volumes. The starter archive also includes two fictional project snapshots. The former single-volume address now opens this overview.
 
-**附录**　[参考项目与调研取舍](Research.md)　·　[专业岗位速查](../Team.md)　·　[简报维护约定](../brief/README.md)
+**Appendices** · [Research and design decisions](Research.md) · [Team roles](../Team.md) · [Brief maintenance](../brief/README.md)

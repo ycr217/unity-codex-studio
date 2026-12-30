@@ -1,446 +1,448 @@
-# Unity × Codex 模板使用手册
+# Unity × Codex Template Guide
 
-第二册　项目操作与文件说明　·　V1.2　·　[开发方法论](Methodology.md)　·　[技术参考手册](Reference.md)　·　[手册总览](Handbook.md)
+**English** · [简体中文](Template.zh-CN.md)
 
-**日常入口只有两处**　制作人在 Codex 主会话交代目标、讨论取舍并确认范围，在本地浏览器打开 `brief/Brief.html` 查收成果。第一次使用读第 1、2 章。以后按阶段查第 3 章，验收时看第 4 章。第 5 至 7 章可按文件名检索。第 8 章处理异常和交接。仅使用游戏项目时可跳过第 9 章。
+Volume 2 · Project operations and file guide · V1.2 · [Development Methodology](Methodology.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
 
-| 当前需要 | 去哪里 | 读完应能做什么 |
+**Two places cover daily work.** As producer, use the main Codex conversation to set goals, weigh options and confirm scope. Open `brief/Brief.html` in a local browser to review results. Start with chapters 1 and 2. Return to chapter 3 for your current stage and chapter 4 for acceptance. Search chapters 5–7 by filename. Chapter 8 covers troubleshooting and handoffs. Skip chapter 9 if you only use the game project.
+
+| What you need | Where to look | What you can do afterward |
 |---|---|---|
-| 从空白模板开始 | 第 1 章 | 创建独立游戏，提交首轮指令 |
-| 判断哪些事需要本人处理 | 第 2 章 | 授权一项工作，保留必要决定 |
-| 判断本周应等到什么 | 第 3 章 | 按当前阶段检查成果并决定是否继续 |
-| 了解进展、安排个人时间 | 第 4 章 | 从简报找出实测缺口、待办、预计投入和外部等待 |
-| 查一个仓库自带文件 | 第 5 章 | 定位 53 个文件及 19 个专业岗位各自的用途 |
-| 查开发过程中出现的记录 | 第 6 章 | 判断 21 类记录何时建立、复用、更新或保留 |
-| 查 Unity 工程、模型、缓存与启动包示例 | 第 7 章 | 区分需要提交、另行备份和可重新生成的内容 |
-| 更换会话、改向或发现记录不对 | 第 8 章 | 发起核查并恢复当前工作 |
-| 连接工作室、发单、收货或断开 | 第 1.5 节和第 9 章 | 选择工作方式，跟踪两类可选单据与在游戏中的验收结果 |
+| Start with a blank template | Chapter 1 | Create a separate game and send the first prompt |
+| Decide what needs your attention | Chapter 2 | Authorize work while keeping key decisions in your hands |
+| Know what to expect this week | Chapter 3 | Review results for your stage and decide whether to continue |
+| Check progress and plan your time | Chapter 4 | Find test gaps, pending work, estimated effort and external delays in the brief |
+| Look up a file that ships with the repository | Chapter 5 | Identify the purpose of each of the 53 original files and 19 specialist roles |
+| Look up a record created during development | Chapter 6 | Know when to create, reuse, update or retain each of 21 record types |
+| Locate Unity files, models, caches and starter examples | Chapter 7 | Decide what to commit, back up separately or regenerate |
+| Change sessions, change direction or investigate incorrect records | Chapter 8 | Request a check and resume work |
+| Connect to Art Studio, place an order, receive a delivery or disconnect | Section 1.5 and chapter 9 | Choose a workflow and track the two optional record types and in-game acceptance |
 
-## 01　从空白模板开始
+## 01 Start with a blank template
 
-### 1.1　选择一条建立路径
+### 1.1 Choose how to set up the project
 
-**从 GitHub 开始**　在[模板仓库](https://github.com/ycr217/unity-codex-studio)选择 **Use this template → Create a new repository**，为游戏单独命名，核对所属账号，建议新游戏选 Private。克隆生成的游戏仓库，在新目录工作。模板仓库留作下一个项目的起点。每款游戏拥有独立历史。
+**From GitHub.** In the [template repository](https://github.com/ycr217/unity-codex-studio), choose **Use this template → Create a new repository**. Give the game its own name and check the owner account. We recommend Private for new games. Clone the generated repository and work in the new directory. Keep the template as a starting point for your next project. Each game has its own history.
 
-**从离线包开始**　先完整解压。把 `project/` 内的全部内容复制到新游戏目录，包含以点开头的文件和文件夹。压缩包最外层的说明和 `examples/` 留在游戏目录之外。若要使用 Git，在这个新根目录建立一次仓库。初始提交、远程推送按实际授权处理。
+**From the offline package.** Extract the entire archive. Copy everything inside `project/` to a new game directory, including files and folders whose names start with a dot. Leave the top-level instructions and `examples/` outside the game directory. To use Git, initialize one repository at this new root. Make the initial commit and push to a remote only as authorized.
 
-**已有工程**　先只读对照当前游戏及未提交文件。按差异引入需要的模板资料，保留原来的游戏、版本、素材和决定。重新立项时单独建仓，未明确沿用的旧决定、资产和授权不带入新项目。
+**Existing project.** Start with a read-only comparison of the current game, including uncommitted files. Merge the template material you need by reviewing the differences. Preserve the existing game, versions, assets and decisions. For a fresh start, create a separate repository. Carry forward only the decisions, assets and permissions explicitly designated for reuse.
 
-**启动选择**　GitHub 自动提供的 Source code 与模板工作树对应。Release 中的游戏 ZIP 另带两份虚构教学快照。独立工作室位于 Art Studio ZIP。游戏设计可以先进行，只有连接工作室或独立管理素材时才需要 Python。只使用工作室的开发者直接阅读其 `GameAssets/Guide/Studio.html`。
+**Choose a download.** GitHub's automatic Source code archive contains the template working tree. The game ZIP on the release page adds two fictional examples. The Art Studio ZIP contains the separate studio. You can begin game design immediately. Python is required only to connect to the studio or manage assets independently. If you only use the studio, go straight to `GameAssets/Guide/Studio.html` in that package.
 
-**第一次应当看到什么**　审阅工具后，在游戏根运行 `node Studio/memory.cjs check` 和 `node Studio/memory.cjs next`。空模板应处于概念阶段，能看到下一项工作。`review` 返回 2 表示尚缺评审依据。没有 `Game/`、`Docs/` 或制作订单符合初始状态。空模板不含可直接打开的 Unity 游戏。
+**What to expect.** After reviewing the tools, run `node Studio/memory.cjs check` and `node Studio/memory.cjs next` from the game root. A blank template should show the concept stage and the next task. A `review` exit code of 2 means evidence for review is still missing. A new template has no `Game/`, `Docs/` or production orders. It contains no playable Unity project yet.
 
-### 1.2　打开正确的目录
+### 1.2 Open the right directory
 
 ```text
-新游戏/                    ← Git 根目录，也是 Codex 打开的目录
+NewGame/                  ← Git root and the directory to open in Codex
   README.md
   LICENSE     THIRD_PARTY_NOTICES.md     SECURITY.md
   AGENTS.md
   PROJECT.md
   Team.md
-  .agents/    .codex/     ← 项目技能和岗位配置
+  .agents/    .codex/     ← Project skill and role configurations
   .gitattributes   .gitignore
-  Guide/      Studio/     ← 三册手册和本地工具
-  brief/Brief.html        ← 当前制作人简报
-  Docs/                   ← 第一份项目记录出现时才建立
-  Game/                   ← 按需创建 Unity 工程后才出现
+  Guide/      Studio/     ← Three manuals and local tools
+  brief/Brief.html        ← Current producer brief
+  Docs/                   ← Created with the first project record
+  Game/                   ← Appears when you create a Unity project
 ```
 
-1. 用 Codex 打开包含 `AGENTS.md` 和 `PROJECT.md` 的目录。若只看到 `project/` 和 `examples/`，向下进入 `project/`。若只看到 Assets、Packages、ProjectSettings，返回游戏仓库根。
-2. 核对模板来源及项目配置。仅在信任该副本时启用客户端支持的本地配置和钩子。工具使用 Node.js 内置模块，建议选用受维护的 LTS 版本，无需安装 npm 依赖。模板不安装 Unity、联网服务或美术工具。
-3. 双击 `Guide/Handbook.html` 打开离线总览，双击 `brief/Brief.html` 查看空白简报。GitHub 网页直接阅读 Markdown。离线阅读保留原目录结构，便于三册相互跳转。
-4. 技术准备时再用 Unity Hub 打开或建立 `Game/`。确认工程放在这个目录内，避免嵌套第二个同名文件夹或另建 Git 仓库。已有工程根路径不同，记录实际位置并调整忽略规则。
+1. Open the directory containing `AGENTS.md` and `PROJECT.md` in Codex. If you see only `project/` and `examples/`, enter `project/`. If you see only Assets, Packages and ProjectSettings, go back up to the game repository root.
+2. Check the template source and project settings. Enable supported local configuration and hooks only if you trust this copy. The tools use built-in Node.js modules. Choose a maintained LTS release. There are no npm dependencies to install. The template installs no Unity software, online services or art tools.
+3. Double-click `Guide/Handbook.html` for the offline overview and `brief/Brief.html` for the blank brief. Read Markdown directly on GitHub. Keep the directory structure intact offline so links between volumes work.
+4. During technical setup, use Unity Hub to open or create `Game/`. Put the project directly in that folder. Avoid a second nested folder with the same name or an extra Git repository. If an existing project uses another root, record the actual path and adjust ignore rules.
 
-### 1.3　首次会话
+### 1.3 First session
 
-下列指令适用于新游戏。可在末尾补一条已知限制，例如仅支持两人同机或每局不超过五分钟。没有具体玩法时，先说明希望玩家经历的时刻即可。
+Use this prompt for a new game. Add a known constraint at the end, such as local two-player play only or a five-minute round limit. If you have no specific mechanic yet, describe a moment you want players to experience.
 
 ```text
-请从项目根接手，使用项目工作流。先核实模板是否完整，说明当前阶段和可用能力。
-本轮只做设计，允许维护项目记录和制作人简报。每次只讨论一个会改变方向的问题。
-从玩家的一次具体选择开始，写清代价、可见结果、重玩理由、反例和最小实验。
-完成一页设计草案后停下，等待我确认实验范围。暂不创建工程、实现玩法或推送。
+Use English for the conversation and producer brief. Take over from the project root using the project workflow. Check that the template is complete and report the current stage and available capabilities.
+Work on design only this round. You may maintain project records and the producer brief. Discuss one question that could change the direction at a time.
+Start with one concrete player choice. Describe its cost, visible result, reason to replay, a counterexample and the smallest useful experiment.
+Stop after drafting a one-page design and wait for me to confirm the experiment scope. Do not create a project, implement gameplay or push yet.
 ```
 
-**初次检查的预期**　全新副本处在 01 概念与方向，采用轻量路径，尚未构建、尚未评估，没有活动任务或待决决定。最初没有 Docs 和 Game 很正常。工具能够检查结构时，主 Agent 应报告检查结果。当前没有可运行版本，无需为得到通过标志而补造资料。
+**Initial check.** A fresh copy starts at 01 Concept and direction on the minimal track. There is no build, assessment, active task or pending decision. It is normal for Docs and Game to be absent. When structural checks are available, the lead agent should report the results. There is no runnable version yet. Never invent records to make a check pass.
 
-**首次交付的预期**　形成可描述的循环后，主 Agent 建立 `Docs/Design/GDD.md`，更新项目索引与简报。若第一轮事实仍不足，应只列已确认事项、分歧及下一个问题。出现可暂停后独立继续的工作才需要 T，重大取舍才需要 D。
+**First delivery.** Once the gameplay loop can be described, the lead agent creates `Docs/Design/GDD.md` and updates the project index and brief. If there is too little information after the first round, list only confirmed facts, disagreements and the next question. Create a T when work can be paused and resumed independently. Reserve a D for consequential decisions.
 
-### 1.4　以后怎样继续
+### 1.4 Resume later
 
-无需重复启动指令。回到同一个游戏仓库，给出本次目标和结束条件即可。更换会话时可以直接说以下内容。
+There is no need to repeat the startup prompt. Return to the same game repository and specify the goal and stopping point for this round. When starting another session, try this prompt.
 
 ```text
-继续上次已批准的任务。先核对当前版本、保留文件和最后一项失败。
-只完成原定范围。到可试玩、遇到阻断或用尽授权额度时停下汇报。
+Continue the last approved task. First check the current version, reserved files and most recent failure.
+Stay within the original scope. Stop and report when the result is playable, you hit a blocker or you reach the authorized limit.
 ```
 
-只想了解情况时，明确说“只读核对，不修改项目”。只读问答不会更新快照。若刚在编辑器手动调整过内容，说明已改路径和期望保留的结果。Agent 应自行核对工作区实际差异。
+For a status check, say “Read-only review. Do not change the project.” Read-only questions leave the snapshot unchanged. If you recently edited something in the Editor, identify the paths and results to preserve. The agent should check the actual workspace differences independently.
 
-### 1.5　按需连接本机 Art Studio
+### 1.5 Connect to local Art Studio when needed
 
-**只做游戏时直接进入第 2 章。** 模板默认独立使用。没有工作室、未装 Python、没有美术平台账号，都可以做设计、开发和项目检查。以后随时可连接。只使用工作室时，直接打开 GameAssets 项目，无需创建游戏。
+**For game development alone, go directly to chapter 2.** The template works independently by default. Design, development and project checks work without a studio, Python or an art platform account. You can connect later. For studio work alone, open the GameAssets project directly. No game is required.
 
-**已安装工作室时**　每款游戏只需从 GitHub 模板创建一个新仓库，将它克隆到与 GameAssets 彼此独立的目录。用 Codex 打开新游戏根目录，确认这是日常集成的主副本。把下面这段交给游戏主 Agent。
+**If the studio is installed**, create a new repository from the GitHub template for each game. Clone it into a directory separate from GameAssets. Open the new game root in Codex and confirm that this is the main checkout used for daily integration. Give the game’s lead agent the following prompt.
 
 ```text
-把这款游戏接入本机 Art Studio。先核对游戏根目录、稳定的项目代号和工作室位置。
-只绑定并告诉我实际连接结果、项目代号及是否已有订单。不要发单、生成素材或导入。
-如果已有冲突，保留原绑定并说明原因。
+Connect this game to the local Art Studio. Check the game root, stable project ID and studio location first.
+Only bind the game and tell me the actual connection result, project ID and whether any orders exist. Do not place orders, generate assets or import anything.
+If there is a conflict, preserve the existing binding and explain the cause.
 ```
 
-**预期结果**　Agent 返回 `connected`、项目代号和已有单据情况。新游戏应没有订单。连接本身不会建立设计、任务或美术目录。游戏端工具已随模板提供，工作室仍使用本机独立安装。首次使用，先在工作室会话说“请核实当前工作室，将它登记为本机游戏的查找位置，不绑定任何游戏”。主 Agent 在受信的工作室根执行 `python -B Tools/workflow.py register`，随后回到游戏提出绑定。若已登记则跳过。临时更换可用 `ART_STUDIO_ROOT`。接驳需要 Python 3.11 或以上。平台及建模工具留在工作室项目。
+**Expected result.** The agent returns `connected`, the project ID and the status of existing records. A new game should have no orders. Connecting alone creates no design, task or art directories. The template includes game-side tools. The studio remains a separate local installation. On first use, ask in the studio session, “Verify the current studio and register it as the location for games on this machine. Do not bind any games.” The lead agent runs `python -B Tools/workflow.py register` from the trusted studio root. Return to the game to request binding. Skip registration if already done. Use `ART_STUDIO_ROOT` for a temporary override. The bridge requires Python 3.11 or later. Keep platform and modeling tools in the studio project.
 
-**停止条件**　返回 `available` 代表工作室可用但尚未绑定，`standalone` 代表此处暂时找不到工作室。若遇到同名项目或目录冲突，先核对哪个目录应当接单。可继续独立开发。工作室不可达时无法凭此判断旧绑定是否仍存在。首次委托和切换项目见第 9 章。
+**When to stop.** A result of `available` means the studio is reachable but the game is unbound. A result of `standalone` means no studio can currently be found here. For project name or directory conflicts, first check which directory should receive orders. Independent development can continue. An unreachable studio leaves the status of any previous binding unknown. See chapter 9 for the first commission and switching projects.
 
-## 02　制作人与 Agent 如何协作
+## 02 How the producer and agents work together
 
-### 2.1　每轮的责任边界
+### 2.1 Responsibilities in each round
 
-| 时点 | 制作人负责 | 主 Agent 在获准任务中主动完成 |
+| When | Producer | Lead agent during authorized work |
 |---|---|---|
-| 接手 | 说明目标、约束、不可改路径、投入上限 | 读取规则和索引，核对分支、当前提交、暂存、未暂存及未跟踪改动、现有版本和中断写入 |
-| 开工 | 确认影响体验或范围的关键选择 | 确定当期资料，复用原件，必要时建任务，写明目标、反例、演示、恢复办法和停止条件 |
-| 执行 | 处理需要判断的例外，完成本人保留工作 | 检查依赖和开工条件，安排必要专业岗位，控制文件归属，集成并在可用环境复测 |
-| 出现变化 | 决定预算、方向、不可逆操作或外部承诺 | 主动报告严重风险，更新依据、失败尝试与未测项，暂停受影响部分 |
-| 交付 | 打开简报，按入口试玩或复查样件 | 核实证据，整理正式记录，刷新简报，说明检查结果、限制和下一停点 |
-| 验收后 | 明确本版接受范围与下一项许可 | 保存原始确认的来源和边界，更新签收历史或决定，重新同步简报。无许可的部分停下 |
+| Taking over | State goals, constraints, protected paths and effort limits | Read rules and index. Check the branch, current commit, staged, unstaged and untracked changes, existing versions and interrupted writes |
+| Starting work | Confirm key choices affecting the experience or scope | Identify current material, reuse originals and open a task if needed. Specify the goal, counterexample, demo, recovery plan and stopping point |
+| Execution | Resolve exceptions requiring judgment and complete work you reserved | Check dependencies and prerequisites, assign specialists as needed, manage file ownership, integrate and retest in the available environment |
+| Changes | Decide on budget, direction, irreversible actions and external commitments | Report serious risks promptly, update evidence, failed attempts and untested items, and pause affected work |
+| Delivery | Open the brief and use the supplied entry point to play or inspect the sample | Verify evidence, organize official records, refresh the brief and report checks, limitations and the next stopping point |
+| After acceptance | Specify what you accept for this version and authorize the next step separately | Save the source and limits of the original confirmation, update acceptance history or the decision and resync the brief. Stop where permission ends |
 
-“主动完成”指项目工作流对一次实际、可写任务的要求。客户端、工具和权限可能限制执行。若无法完成，主 Agent 应报告未做的部分、影响和恢复办法。结束会话后没有常驻服务继续工作，也没有后台监控 Unity 的进程。
+The lead agent takes these steps proactively during actual work with write access. The client, tools and permissions may limit execution. If a step is unavailable, the lead agent should explain what was skipped, the impact and how to recover. No service keeps working after the session ends. No background process monitors Unity.
 
-### 2.2　哪些事由工具完成
+### 2.2 What the tools handle
 
-| 执行者 | 实际作用 | 不会自动发生的事 |
+| Who or what | What it does | Limits |
 |---|---|---|
-| 主 Agent | 判断需要哪些资料，读取原件，撰写结果，依据实际测试评估，调用工具 | 未观察到的试玩、成本与签收不能推断 |
-| 专业 Agent | 按派工返回分析、候选文件或指定补丁及证据 | 不改正式记录、共享场景、Prefab、包和项目设置，不自行发布或继续派工 |
-| 本地脚本 | 被调用后建立骨架，检查引用与评审条件，计算任务和决定列表，生成简报 | 不会主动读懂游戏、估算工期、跑 Unity、替人判断好玩或推进阶段 |
-| 可选钩子 | 从项目根开始会话时提示接手，发现登记中但未收尾的写入时可提醒一次 | 无法捕获未登记的改动，突然断电或强制结束时不能保证保存 |
+| Lead agent | Chooses relevant material, reads originals, writes results, assesses actual tests and calls tools | Cannot infer unobserved playtests, costs or acceptance |
+| Specialist agent | Returns assigned analysis, candidate files or a specific patch with evidence | Leaves official records, shared scenes, prefabs, packages and project settings to the lead. Cannot publish or delegate further |
+| Local scripts | When invoked, create outlines, check references and review conditions, compile task and decision lists and generate the brief | Cannot independently understand the game, estimate schedules, run Unity, judge enjoyment or advance stages |
+| Optional hooks | Prompt a handoff when a session starts at the project root and can issue one reminder about a registered unfinished write | Cannot capture unregistered changes or guarantee a save after power loss or forced termination |
 
-日常由一个主 Agent 负责一项交付。可委派且有必要时，通常使用 0 至 2 位专业 Agent。一个问题只给足够的上下文、可写路径、禁止路径和验收标准。共享文件由主 Agent 统一修改。岗位不可用时要说明实际执行者和缺少的独立复核。
+One lead agent normally handles one deliverable. When delegation is available and useful, the lead typically uses zero to two specialists. Give each one question with enough context, writable paths, prohibited paths and acceptance criteria. The lead agent handles all shared edits. If a role is unavailable, identify who actually did the work and which independent checks are missing.
 
-### 2.3　怎样控制决定数量
+### 2.3 Keep the number of decisions manageable
 
-| 发生的事 | 主 Agent 应写到哪里 | 是否需要单独决定 |
+| Event | Where the lead agent records it | Separate decision? |
 |---|---|---|
-| 确认一次普通操作或已有规则的含义 | 现行 GDD 或对应规则页，必要时补反例用例 | 通常无需 |
-| 某次试验失败、修正数值、换一种实现 | 当前任务 T 的变更、验证和时间线 | 沿用同一张 T |
-| 对本阶段某版本表示接受、暂停或退回 | PROJECT 的阶段历史及简报 | 一般无需新建 D |
-| 多系统共用的长期取舍、昂贵反转、批量或特定交付许可 | 一项提案一个 D，确认时更新原编号，规则页引用有效结论 | 需要可追溯依据 |
-| 尚未决定的不同意见 | 记录选项、建议、影响和需要决定的时点 | 重大问题保留 proposed，沉默不生效 |
+| Clarification of a routine action or existing rule | Current GDD or relevant rules page, with a counterexample test if needed | Usually unnecessary |
+| Failed experiment, tuning change or alternative implementation | Changes, verification and timeline on the current task T | Reuse the same T |
+| Acceptance, pause or rejection of a version at this stage | Stage history in PROJECT and the brief | Usually no new D |
+| Long-term choice shared across systems, expensive reversal, batch approval or permission for a specific delivery | One D per proposal. Update the same ID on confirmation and cite the effective outcome on the rules page | Requires traceable evidence |
+| Unresolved disagreement | Record options, recommendation, impact and when a decision is needed | Keep significant issues proposed. Silence grants no approval |
 
-**T 是一项可恢复的工作。D 是一项需要追溯的决定。** 文件名中的数字只是唯一编号。短问题无需一问一档。分歧已解决时，把结论放进现行规则，保留旧证据即可。
+**A T tracks resumable work. A D tracks a decision that needs a history.** Numbers in filenames are unique identifiers only. Short questions need no individual files. Once a disagreement is resolved, put the conclusion in the current rules and retain the earlier evidence.
 
-### 2.4　哪些事需要明确许可
+### 2.4 What requires explicit permission
 
-制作人保留创作方向、取舍、风险、费用、体验与美术签收、批量投入和对外交付决定。外部传输、付费、破坏性操作、推送、上传、提审和发布均须在授权范围内。一次许可可覆盖明确的一组操作，主 Agent 需核对原范围和剩余额度。编辑、验证、提交、推送与公开发布分开说明。
+The producer controls creative direction, trade-offs, risk, costs, acceptance of gameplay and art, batch production and external delivery. External transfers, paid operations, destructive actions, pushes, uploads, submissions for review and releases all require appropriate authorization. One approval may cover a clearly specified set of operations. The lead agent checks its original scope and remaining allowance. Discuss editing, verification, commits, pushes and public release separately.
 
 ```text
-本轮目标是让新局不再接收上一局的计分请求。只处理这一项。
-计分规则模块由我编写。请保留该路径，准备边界测试、集成和简报。
-允许本地验证。若需要更改协议、迁移存档或动用外部服务，先停下说明影响。
+The sole goal this round is to stop a new match from accepting scoring requests from the previous match.
+I will write the scoring rules module. Reserve that path for me and prepare boundary tests, integration and the brief.
+Local verification is allowed. Stop and explain the impact before changing the protocol, migrating saves or using external services.
 ```
 
-技术参与可以从编写一条核心规则、定义正常与异常输入或审查一处数据归属开始。主 Agent 负责整合与复测。自己编写的模块仍需在最终环境检查。
+To get involved technically, start by writing a core rule, defining valid and invalid inputs or reviewing who owns a piece of data. The lead agent integrates and retests the result. Modules you write also need verification in the final environment.
 
-## 03　七阶段操作指南
+## 03 A guide to the seven stages
 
-### 3.1　先选择当前要评审的成果
+### 3.1 Choose what to review now
 
-新游戏默认轻量路径 `minimal`。当另一个实现者无法从一页设计判断正确结果，或修改已经频繁牵动多个系统时，补充必要规则并考虑标准路径 `standard`。由主 Agent 说明切换原因、缺少的资料和成本。验证强度按风险单独确定。
+New games default to the `minimal` track. If another developer cannot infer the correct result from the one-page design, or changes often affect multiple systems, add the necessary rules and consider the `standard` track. The lead agent explains why to switch, what material is missing and what it will cost. Set the depth of verification separately according to risk.
 
-| 阶段 | 制作人当期应收到的东西 | 轻量的主要依据 | 标准的主要依据 |
+| Stage | What the producer should receive | Main evidence on the minimal track | Main evidence on the standard track |
 |---|---|---|---|
-| 01 概念与方向 | 一页能复述的玩法和最小实验 | GDD | GDD |
-| 02 系统设计 | 正常、边界、失败各一次推演 | 更新原 GDD | Systems |
-| 03 技术准备 | 可重复的启动、检查和恢复步骤 | PROJECT 的 Baseline | Architecture，另记基线 |
-| 04 预制作 | 一局原型或一段代表性样件 | T、试玩或切片三选一 | 试玩或切片，另加路线图 |
-| 05 正式生产 | 本批可玩差异和旧路径复测 | T | T |
-| 06 收敛与打磨 | 范围冻结、完整路径和遗留风险 | T 或打磨清单 | 打磨清单 |
-| 07 发布与维护 | 可定位、可验证、可恢复的候选 | 候选记录 | 候选记录 |
+| 01 Concept and direction | One page of gameplay you can explain and a minimal experiment | GDD | GDD |
+| 02 Systems design | A walkthrough of a normal case, a boundary case and a failure | Update the existing GDD | Systems |
+| 03 Technical setup | Repeatable steps to start, check and recover | Baseline in PROJECT | Architecture and a separate baseline |
+| 04 Pre-production | A one-round prototype or a representative slice | A T, playtest or slice | A playtest or slice plus a roadmap |
+| 05 Production | Playable changes in this batch and retests of existing paths | T | T |
+| 06 Scope freeze and polish | Frozen scope, a complete playthrough and remaining risks | T or polish checklist | Polish checklist |
+| 07 Release and support | A candidate you can locate, verify and restore | Candidate record | Candidate record |
 
-表中列本次评审的核心材料。正文沿用既有设计和技术基线，发生重大决定、独立实施或额外风险时再增加专项页。即使以试玩或切片作为评审对象，可独立恢复的实施工作仍用 T 交接。每阶段均由主 Agent 更新 `PROJECT.md` 及简报，下文只列新增或重点变化。
+The table lists the main material for each review. Continue using the existing design and technical baseline. Add dedicated pages for consequential decisions, independent implementation work or extra risk. Even when reviewing a playtest or slice, use a T to hand off implementation work that can resume independently. The lead agent updates `PROJECT.md` and the brief at every stage. The sections below highlight additions and major changes.
 
-轻量项目确认 01 后可将 02、03 的检查合并到第一次获准的原型工作中，在 04 一起交付。无需为每一项额外开会或补造签收。已存在的阻断、暂停及失败仍须处理。标准路径按顺序核对资料和前序确认。
+After confirmation of 01, a minimal project can combine checks for 02 and 03 with the first authorized prototype and deliver them together in 04. No extra meetings or artificial sign-offs are needed for individual checks. Existing blockers, holds and failures still need attention. The standard track checks records and prior confirmations in sequence.
 
-### 3.2　01 概念与方向
+### 3.2 01 Concept and direction
 
-**制作人提供**　想让哪类玩家在什么场景下做出什么选择。说明一项必须保留的体验、一项希望避免的体验和已知限制。暂时不确定的内容可以直接标明。
+**Producer input.** Which players should face what choice, and in what situation? Describe one experience to preserve, one to avoid and any known constraints. Label uncertainties openly.
 
-**主 Agent 主动完成**　先读当前方向和已确认的限制。每轮只追问一个会改变设计的问题。对照两种行动的代价、反馈与下一步，提炼一页 GDD，记录本轮不做项、反例、验证方法和停止条件。简报说明尚无可玩版本。
+**Lead agent.** Read the current direction and confirmed constraints first. Ask about one issue per round that could change the design. Compare the costs, feedback and next steps of two actions. Distill the result into a one-page GDD with exclusions for this round, a counterexample, a verification method and stopping conditions. State in the brief that no playable build exists yet.
 
-**制作人检查**　离开文档能否复述第一分钟、为何愿意重来，以及什么现象会推翻当前想法。只有题材或系统名称时，继续推演。确认方向后再授权实验。
+**Producer review.** Can you describe the first minute from memory, explain why you would try again and identify an observation that would disprove the idea? If you have only a theme or system name, keep working through the scenario. Confirm the direction before authorizing an experiment.
 
-**答复示例**　“接受 G1 中的等待与绕路选择。先在纸上验证等待代价，暂不做关卡和角色模型。”
+**Sample reply.** “I accept the choice between waiting and taking a detour in G1. Test the cost of waiting on paper first. Leave levels and character models for later.”
 
-### 3.3　02 系统设计
+### 3.3 02 Systems design
 
-**制作人提供**　对胜负、失败代价、公平性及不能改变的行为排序。对会直接影响玩家结果的歧义作出选择。
+**Producer input.** Prioritize win and loss conditions, the cost of failure, fairness and behavior that must stay unchanged. Resolve ambiguities that directly affect player outcomes.
 
-**主 Agent 主动完成**　读 GDD 及有效决定，推演一次正常流程、一次边界、一次失败。列出隐藏依赖，例如重开、重复提交、奖励归属。轻量直接修订 GDD，标准建立 `Docs/Design/Systems.md`。多处共用的规则才抽出单独系统页。需独立重复的试验另建 X 记录。
+**Lead agent.** Read the GDD and active decisions. Walk through a normal case, a boundary case and a failure. List hidden dependencies such as restarting, duplicate submissions and reward ownership. Update the GDD directly on the minimal track. On the standard track, create `Docs/Design/Systems.md`. Give a rule its own system page only when multiple areas share it. Create a separate X record for an experiment that must be independently repeatable.
 
-**制作人检查**　给两次相同输入，能否推演出一致结果。若每次总有一条最优路线，返回 01 调整选择。若只是缺少引擎或网络证据，定义 03 的实验即可。
+**Producer review.** Do identical inputs produce consistent results in two walkthroughs? If one route always wins, return to 01 and revise the choice. If only engine or networking evidence is missing, define an experiment for 03.
 
-**答复示例**　“同一件物品在同一局只计一次。重开后新物品可重新计分。先验证重发和跨局迟到，不增加奖励系统。”
+**Sample reply.** “Score an item only once per match. New items can score again after a restart. Test retries and late arrivals from a previous match first. Leave out the reward system.”
 
-### 3.4　03 技术准备
+### 3.4 03 Technical setup
 
-**本阶段的可见成果**　主 Agent 按第 7.1 节建立最少的实际目录，运行 `node Studio/layout.cjs Game`，将已核实的路径、测试和例外记到 `PROJECT.md` 的 Baseline。缺少工程时说明尚未核实的事项。无需另建目录规划文档。
+**Visible outcome.** The lead agent creates the minimum directories needed under section 7.1, runs `node Studio/layout.cjs Game` and records verified paths, tests and exceptions under Baseline in `PROJECT.md`. If no project exists, specify what remains unverified. A separate directory plan is unnecessary.
 
-**制作人提供**　目标设备、共用技术限制、允许安装或调用的工具、预算和本人保留的代码模块。必要时提供实际测试设备。
+**Producer input.** Specify target devices, shared technical constraints, tools approved for installation or use, budget and code modules you reserve for yourself. Supply actual test devices when needed.
 
-**主 Agent 主动完成**　核实实际工程与编辑器版本、包锁、入口和恢复点。在获准范围内准备 `Game/`，把可复现步骤写入 Baseline。标准路径建立架构页，解释一项操作从输入到裁决、显示和重置的过程。联网、存档等边界按风险前置。验证编译、启停和最小断言，分开报告未运行项目。
+**Lead agent.** Verify the actual project, Editor version, package lock, entry point and recovery point. Prepare `Game/` within the authorized scope and write reproducible steps in Baseline. On the standard track, create an architecture page tracing one action from input through resolution, display and reset. Address boundaries such as networking and saves early when warranted by risk. Check compilation, start and stop behavior and a minimal assertion. Report unrun checks separately.
 
-**制作人检查**　是否知道 Unity 打开哪个目录、进入哪个场景、怎样验证和退回。无法启动时优先处理环境或缩小试验。纸面规则推演可继续，Unity 实测保留为未测。
+**Producer review.** Do you know which folder to open in Unity, which scene to enter, how to verify the result and how to roll back? If startup fails, fix the environment first or narrow the experiment. Paper walkthroughs can continue. Keep Unity checks marked untested.
 
-**答复示例**　“接受本机启动和空场景重开的基线。下一轮只实现一局原型，允许使用占位资源，不接入付费服务。”
+**Sample reply.** “I accept the baseline for local startup and restarting an empty scene. Implement only a one-round prototype next. Placeholder assets are fine. Keep paid services disconnected.”
 
-### 3.5　04 预制作
+### 3.5 04 Pre-production
 
-**制作人提供**　首轮要验证的一个主要问题、最低可读性、可用试玩者与设备、试作上限。决定是否值得制作一段接近最终品质的代表性样件。
+**Producer input.** Provide one main question for the first test, a minimum readability standard, available playtesters and devices and a limit on experimentation. Decide whether a representative slice approaching final quality is worth making.
 
-**主 Agent 主动完成**　核对 GDD、基线、规则及最近失败。实现或组织进入、选择、反馈、结束、重开的最短闭环，保留可复现入口。小型项目可用原 T 交付。若要独立记录试玩，在 play 中分开写行为与解释。切片 slice 还要写目标机位、品质、性能、工时、返工和单位成本。标准路径另建 Roadmap，只细化当前与下一项。
+**Lead agent.** Check the GDD, baseline, rules and most recent failure. Build or organize the shortest loop from entry through choice, feedback, ending and restart. Preserve a reproducible entry point. Small projects can deliver through the existing T. For a standalone playtest record, separate observed behavior from interpretation in play. For a vertical slice, also record the target camera, quality, performance, hours, rework and unit cost in slice. Add a Roadmap on the standard track, detailing only the current item and the next one.
 
-**制作人检查**　亲自连续完成两轮，观察选择是否发生。分清操作不清、规则失效、缺真人与品质不达标。可选择继续、改向、搁置或补测。批量前还要检查代表性样件、实际成本及范围上限。
+**Producer review.** Play two rounds in succession and observe whether the choice actually occurs. Distinguish unclear controls, broken rules, a lack of human testers and quality shortfalls. Continue, redirect, shelve or request more tests. Before scaling up, also check a representative sample, actual costs and scope limits.
 
-**答复示例**　“V0.5 只接受本机双端计分和重开。真人协作尚未判断。允许一次双人换位试验，完成后停下，不增加第二间房。”
+**Sample reply.** “For V0.5 I accept only scoring and restart across two local clients. Human cooperation is still unassessed. I authorize one test with two players swapping roles. Stop afterward and leave out the second room.”
 
-### 3.6　05 正式生产
+### 3.6 05 Production
 
-**制作人提供**　批准一项能在游戏中观察的改动、验收条件及不做项。批量时给出样件版本、数量、成本或返工上限和停点。
+**Producer input.** Approve one observable in-game change, acceptance conditions and exclusions. For a batch, specify the sample version, quantity, cost or rework cap and stopping point.
 
-**主 Agent 主动完成**　核对前序签收、有效范围、依赖和剩余额度。建立或继续 T，分派互不冲突的路径，集成后测试新行为、旧主路径和反例。任务中记录数量、变化、返工、证据、缺口及下一步。规则、资源和缺陷有变化时同步对应原件。
+**Lead agent.** Check prior sign-offs, active scope, dependencies and remaining allowance. Open or resume a T, assign nonoverlapping paths, integrate and test the new behavior, existing critical path and counterexample. Record quantities, changes, rework, evidence, gaps and next steps in the task. Update the original records for affected rules, assets and defects.
 
-**制作人检查**　先体验新变化，再复查一条以前可玩的路径。单项验收不自动增加下一批额度。回归失败时先修或退回，样件标准改变回 04。进入 06 前应能从头玩到结束并重新开始。
+**Producer review.** Try the new change first, then replay a previously working path. Acceptance of one item grants no further batch allowance. If regression checks fail, fix or revert first. Return to 04 if the sample standard changes. Before 06, you should be able to play from start to finish and restart.
 
-**答复示例**　“接受 B3 新房间的流程。旧房重开后提示消失，先修复并复测两个入口。暂停增加内容。”
+**Sample reply.** “I accept the flow of the new room in B3. The prompt disappears after restarting the old room. Fix that first and retest both entrances. Pause new content.”
 
-### 3.7　06 收敛与打磨
+### 3.7 06 Scope freeze and polish
 
-**制作人提供**　冻结必留项，逐项裁定可删范围，明确目标设备和允许保留的非阻断问题。新玩法转入下一版本候选清单。
+**Producer input.** Freeze essentials, decide individually what may be cut, and specify target devices and nonblocking issues that may remain. Move new gameplay ideas to the list of candidates for the next version.
 
-**主 Agent 主动完成**　对照原承诺和可玩版本，先列删减建议，再按严重程度修复。轻量可用 T，正式打磨用 polish。记录启动、完整路径、重开、退出、性能及适用的兼容性检查。保留缺陷复现和未测原因，多人游戏补齐目标规模实测。
+**Lead agent.** Compare original commitments with the playable build. Propose cuts first, then fix issues in order of severity. Use a T for minimal work or polish for a formal polish pass. Record startup, full playthrough, restart, exit, performance and relevant compatibility checks. Retain reproduction steps for defects and reasons for skipped tests. For multiplayer, complete tests at the target player count.
 
-**制作人检查**　从一次全新启动连续玩到结尾。关键阻断未清不能签收。实现缺陷回 05，玩法偏差回 02 或 04。确认剩余问题、影响和处理人后再准许生成候选。
+**Producer review.** Start fresh and play straight through to the end. Critical blockers prevent sign-off. Return to 05 for implementation defects, or 02 or 04 for gameplay discrepancies. Confirm remaining issues, impact and owners before authorizing a candidate build.
 
-**答复示例**　“F1 保留两间房和倒计时，删除未开工的装饰主题。目标设备完整路径通过后，只生成内部候选。”
+**Sample reply.** “For F1 keep both rooms and the countdown. Cut the decorative theme that has yet to start. Once the full path passes on the target device, produce an internal candidate only.”
 
-### 3.8　07 发布与维护
+### 3.8 07 Release and support
 
-**制作人提供**　明确目标为内部归档、指定人测试还是公开发行。按版本、渠道、操作和时间范围给出授权。确认支持责任和回退条件。
+**Producer input.** Specify whether the goal is internal archiving, testing by named people or public release. Limit authorization by version, channel, operation and time window. Confirm support responsibilities and rollback conditions.
 
-**主 Agent 主动完成**　每个不可变候选建立一份 release，绑定源码、依赖、构建、位置、校验值和恢复办法。记录新装、升级、兼容、启动、完整游玩与恢复演练。若有实际渠道要求则维护 Distribution。仅对发生过的交付记录回执。热修开任务，内容变化换候选号并复验。
+**Lead agent.** Create one release record per immutable candidate, linking source, dependencies, build, location, checksum and recovery steps. Record fresh install, upgrade, compatibility, launch, complete playthrough and recovery rehearsal results. Maintain Distribution when a real channel requires it. Record receipts only for actual deliveries. Open a task for a hotfix. Assign a new candidate ID and repeat verification when content changes.
 
-**制作人检查**　能找到最终包，知道如何恢复、由谁处理遗留问题。内部项目完成可以停在归档。上传、商店提审和公开发布分别核对权限与回执。
+**Producer review.** Can you find the final package, explain how to restore it and identify who owns remaining issues? An internal project can finish at archiving. Check authorization and receipts separately for uploads, store submissions and public release.
 
-**答复示例**　“接受 RC1 内部归档。保留本次构建和恢复步骤，不上传、不向他人分发、不提交商店。”
+**Sample reply.** “I accept RC1 for internal archiving. Keep this build and the recovery steps. Do not upload, distribute to others or submit to a store.”
 
-### 3.9　多人项目的额外判断
+### 3.9 Additional decisions for multiplayer projects
 
-| 情形 | 可以继续做什么 | 应保留的限制 |
+| Situation | What can continue | Limits to record |
 |---|---|---|
-| 只有一名真人 | 纸面推演、单人分控、机器人、双进程技术验证 | 保留实际真人数和缺失角色。不能据此判断真实合作、竞争和乐趣 |
-| 可以完成最小真人组合 | 让不同真人承担关键角色，换位，再对照实际选择和等待 | 核对同版本技术结果、真人数、有效局数、角色覆盖和原始观察。早期小样本只支持本轮判断 |
-| 准备切片评审、扩量或进入 05 | 补齐多人规则页、技术与真人记录。量产另核样件和 D | 缺最小组合时保持已授权的可撤回试作，保留未评估，不扩量 |
-| 进入 06 和 07 | 用目标人数和目标环境复验完整路径 | 不把多次分开的双人试验相加为四人局。换版复核旧观察是否仍有效 |
+| Only one human available | Paper walkthroughs, one person controlling multiple roles, bots and two-process technical checks | Record the actual human count and missing roles. This cannot establish real cooperation, competition or enjoyment |
+| Minimum human group available | Assign key roles to different people, swap roles, then compare actual choices and waits | Check same-version technical results, human count, valid rounds, role coverage and raw observations. Small early samples support decisions for this round only |
+| Preparing for slice review, scaling up or entering 05 | Complete the multiplayer rules page and technical and human test records. Also check the sample and D for batch production | Without the minimum group, keep work limited to authorized reversible trials. Leave the experience unassessed and hold off on scaling up |
+| Entering 06 and 07 | Retest the full path with the target player count and environment | Separate two-player tests cannot add up to a four-player match. On version changes, check whether earlier observations still apply |
 
-例如计划四人、最小有效组合两人。暂时只有一名试玩者时，可完成重发、换局和双端一致性检查，保留试玩邀请条件。找到第二人后先观察最小互动。四人节奏和设备负载继续保留为未测。目标人数验证与批准制作多少关是两项独立结论。
+Suppose the game targets four players and the smallest meaningful group is two. With only one tester, you can check retries, match changes and consistency across two clients. Keep the criteria for recruiting playtesters. Once a second person is available, observe the minimum interaction first. Four-player pacing and device load remain untested. Verifying the target player count and approving a number of levels are separate decisions.
 
-## 04　用制作人简报管理进度
+## 04 Manage progress with the producer brief
 
-### 4.1　从打开页面到作出判断
+### 4.1 From opening the page to making a decision
 
-本地打开 `brief/Brief.html`。这是最近一次成功生成的快照。Agent 报告已更新后刷新浏览器。新项目先显示首轮交付与制作人评审，有真实工作后再显示变化、决定、区域和历史。
+Open `brief/Brief.html` locally. Choose **简体中文** for the Chinese interface. It shows the most recent successfully generated snapshot. Refresh the browser after the agent reports an update. A new project starts with the first deliverable and producer review. Changes, decisions, areas and history appear as real work accumulates.
 
-| 阅读顺序 | 在界面上的动作 | 应得出的判断 |
+| Reading order | What to do in the interface | What to determine |
 |---|---|---|
-| 1　确认对象 | 核对日期、修订或构建、当前阶段。点击顶部任一阶段 | 这一版应交付什么。点击只展示要求，不修改阶段 |
-| 2　看限制 | 展开“查看依据与边界”。空白页中为“查看本阶段文档” | 哪些证据已有、缺失或过期，能否开始评审 |
-| 3　核对成果 | 查看“本轮变化”和“验证入口”，按给出的场景、设备与步骤实际操作 | 新增行为是否可复现，旧路径是否退化 |
-| 4　按区域检查 | 在“各区域进展”选择“受阻和待验收”，点击“展开证据”。最后切回“全部” | 每个区域的负责者、结果、证据、缺口和下一项。未列出的模块不能默认为完成 |
-| 5　查看多人结论 | 多人项目展开“多人验证” | 技术、最小真人组合和目标人数分别验证到哪一步 |
-| 6　裁定分歧 | 展开“待制作人决定”中的备选与取舍，核实“已决定与影响” | 现在要选什么，延后会影响什么，何时必须复查 |
-| 7　安排参与时间 | 阅读“制作人投入”、外部等待和下一停点 | 现在能做的事、需要他人到场的事、等待条件，移入个人日历 |
-| 8　查旧结论 | 展开“阶段成果与签收”及存在时的“签收与退回记录” | 当前签收是否仍有效，哪次改动触发了复查 |
+| 1 Confirm the subject | Check the date, revision or build and current stage. Click any stage at the top | What this version should deliver. Clicking displays requirements and leaves the current stage unchanged |
+| 2 Check limits | Expand “Evidence and limits” (查看依据与边界) or “Stage documents” (查看本阶段文档) on a blank page | Which evidence is present, missing or stale and whether review can begin |
+| 3 Verify results | Read “Changes this round” (本轮变化) and “Verification entry point” (验证入口). Try the given scene, device and steps | Whether new behavior is reproducible and existing paths have regressed |
+| 4 Review by area | In “Progress by area” (各区域进展), select “Blocked and awaiting acceptance” (受阻和待验收), click “Expand evidence” (展开证据), then switch back to “All” (全部) | Owner, result, evidence, gaps and next item for each area. Unlisted modules have no implied completion status |
+| 5 Check multiplayer findings | Expand “Multiplayer verification” (多人验证) in multiplayer projects | Progress on technical checks, minimum human group tests and target player count tests separately |
+| 6 Resolve disagreements | Expand the options and trade-offs under “Awaiting producer decision” (待制作人决定) and check “Decisions and impact” (已决定与影响) | What to choose now, the impact of delay and when to revisit |
+| 7 Plan your time | Read “Producer effort” (制作人投入), external waits and the next stopping point | Put tasks you can do now, sessions requiring others and waiting conditions on your calendar |
+| 8 Check previous conclusions | Expand “Stage outcomes and sign-off” (阶段成果与签收) and “Sign-offs and returns” (签收与退回记录) when present | Whether current acceptance remains valid and which change triggered another review |
 
-“复制回复”只把可用草稿复制到剪贴板，或显示可选文字。编辑并发送给主 Agent 后才构成实际答复。页面上的展开、切换和复制不会修改游戏记录，也不会触发构建或发布。
+“Copy reply” (复制回复) copies an available draft to the clipboard or shows selectable text. It becomes a reply only after you edit and send it to the lead agent. Expanding, switching and copying on the page leave game records unchanged and trigger no build or release.
 
-### 4.2　如何读状态
+### 4.2 Read the status
 
-| 看到的状态 | 下一步 |
+| Status | Next step |
 |---|---|
-| 未通过 | 先核对失败版本与复现，决定返修、回退或终止 |
-| 未评估 | 找出未测项、缺失资料或旧证据。只允许边界清楚的有限试作 |
-| 有保留 | 确认风险和覆盖范围，安排解除条件。不要忽略受阻区域 |
-| 可送审 | 主 Agent 已提交本次依据，轮到制作人复现并作出判断 |
-| 已记录签收 | 查明具体版本与范围。核对是否另有下一项许可 |
+| Failed (未通过) | Check the failed version and reproduction steps first. Decide whether to fix, roll back or stop |
+| Unassessed (未评估) | Identify untested items, missing material or stale evidence. Allow only limited experiments with clear boundaries |
+| With reservations (有保留) | Confirm risks and coverage and set conditions for clearing concerns. Check blocked areas |
+| Ready for review (可送审) | The lead agent has submitted the evidence. The producer now reproduces the result and decides |
+| Sign-off recorded (已记录签收) | Identify the exact version and scope. Check for separate authorization to proceed |
 
-区域有待开始、进行中、受阻、待验收、已验收五种状态。例如“计分已验收”与“真人协作待验收”可以同时成立。单个区域已验收无法替代整阶段评审。阶段 04 也不代表总工期已完成七分之四。
+An area can be pending, in progress, blocked, awaiting acceptance or accepted. For example, scoring may be accepted while human cooperation awaits acceptance. Acceptance of one area cannot replace a full stage review. Stage 04 does not mean four sevenths of the schedule have elapsed.
 
-### 4.3　一次实际的阅读练习
+### 4.3 Practice reading a brief
 
-启动包的 `examples/Multiplayer.html` 展示虚构项目《电池快递员》V0.5。先看本轮变化，重复交付只加一次分。再看多人验证，只有一名真人分控，无法判断双人体验。最后看投入，确定试玩目标需 5 分钟，搭档就绪后试玩与复盘需 15 至 25 分钟。因此可在日历中分别留出两个时段，共计 20 至 30 分钟，招募等待另算。
+The starter package’s `examples/Multiplayer.html` shows V0.5 of the fictional game *Battery Couriers*. Start with this round’s changes. A duplicate delivery scores only once. Next, check multiplayer verification. One person controlled both roles, leaving the two-player experience unassessed. Finally, check effort. Setting the playtest goal takes 5 minutes. Once a partner is ready, playing and debriefing take 15–25 minutes. Reserve two time slots totaling 20–30 minutes, plus any wait for recruitment.
 
-第二份 `examples/Delivery/Delivery.html` 展示同一虚构项目的 RC1。查看阶段记录、样件与既有决定，可以追溯一次有限扩量和内部归档。此时已记录内部签收，仍没有公开发布许可。两份快照均为教学材料，GitHub 模板用户可直接按本节与第一册第 9 章理解结果。
+The second example, `examples/Delivery/Delivery.html`, shows RC1 of the same fictional game. Stage records, samples and existing decisions let you trace a limited expansion and an internal archive. Internal acceptance has been recorded. Public release still needs authorization. Both snapshots are teaching material. GitHub template users can follow this section and chapter 9 of volume 1 to understand the results.
 
-**联动项目的阅读方法**　先看美术区域的单号和下一位负责人，再判断是否轮到本人。显示“工作室已交付，游戏机位未测”时，可等主 Agent 完成接入验证。出现“待验收”且已有构建和查看入口时，再安排看样。简报按游戏会话最后一次核实的结果生成，打开页面不会主动读取工作室。详见第 9.3 节。
+**For connected projects**, check the art area’s order ID and next owner first to see whether it is your turn. If the studio has delivered but the game camera is untested, wait for the lead agent to verify integration. Schedule a sample review once the status is “Awaiting acceptance” and a build and viewing instructions are available. The brief reflects the last result verified in the game session. Opening it does not query the studio. See section 9.3.
 
-### 4.4　一次答复如何留档
+### 4.4 How a reply becomes a record
 
-答复尽量包括版本、接受范围、未测或拒绝项、下一项许可与停止点。主 Agent 负责将自然语言整理为对应记录。
+Whenever possible, include the version, accepted scope, untested or rejected items, authorization for the next step and the stopping point. The lead agent converts your natural-language reply into the appropriate records.
 
-| 制作人答复 | 主 Agent 随后应做的事 |
+| Producer reply | What the lead agent does next |
 |---|---|
-| “接受 G1 的核心方向。下一轮只做纸面试验。” | 追加签收 accepted，写明允许的下一项。若无重大取舍，无需新增 D |
-| “V0.5 只接受分控，不接受合作体验结论。” | 记有限结论 limited，保留真人缺口和补测条件，继续停在相应试作范围 |
-| “暂停这批，等设备到场。” | 记录 hold，保留当前 T 的现场、等待和恢复步骤 |
-| “重开系统设计，原有物品身份规则作废。” | 记录 reopen，核对旧签收、已有许可和依赖，标出需要重测的版本 |
-| “同意按样件 S2 的 V0.5b 新做一个布局，达到返工上限即停。” | 核对样件、数量和实际阈值，登记可追溯的扩量决定。阈值尚未确定时解决缺口后再开工 |
+| “I accept the core direction in G1. Paper testing only next round.” | Append an accepted sign-off and specify the permitted next step. No new D is needed without a consequential trade-off |
+| “For V0.5 I accept only single-person control of both roles. I reject the conclusion about cooperation.” | Record a limited outcome, retain the human testing gap and retest conditions, and stay within the corresponding trial scope |
+| “Pause this batch until the equipment arrives.” | Record hold and preserve the current T’s state, wait and recovery steps |
+| “Reopen systems design. The old item identity rule is void.” | Record reopen, check previous sign-offs, permissions and dependencies, and flag versions needing retests |
+| “I approve one new layout based on sample S2 at V0.5b. Stop at the rework limit.” | Check the sample, quantity and actual threshold. Record a traceable expansion decision. If the threshold is undefined, resolve it before starting |
 
-任何一项确有改变时，主 Agent 应同步原始来源、索引与简报。若新旧结论冲突，先确认哪个版本适用，保留旧的判断依据。
+Whenever something actually changes, the lead agent should sync the original source, index and brief. If old and new conclusions conflict, establish which version applies first and retain the evidence behind the earlier judgment.
 
-## 05　模板自带的 53 个文件
+## 05 The 53 original template files
 
-### 5.1　根目录的 9 个文件
+### 5.1 Nine files at the root
 
-以下路径相对于新游戏仓库根。清单按 V1.2 干净副本统计，含隐藏配置与离线页面，不含 Git 自身数据、外层包装、教学示例和随后创建的游戏内容。
+Paths are relative to the new game repository root. The inventory counts the original clean V1.2 files, including hidden settings and offline pages. Localized copies are additional. Git's own data, outer packaging, teaching examples and game content created later are excluded.
 
-| 文件 | 做什么，谁负责 | 制作人何时需要看或改 |
+| File | Purpose and owner | When the producer should read or change it |
 |---|---|---|
-| `README.md` | 模板入口，列首次会话、检查和升级路径。模板维护者更新 | 新建或升级时看一次。游戏建立后可补真实的启动说明 |
-| `AGENTS.md` | 主 Agent 的长期操作规则，覆盖语言、权限、验证、交接和停止条件 | 只在改变长期规则或同类失误反复出现时审定。日常进度不写这里 |
-| `PROJECT.md` | 主 Agent 维护当前阶段、版本、工作范围、基线、资料入口和签收历史 | 日常读简报。接手不一致、查原始签收或升级时核对此文件 |
-| `Team.md` | 人能阅读的专业岗位清单、调度示范、档位和返回要求 | 想调整分工、理解某位专家为何被调用或核对成本时看 |
-| `.gitignore` | Git 排除常见缓存、临时构建、本地目录与部分敏感文件 | 更换 Unity 根、增加模型目录或设定备份时检查。已跟踪文件不会因新增忽略规则而自动移除 |
-| `LICENSE` | 本模板的 MIT 许可全文与版权声明 | 决定项目发布方式时查阅。保留需要的声明，区分新增游戏代码 |
-| `THIRD_PARTY_NOTICES.md` | 参考项目、第三方工具及资源权利边界 | 引入新依赖时核对是否要补充声明与许可证 |
-| `SECURITY.md` | 本机敏感文件、报告问题时的脱敏要求和私密渠道 | 首次信任模板或发现泄露时阅读 |
-| `.gitattributes` | Git 统一部分文本行尾，标记常见图片、模型和声音为二进制 | 遇到跨平台行尾、资源合并或引入大文件管理时才调整。未启用 Git LFS |
+| `README.md` | Template entry point with first-session instructions, checks and upgrade paths. Updated by the template maintainer | Read when starting or upgrading. Add actual startup instructions once the game exists |
+| `AGENTS.md` | Long-term rules for the lead agent covering language, permissions, verification, handoffs and stopping conditions | Review when changing standing rules or addressing recurring mistakes. Keep daily progress elsewhere |
+| `PROJECT.md` | The lead agent maintains the current stage, version, scope, baseline, document links and sign-off history | Read the brief day to day. Check this file for inconsistent handoffs, original sign-offs or upgrades |
+| `Team.md` | Human-readable list of specialists, assignment examples, effort levels and expected results | Review when adjusting responsibilities, investigating why a specialist was called or checking costs |
+| `.gitignore` | Excludes common caches, temporary builds, local directories and some sensitive files from Git | Check when changing the Unity root, adding model directories or arranging backups. New rules leave already tracked files in place |
+| `LICENSE` | Full MIT license and copyright notice for the template | Read when deciding how to release the project. Keep required notices and distinguish added game code |
+| `THIRD_PARTY_NOTICES.md` | Reference projects, third-party tools and limits on asset rights | Check whether new dependencies need additional notices and licenses |
+| `SECURITY.md` | Sensitive local files, redaction requirements for reports and private contact channels | Read before trusting the template or when discovering a leak |
+| `.gitattributes` | Normalizes line endings for selected text files and marks common images, models and sounds as binary | Adjust for cross-platform line endings, asset merges or large-file management. Git LFS is disabled |
 
-### 5.2　执行规则与工具的 12 个文件
+### 5.2 Twelve files for rules and tools
 
-| 文件 | 负责什么 | 何时需要关注 |
+| File | Responsibility | When it matters |
 |---|---|---|
-| `.agents/skills/unity-studio-workflow/SKILL.md` | 主 Agent 执行程序，规定接手、选择材料、开工、验收和收尾顺序 | 客户端找不到技能时可要求主 Agent 直接读本页。流程改变再维护 |
-| `.codex/config.toml` | 项目级子 Agent 的默认档位和并发上限 | 调整子任务资源或排查配置未加载时。主会话沿用客户端选择 |
-| `.codex/hooks.json` | 可选的会话开始和停止钩子，调用本地交接检查 | 在可信客户端启用前检查。不开启仍可按工作流手动调用工具 |
-| `Studio/layout.cjs` | 主 Agent 在有 Unity 工程后只读检查根目录、忽略规则和已跟踪缓存 | 第一次试作、更换根目录、调整 Git 规则时复核。不会启动编辑器 |
-| `Studio/catalog.json` | 七阶段要求和 23 类记录的格式、触发、排除项及示例 | 自定义文档或调整阶段要求时由维护者同步修改，日常无需填写 |
-| `Studio/memory.cjs` | 主 Agent 调用的命令入口，读写任务与决定、组织评估、同步简报 | 保存、恢复或引用报错时由主 Agent 定位。无需双击运行 |
-| `Studio/workflow.cjs` | 计算资料需求、历史有效性、多人条件、版本关联和评审缺口 | 怀疑判定与记录不符时按第三册排查。不会启动 Unity |
-| `Studio/workflow.test.cjs` | 用隔离样例回归测试以上工作流 | 模板升级和工具变更后运行。它覆盖模板行为，游戏玩法另测 |
-| `Studio/ArtStudio.md` | 游戏主 Agent 的美术交接规程，规定何时读、何时发单、怎样回填 | 仅连接、断开、委托和处理工作室订单时读取。制作人看第 9 章即可 |
-| `Studio/art.ps1` | Windows 接驳入口，选择本机 Python 并传递参数 | 可选工具。缺少解释器时由 Agent 核对本机环境，不影响游戏主流程 |
-| `Studio/art_bridge.py` | 核对绑定、写需求单、认领原单、检查交付并生成回执 | 不随游戏启动，不运行建模或收费服务。实际接入仍须在 Unity 验证 |
-| `Studio/test_art_bridge.py` | 在临时目录测试独立使用、冲突、单据保护、路径和解绑 | 接驳工具升级后运行。不会连接真实工作室或为游戏发单 |
+| `.agents/skills/unity-studio-workflow/SKILL.md` | Lead agent procedure for taking over, selecting material, starting work, acceptance and closeout | If the client cannot find the skill, ask the lead agent to read this file directly. Update when the process changes |
+| `.codex/config.toml` | Default effort level and concurrency limit for project subagents | Adjust subtask resources or troubleshoot configuration loading. The main session keeps the client selection |
+| `.codex/hooks.json` | Optional session start and stop hooks that call local handoff checks | Inspect before enabling in a trusted client. Tools can still be called manually through the workflow |
+| `Studio/layout.cjs` | Read-only check of the Unity root, ignore rules and tracked caches once the project exists | Recheck on the first trial, root changes and Git rule changes. Leaves the Editor closed |
+| `Studio/catalog.json` | Requirements for seven stages and formats, triggers, exclusions and examples for 23 record types | The maintainer updates it when customizing documents or stage requirements. No daily input needed |
+| `Studio/memory.cjs` | Command entry point the lead agent uses to read and write tasks and decisions, organize assessments and sync the brief | The lead agent investigates save, recovery and reference errors here. No need to double-click |
+| `Studio/workflow.cjs` | Determines required material, historical validity, multiplayer conditions, version relationships and review gaps | See volume 3 if an assessment disagrees with records. Leaves Unity closed |
+| `Studio/workflow.test.cjs` | Regression tests for the workflow using isolated examples | Run after template upgrades and tool changes. Test gameplay separately |
+| `Studio/ArtStudio.md` | Game lead’s art handoff procedure covering when to read, place orders and update records | Read only when connecting, disconnecting, commissioning or handling studio orders. Producers can use chapter 9 |
+| `Studio/art.ps1` | Windows bridge entry point that selects local Python and forwards arguments | Optional. If no interpreter is found, the agent checks the local environment. Core game work can continue |
+| `Studio/art_bridge.py` | Checks bindings, writes requests, claims existing orders, checks deliveries and generates receipts | Runs separately from game startup and invokes no modeling or paid services. Verify actual integration in Unity |
+| `Studio/test_art_bridge.py` | Tests standalone operation, conflicts, record protection, paths and disconnection in temporary directories | Run after bridge upgrades. Uses no real studio and places no game orders |
 
-### 5.3　制作人简报的 4 个文件
+### 5.3 Four producer brief files
 
-| 文件 | 用途和维护者 | 使用方式 |
+| File | Purpose and maintainer | How to use it |
 |---|---|---|
-| `brief/Brief.html` | 最新离线简报，主 Agent 调用工具生成，随仓库保存 | **每次交付直接打开**。刷新后读，不在页面改进度 |
-| `brief/brief.json` | 输入和派生结果。主 Agent 更新叙述、实际日期、入口、区域、时间及多人证据 | 简报遗漏时说明缺失事实，让主 Agent 修原始记录并重新生成 |
-| `brief/README.md` | 维护简报的字段约定、格式和输入样例 | 需要定制数据时查，日常制作人无需阅读 |
-| `brief/render.cjs` | 把经过检查的输入转换为离线页面，含布局和交互 | 确认要改显示方式时才调整。手动修改成品 HTML 会被重新生成覆盖 |
+| `brief/Brief.html` | Latest offline brief, generated by the lead agent using local tools and stored in the repository | **Open at every delivery.** Refresh before reading. Update progress through the agent |
+| `brief/brief.json` | Inputs and derived results. The lead agent updates the narrative, actual date, entry points, areas, time and multiplayer evidence | If the brief omits something, explain what is missing and have the lead agent correct the original records and regenerate it |
+| `brief/README.md` | Field conventions, formats and input examples for maintaining the brief | Consult when customizing data. Producers can skip it in daily work |
+| `brief/render.cjs` | Converts checked input into an offline page, including layout and interactions | Adjust only for confirmed presentation changes. Regeneration overwrites manual edits to the finished HTML |
 
-### 5.4　阅读资料的 9 个文件
+### 5.4 Nine documentation files
 
-Markdown 和 HTML 是同一内容的两种阅读形式。前者便于 GitHub 阅读、比较和维护，后者便于本机检索和打印。更新正文时同步对应的离线版。`finish` 只刷新制作人简报。
+Markdown and HTML present the same content in two formats. Markdown suits GitHub, comparisons and maintenance. HTML supports local search and printing. Update the corresponding offline edition whenever the text changes. `finish` refreshes only the producer brief.
 
-| 文件 | 内容 | 使用时点 |
+| File | Contents | When to use it |
 |---|---|---|
-| `Guide/Handbook.md` | GitHub 三册总览，保留旧入口 | 初次选择阅读路线 |
-| `Guide/Handbook.html` | 本地三册总览，沿用原手册地址 | 解压后首次打开或从旧书签进入 |
-| `Guide/Methodology.md` | 第一册正文，解释从创意到交付的判断方法 | 制订流程、代码质量和验收原则时 |
-| `Guide/Methodology.html` | 第一册离线版 | 分章学习、查案例或打印 |
-| `Guide/Template.md` | 第二册正文，即本使用手册 | 在 GitHub 查看阶段、文件与职责 |
-| `Guide/Template.html` | 第二册离线版 | 日常按阶段跳转、检索文件或复制指令 |
-| `Guide/Reference.md` | 第三册正文，列配置、命令、字段、示例及故障处理 | 技术负责人审阅和维护时 |
-| `Guide/Reference.html` | 第三册离线版 | 按键名、资料类型或命令查找 |
-| `Guide/Research.md` | 调研日期、样本、固定版本、原始链接与选用理由 | 追溯方法来源或评估是否更新时，属于参考附录 |
+| `Guide/Handbook.md` | GitHub overview of all three volumes at the original entry point | Choose where to start |
+| `Guide/Handbook.html` | Local overview of all three volumes at the original handbook address | Open after extraction or from an older bookmark |
+| `Guide/Methodology.md` | Volume 1, covering decisions from idea to delivery | Set principles for process, code quality and acceptance |
+| `Guide/Methodology.html` | Offline volume 1 | Study chapters, find examples or print |
+| `Guide/Template.md` | Volume 2, this Template Guide | Look up stages, files and responsibilities on GitHub |
+| `Guide/Template.html` | Offline volume 2 | Jump to a stage, search for files or copy prompts during daily work |
+| `Guide/Reference.md` | Volume 3, covering configuration, commands, fields, examples and troubleshooting | Technical review and maintenance |
+| `Guide/Reference.html` | Offline volume 3 | Search by key, record type or command |
+| `Guide/Research.md` | Reference appendix with research dates, samples, pinned versions, original links and selection rationale | Trace the sources of a method or evaluate an update |
 
-### 5.5　19 个专业岗位配置
+### 5.5 Nineteen specialist configurations
 
-每个 TOML 文件描述一个岗位的职责、推理档位、可写范围和交付要求。文件存在只表示岗位可供选择。日常无需逐个打开、逐个启动或向岗位转述项目历史。
+Each TOML file describes one role’s responsibilities, reasoning effort, writable scope and deliverables. Its presence makes the role an option. You do not need to open or launch each one or retell the project history to every specialist.
 
-| 文件 | 岗位与档位 | 何时调用 | 应收到的返回物 | 操作范围 |
+| File | Role and effort | When to call | Expected result | Scope |
 |---|---|---|---|---|
-| `.codex/agents/game_designer.toml` | 核心玩法设计 · High | 立项、玩法改向或试玩发现核心选择失效 | 一页设计建议、明确不做项和一个可证伪问题 | 只读 |
-| `.codex/agents/systems_designer.toml` | 系统与数值设计 · High | 规则耦合、成长节奏、奖励经济或对抗平衡 | 公式、边界样本、可调参数及下一次单变量对照 | 只读 |
-| `.codex/agents/level_designer.toml` | 关卡与新手引导 · High | 布局影响路线、引导、出生公平或合作分工 | 一段灰盒布置说明、可观测行为和失败后改动一项 | 只读 |
-| `.codex/agents/architect.toml` | 技术架构 · Extra High | 跨模块边界、重大依赖、存档兼容或难以回退的技术决策 | 推荐方案、否决理由、验证实验、重评条件和两张近期卡的先后关系 | 只读 |
-| `.codex/agents/netcode_engineer.toml` | 多人联网工程 · High | 联网原型、同步、重连、异步提交或房主退出 | 状态表、故障处理与多端复现步骤。改动时交付约定目录的补丁和验证缺口 | 指定网络源码和测试 |
-| `.codex/agents/gameplay_engineer.toml` | 玩法程序 · Medium | 规则已确认、接口清楚的玩法功能或局部修复 | 补丁和回归用例、需负责人完成的场景绑定 | 指定玩法代码和测试 |
-| `.codex/agents/ui_engineer.toml` | 界面与交互 · Medium | 已有线框或交互约定，需要实现 HUD、菜单或反馈 | 界面补丁、需接入的事件和实际机位检查项 | 指定界面源码和样式 |
-| `.codex/agents/art_director.toml` | 美术指导 · High | 首次定风格、标杆样件验收或实际画面偏离目标 | 一套标杆规格、最严重的偏差与一项修正。不代制作人签收 | 只读 |
-| `.codex/agents/model_artist.toml` | 建模与贴图 · Medium | 样件规格已批准，需制作或调整单件模型 | 可编辑源稿、候选导出、预览及面数、材质槽、来源与成本 | Assets 外的指定候选文件 |
-| `.codex/agents/technical_artist.toml` | 技术美术与动画 · High | 绑定变形、动画过渡、着色器或渲染开销异常 | 最小修正、重现条件和目标设备检查点 | 指定候选源文件或独立着色器 |
-| `.codex/agents/audio_designer.toml` | 声音与反馈设计 · Medium | 需要定义交互音效、混音层级或排查重复播放 | 事件到声音映射、素材需求、听感对照步骤和来源缺口 | 只读 |
-| `.codex/agents/asset_manager.toml` | 资产检查 · Light | 批量查命名、引用、尺寸、预算和元数据 | 异常清单、规则、路径及建议修复顺序，禁止批量改名或移动 | 只读 |
-| `.codex/agents/slice_scout.toml` | 依赖调查 · Medium | 开工前不清楚调用链、状态归属或写入冲突 | 最多五条发现、最小改动范围和验证办法 | 只读 |
-| `.codex/agents/test_runner.toml` | 测试执行 · Light | 已有明确测试脚本或需要整理已有测试报告 | 环境与版本、实际通过、失败、未运行、最小复现 | 只写指定临时测试输出 |
-| `.codex/agents/playtest_lead.toml` | 真人试玩研究 · High | 缺少真人、实验设计、试玩复盘或决定是否量产 | 试玩脚本、证据范围、尚不能判断的事项和下一轮单变量调整 | 只读 |
-| `.codex/agents/slice_reviewer.toml` | 独立质量审查 · High | 跨模块、多人裁决、重开、存档、重要合并或候选发布 | 按严重度列位置、影响、复现和最小验证。无阻断也列未测项 | 只读 |
-| `.codex/agents/performance_engineer.toml` | 性能诊断 · High | 设备卡顿、网络拥塞、内存或资源预算超标 | 一项优先实验、预期收益、回退条件和复测口径 | 只读 |
-| `.codex/agents/build_engineer.toml` | 构建与发布检查 · Medium | 出试玩包、跨平台验证或候选版审查 | 构建检查表、阻断项和回退建议，不执行上传或发布 | 只读 |
-| `.codex/agents/report_editor.toml` | 交接与汇报整理 · Light | 多张卡需要压缩成简报或交接摘要 | 可粘贴的增量草稿、冲突项和待决策编号，禁止写入正式记录 | 只读 |
+| `.codex/agents/game_designer.toml` | Core gameplay design · High | Project kickoff, a gameplay pivot or playtests showing the core choice fails | One-page design proposal, explicit exclusions and a falsifiable question | Read-only |
+| `.codex/agents/systems_designer.toml` | Systems and balance design · High | Interacting rules, progression pacing, reward economies or competitive balance | Formulas, boundary examples, tunable parameters and the next single-variable comparison | Read-only |
+| `.codex/agents/level_designer.toml` | Level design and onboarding · High | Layout affects routing, guidance, spawn fairness or cooperative roles | A graybox layout description, observable behavior and one change to try after failure | Read-only |
+| `.codex/agents/architect.toml` | Technical architecture · Extra High | Module boundaries, major dependencies, save compatibility or hard-to-reverse technical decisions | Recommendation, reasons to reject alternatives, validation experiment, reassessment triggers and order of two upcoming cards | Read-only |
+| `.codex/agents/netcode_engineer.toml` | Multiplayer networking · High | Network prototypes, synchronization, reconnection, asynchronous submissions or host departure | State table, failure handling and multi-client reproduction steps. For edits, a patch in agreed directories and verification gaps | Assigned network source and tests |
+| `.codex/agents/gameplay_engineer.toml` | Gameplay engineering · Medium | Gameplay features or local fixes with confirmed rules and clear interfaces | Patch, regression cases and scene bindings for the lead to complete | Assigned gameplay code and tests |
+| `.codex/agents/ui_engineer.toml` | UI and interaction · Medium | Implementing HUDs, menus or feedback with existing wireframes or interaction rules | UI patch, events to wire up and checks from the actual camera | Assigned UI source and styles |
+| `.codex/agents/art_director.toml` | Art direction · High | Initial style selection, benchmark sample review or visuals drifting from target | Benchmark specifications, most serious discrepancy and one correction. The producer retains sign-off | Read-only |
+| `.codex/agents/model_artist.toml` | Modeling and texturing · Medium | Making or adjusting one model against approved sample specifications | Editable source, candidate export, preview, polygon count, material slots, provenance and cost | Assigned candidate files outside Assets |
+| `.codex/agents/technical_artist.toml` | Technical art and animation · High | Rig deformation, animation transitions, shader issues or unusual rendering costs | Minimal correction, reproduction conditions and target-device checks | Assigned candidate sources or standalone shaders |
+| `.codex/agents/audio_designer.toml` | Sound and feedback design · Medium | Defining interaction sounds or mix priorities, or diagnosing repeated playback | Event-to-sound mapping, asset needs, listening comparison steps and provenance gaps | Read-only |
+| `.codex/agents/asset_manager.toml` | Asset inspection · Light | Batch checks of names, references, dimensions, budgets and metadata | Exceptions, rules, paths and recommended repair order. No batch renames or moves | Read-only |
+| `.codex/agents/slice_scout.toml` | Dependency investigation · Medium | Call chains, state ownership or write conflicts unclear before work begins | Up to five findings, minimal change scope and verification method | Read-only |
+| `.codex/agents/test_runner.toml` | Test execution · Light | A specific test script is available or existing reports need organizing | Environment, version, actual passes, failures, unrun tests and minimal reproduction | Writes only assigned temporary test outputs |
+| `.codex/agents/playtest_lead.toml` | Human playtesting research · High | Too few testers, experiment design, playtest debriefs or batch decisions | Playtest script, evidence limits, open questions and a single-variable change for the next round | Read-only |
+| `.codex/agents/slice_reviewer.toml` | Independent quality review · High | Cross-module work, multiplayer resolution, restarts, saves, major merges or release candidates | Locations, impact, reproduction and minimal checks by severity. List untested items even without blockers | Read-only |
+| `.codex/agents/performance_engineer.toml` | Performance diagnosis · High | Device stutter, network congestion or memory and asset budget overruns | One priority experiment, expected benefit, rollback conditions and retest criteria | Read-only |
+| `.codex/agents/build_engineer.toml` | Build and release checks · Medium | Playtest builds, cross-platform checks or candidate review | Build checklist, blockers and rollback advice. No uploads or releases | Read-only |
+| `.codex/agents/report_editor.toml` | Handoffs and reporting · Light | Condensing several cards into a brief or handoff summary | Ready-to-paste update draft, conflicts and pending decision IDs. No writes to official records | Read-only |
 
-**档位与使用**　发行包沿用当前环境可用的模型，不固定模型名称。Light、Medium、High、Extra High 分别对应 low、medium、high、xhigh。未指定岗位的子任务默认 Medium，同一会话的项目配置上限为 3 个子线程。主会话选择 Ultra 时，岗位仍有各自的设定。实际加载取决于客户端、模型可用性及权限。变更岗位时连同 Team 和本表复核。
+**Effort levels and usage.** The distribution uses models available in the current environment without pinning a model name. Light, Medium, High and Extra High map to low, medium, high and xhigh. Subtasks without a specified role default to Medium. Project configuration limits a session to three child threads. Roles retain their own settings when the main session uses Ultra. Actual loading depends on the client, model availability and permissions. When changing roles, review Team and this table together.
 
-**节约上下文**　调查只给一个问题和相关位置。测试传命令和验收条件。建模先发尺寸、轴向、三角面预算、标杆和固定机位，先验一件。从低成本预览开始，连续两次没有改善时带证据返回。模型本体、整段日志和全部历史留在文件中，交接只携带差异和定位。
+**Save context.** For investigations, provide one question and relevant locations. For tests, send commands and acceptance conditions. For modeling, send dimensions, axes, triangle budget, benchmark and fixed camera first. Verify one item before proceeding. Start with inexpensive previews and return with evidence after two consecutive attempts without improvement. Keep models, complete logs and full history in files. Hand off only differences and locations.
 
-## 06　开发中按需增加的 21 类记录
+## 06 The 21 record types added during development
 
-**联动时另有两类 JSON 单据。** 首次委托或认领生成 `Docs/Art/Requests/<单号>.json`，在游戏验证成功后生成 `Docs/Art/Receipts/<单号>.json`。两者是证据附件，按一单一份保存，不列入 23 类项目记录，不进入 `Also`。独立项目不需要空文件。字段和保管方式见第 9.4 节。
+**Connected projects have two additional JSON document types.** The first commission or claim creates `Docs/Art/Requests/<order-id>.json`. Successful in-game verification produces `Docs/Art/Receipts/<order-id>.json`. Keep each as an evidence attachment, one per order. They fall outside the 23 project record types and stay out of `Also`. Standalone projects need no empty files. See section 9.4 for fields and storage.
 
-### 6.1　识别一份新记录
+### 6.1 Identify a new record
 
-`PROJECT.md` 和 `brief/brief.json` 在空白模板中已经存在。另有 21 类记录在 `Docs/` 下按工作需要建立，包括任务、决定和 19 种专业资料。两者合计是工具支持的 23 类记录。项目可能只用其中几类，也可能有几十张任务而只有一两条正式决定。
+`PROJECT.md` and `brief/brief.json` already exist in the blank template. Another 21 record types appear under `Docs/` as needed, including tasks, decisions and 19 specialist document types. Together these make up the 23 record types the tools support. A project might use only a few types, or have dozens of tasks and only one or two formal decisions.
 
-**如何读表**　不带 `{id}` 的路径通常整项目复用一份。带 `{id}` 的路径按对象、试验、批次或版本区分。实际文件名替换占位符，例如 `Docs/Handoffs/T3.md`。表内的短名用于工具和交接定位，制作人直接描述需求即可。
+**Reading the tables.** A path without `{id}` usually points to one shared file for the project. Paths with `{id}` distinguish objects, experiments, batches or versions. Replace the placeholder in actual filenames, as in `Docs/Handoffs/T3.md`. The short names in the tables help tools and handoffs locate records. Producers can simply describe their needs.
 
-**谁负责**　由主 Agent 读取适用资料、建立或继续原件、登记到索引、根据事实填写和更新。各岗位只提供所需内容，制作人核对取舍、体验、风险和授权。专业页注明适用版本和更新日期，T 与 D 保留状态、来源与过程。字段和排除项详见[第三册第 3 章](Reference.md)。
+**Ownership.** The lead agent reads the applicable material, creates or resumes original records, registers them in the index and updates them with facts. Specialists supply the required content. The producer reviews trade-offs, experience, risks and permissions. Specialist pages state the applicable version and update date. T and D retain status, sources and history. See [volume 3, chapter 3](Reference.md) for fields and exclusions.
 
-### 6.2　贯穿项目的两类记录
+### 6.2 Two record types used throughout the project
 
-| 路径 | 示例 | 首次出现与更新规则 | 制作人可据此确认 |
+| Path | Example | When to create and update | What the producer can confirm |
 |---|---|---|---|
-| `Docs/Handoffs/{id}.md` | `T3` | 工作能独立暂停、复验或派工时开一张。写目标、反例、负责人与保留路径、版本、改动、实测、失败和恢复。重试及受阻沿用原件 | 交接能否继续，任务实际做了多少，何处必须停 |
-| `Docs/Decisions/{id}.md` | `D01` | 重大取舍或专项授权时建立。记录选项、理由、影响、来源、版本、范围和复查条件。提案、确认或否决沿用同号，完整替代保留旧链 | 谁在何种依据下批准了什么，何时失效，是否仍有额度 |
+| `Docs/Handoffs/{id}.md` | `T3` | Open when work can be paused, retested or assigned independently. Record the goal, counterexample, owner, reserved paths, version, changes, actual tests, failures and recovery. Reuse for retries and blockers | Whether the handoff can continue, how much was actually done and where work must stop |
+| `Docs/Decisions/{id}.md` | `D01` | Create for consequential trade-offs or specific permissions. Record options, rationale, impact, source, version, scope and review conditions. Keep one ID through proposal, confirmation or rejection. Preserve the old chain when replacing a decision entirely | Who approved what, on what basis, when it expires and whether any allowance remains |
 
-### 6.3　设计与生产的八类主要资料
+### 6.3 Eight main design and production documents
 
-| 路径 | 示例 | 何时建立和更新 | 主要内容与判断 |
+| Path | Example | When to create and update | Key contents and decisions |
 |---|---|---|---|
-| `Docs/Design/GDD.md` | `gdd` | 01 能描述一轮时建立，方向改变时修订，02 轻量复用 | 玩家选择、成本、循环、结果、保留与排除、最小实验。技术日志另放 |
-| `Docs/Design/Systems.md` | `map` | 标准 02 或系统开始共享状态时建立。依赖、顺序、权属变化时改 | 系统之间谁影响谁，先实现什么。具体公式归规则页 |
-| `Docs/Technical/Architecture.md` | `arch` | 标准 03 或出现跨模块高返工风险时建立。技术边界或依赖变更时改 | 操作流、状态唯一写入者、接口、恢复和验证办法。无需枚举所有类 |
-| `Docs/Development/Playtests/{id}.md` | `play/P1` | 04 或后续独立试玩时建立。相同对象补测保留条件，独立版本另编号 | 谁在什么条件下做了什么，观察与解释分开。机器人不计入真人 |
-| `Docs/Development/Roadmap.md` | `roadmap` | 标准 04 需有。范围、顺序、依赖或删减改变时更新 | 可玩里程碑、最近两项、依赖和可删顺序。个人日程另管 |
-| `Docs/Development/Slices/{id}.md` | `slice/S1` | 04 需核实代表性样件或计划量产时建立。更换样件基线保留旧版 | 品质、成本、实机表现、返工与复用条件。切片成功还需批准批量 |
-| `Docs/Development/Polish/{id}.md` | `polish/F1` | 标准 06 或需多项冻结、删减时建立。逐项决定与复测后更新 | 必留与建议删减、风险、性能和完整路径结果。新增玩法另行处理 |
-| `Docs/Release/{id}.md` | `release/RC1` | 07 每个候选一份。交付与回退按事实追加，构建内容变化换编号 | 包、源码、校验值、复验、兼容、恢复、各渠道许可与实际回执 |
+| `Docs/Design/GDD.md` | `gdd` | Create in 01 when you can describe a round. Revise when direction changes and reuse in minimal 02 | Player choice, cost, loop, outcome, inclusions, exclusions and minimal experiment. Keep technical logs elsewhere |
+| `Docs/Design/Systems.md` | `map` | Create in standard 02 or when systems start sharing state. Update for dependencies, order or ownership changes | Which systems affect others and what to implement first. Put formulas on the rules page |
+| `Docs/Technical/Architecture.md` | `arch` | Create in standard 03 or when cross-module rework risk is high. Update for changes to technical boundaries or dependencies | Action flow, sole writer for each state, interfaces, recovery and verification methods. No need to list every class |
+| `Docs/Development/Playtests/{id}.md` | `play/P1` | Create in 04 or for a later independent playtest. Keep conditions for retests of the same subject and assign independent versions separate IDs | Who did what under which conditions. Separate observations from interpretation. Exclude bots from human counts |
+| `Docs/Development/Roadmap.md` | `roadmap` | Required in standard 04. Update when scope, sequence, dependencies or cuts change | Playable milestones, next two items, dependencies and cut order. Manage personal schedules separately |
+| `Docs/Development/Slices/{id}.md` | `slice/S1` | Create in 04 to verify a representative sample or plan batch production. Keep the old version when changing the sample baseline | Quality, cost, device performance, rework and reuse conditions. A successful slice still needs separate batch approval |
+| `Docs/Development/Polish/{id}.md` | `polish/F1` | Create in standard 06 or to freeze or cut multiple items. Update after each decision and retest | Essentials, proposed cuts, risk, performance and complete playthrough results. Handle new gameplay separately |
+| `Docs/Release/{id}.md` | `release/RC1` | Create one per candidate in 07. Append actual deliveries and rollbacks. Assign a new ID when build contents change | Package, source, checksum, retests, compatibility, recovery, channel permissions and actual receipts |
 
-### 6.4　由风险触发的十一类专业资料
+### 6.4 Eleven specialist documents triggered by risk
 
-| 路径 | 示例 | 首次出现与更新规则 | 可据此检查 |
+| Path | Example | When to create and update | What to check |
 |---|---|---|---|
-| `Docs/Technical/Experiments/{id}.md` | `trial/X1` | 需要独立复现实验时建。改变一个变量补一轮，换假设另建 | 预设阈值、控制变量、结果和结论边界 |
-| `Docs/Design/Systems/{id}.md` | `system/scoring` | 规则被多处复用、影响胜负或有复杂边界时建。修订同一规则页 | 输入、公式、单位、例外、可复算样例和反例 |
-| `Docs/Technical/Multiplayer.md` | `multi` | 多人状态出现时建，04 切片或扩量、05 起须有。角色、协议或异常处理变化时更新 | 输入归属、权威状态、离开、重连或重复提交。真人观察另记 |
-| `Docs/Art/ArtBible.md` | `art` | 首次约定风格或样件标准时建。机位、管线、风格约束变化时更新 | 正反例、比例、可读性、预算、实机验样办法 |
-| `Docs/Art/Assets.md` | `assets` | 素材涉及来源、授权、交付或替换时建。导入和改版逐件登记 | 源稿与导出位置、许可、版本、GUID、接入状态和成本 |
-| `Docs/Design/Interaction.md` | `ux` | 多种输入、焦点、导航、辅助操作或错误反馈需统一时建。交互改变时改 | 怎么进退、断开后怎样恢复、不同屏幕如何验证 |
-| `Docs/Technical/Save.md` | `save` | 开始保存持久数据或出现兼容风险时建。结构、版本或迁移策略改变时改 | 字段、版本、升级、坏档、备份与恢复用例 |
-| `Docs/Design/Content/{id}.md` | `content/room` | 关卡、房间或可重复内容有独立制作要求时建。按对象修订 | 教学目的、布局约束、变化范围和回归入口 |
-| `Docs/Development/KnownIssues.md` | `issues` | 缺陷跨任务或延期时建。复现、修复、复测、关闭时更新 | 严重度、受影响版本、复现、负责人、遗留影响和复查条件 |
-| `Docs/Development/Verification/{id}.md` | `qa/Q1` | 涉及多设备、平台、输入或环境组合，单张 T 无法清楚表达时建 | 各版本与环境的通过、失败、跳过、证据和空白项 |
-| `Docs/Release/Distribution.md` | `delivery` | 选定渠道、外部服务、数据处理或运营要求时提前建。渠道和条件变化时更新 | 平台约束、支持、授权和验证清单。每个候选的实绩仍归 release |
+| `Docs/Technical/Experiments/{id}.md` | `trial/X1` | Create for independently reproducible experiments. Add a round for a single-variable change and start a new record for a new hypothesis | Preset thresholds, controlled variables, results and limits of conclusions |
+| `Docs/Design/Systems/{id}.md` | `system/scoring` | Create when rules are reused, affect who wins or have complex boundaries. Revise the same rules page | Inputs, formulas, units, exceptions, examples you can recalculate and counterexamples |
+| `Docs/Technical/Multiplayer.md` | `multi` | Create when multiplayer state appears. Required for a slice or expansion in 04 and from 05 onward. Update for role, protocol or exception handling changes | Input ownership, authoritative state, departures, reconnection and duplicate submissions. Record human observations separately |
+| `Docs/Art/ArtBible.md` | `art` | Create when first agreeing on style or sample standards. Update for camera, pipeline or style constraint changes | Positive and negative examples, scale, readability, budgets and on-device sample checks |
+| `Docs/Art/Assets.md` | `assets` | Create when assets involve provenance, permission, delivery or replacement. Register imports and revisions individually | Source and export locations, license, version, GUID, integration status and cost |
+| `Docs/Design/Interaction.md` | `ux` | Create to unify inputs, focus, navigation, accessibility or error feedback. Update when interaction changes | Entry and exit, recovery after disconnection and checks across screens |
+| `Docs/Technical/Save.md` | `save` | Create when saving persistent data or facing compatibility risks. Update when structure, version or migration strategy changes | Fields, versions, upgrades, corrupted saves, backups and recovery cases |
+| `Docs/Design/Content/{id}.md` | `content/room` | Create for levels, rooms or repeatable content with independent production requirements. Revise per object | Teaching goal, layout constraints, permissible variation and regression entry point |
+| `Docs/Development/KnownIssues.md` | `issues` | Create when defects span tasks or are deferred. Update on reproduction, repair, retest and closure | Severity, affected versions, reproduction, owner, residual impact and review conditions |
+| `Docs/Development/Verification/{id}.md` | `qa/Q1` | Create when one T cannot clearly describe combinations of devices, platforms, inputs or environments | Passes, failures, skips, evidence and gaps for each version and environment |
+| `Docs/Release/Distribution.md` | `delivery` | Create early when choosing a channel, external service, data handling or operational requirements. Update when channels and conditions change | Platform constraints, support, permissions and verification checklist. Actual candidate results stay in release |
 
-### 6.5　目录会如何增长
+### 6.5 How the directory grows
 
-**单人短局示例**　第一次设计后只有 GDD。技术准备复用索引。原型、生产与打磨各有一张任务。内部归档加一份候选记录。没有需要追溯的重大取舍时，可以始终没有 Decisions 目录。
+**Short single-player game.** The first design produces only a GDD. Technical setup reuses the index. Prototyping, production and polish each get one task. Internal archiving adds a candidate record. A project without consequential decisions requiring a history may never need a Decisions directory.
 
 ```text
 Docs/
@@ -451,248 +453,248 @@ Docs/
   Release/RC1.md
 ```
 
-**标准多人示例**　系统共享计分状态时建立 Systems 和 Architecture，识别多人状态后增加 Multiplayer。第一次独立试玩开 P1，代表段开 S1，近期生产顺序写进 Roadmap。第二次换位试玩开 P2，扩量许可放入 D02。新房间用 T6 交接，收敛用 F1，内部归档用 RC1。两份教学快照展示了其中两个时间点。
+**Standard multiplayer project.** Create Systems and Architecture when systems share scoring state. Add Multiplayer once multiplayer state is identified. Open P1 for the first standalone playtest and S1 for a representative slice. Put the near-term production sequence in Roadmap. Open P2 for a second playtest with swapped roles and record expansion approval in D02. Use T6 for the new room handoff, F1 for polish and RC1 for internal archiving. The two teaching snapshots show two points in this process.
 
-**复用与保存**　同一规则更新规则页。同一任务更新 T。同一提案解决时更新 D。跨版本实验保留原环境和结果。不能因任务结束就删除 T、失败样本或被替代的 D。旧记录保留但只按相关性读取，无需把全部历史装入新会话。
+**Reuse and retention.** Update the same page for the same rule, the same T for the same task and the same D when resolving a proposal. Retain original environments and results for cross-version experiments. Keep tasks, failed samples and superseded decisions after work ends. Read retained records selectively. New sessions need only relevant history.
 
-## 07　工程、资源与启动包中还会看到什么
+## 07 Other files in the project, asset folders and starter package
 
-### 7.1　Unity 工程实际增加的内容
+### 7.1 What Unity adds
 
-**从入口区分职责**　Git 和 Codex 打开仓库根。Unity Hub 打开 `Game/`。`_Project` 是本模板建议的名称。已有工程按现状指定，主 Agent 核对路径后记录例外。下面是位置索引，按首次使用创建。没有内容的目录可以不存在。
+**Open the right location for each tool.** Git and Codex use the repository root. Unity Hub opens `Game/`. The template recommends the name `_Project`. Keep the layout of existing projects and have the lead agent record exceptions after checking paths. The following map shows locations to create on first use. Empty directories can be omitted.
 
 ```text
 Game/
 ├── Assets/
 │   ├── _Project/
 │   │   ├── Runtime/
-│   │   │   ├── Features/<Feature>/  功能代码、专属配置和预制体
-│   │   │   └── Shared/              多个实际功能共用的接口与实现
-│   │   ├── Scenes/                  入口、关卡和验证场景
-│   │   ├── Art/                     跨功能共用的已验收美术资源
-│   │   ├── Audio/                   共用声音
-│   │   ├── UI/                      共用控件、字体、图标
-│   │   ├── Editor/                  仅在编辑器运行的工具
+│   │   │   ├── Features/<Feature>/  Feature code, dedicated configuration and prefabs
+│   │   │   └── Shared/              Interfaces and implementations used by multiple features
+│   │   ├── Scenes/                  Entry, level and verification scenes
+│   │   ├── Art/                     Accepted art shared across features
+│   │   ├── Audio/                   Shared sounds
+│   │   ├── UI/                      Shared controls, fonts and icons
+│   │   ├── Editor/                  Editor-only tools
 │   │   └── Tests/
-│   │       ├── EditMode/            规则与编辑器测试
-│   │       └── PlayMode/            运行和集成测试
-│   └── ThirdParty/                  可迁移的第三方资源
-├── Packages/                        依赖清单、锁文件和嵌入包
-└── ProjectSettings/                 共享工程设置
+│   │       ├── EditMode/            Rules and Editor tests
+│   │       └── PlayMode/            Runtime and integration tests
+│   └── ThirdParty/                  Relocatable third-party assets
+├── Packages/                        Dependency manifest, lock file and embedded packages
+└── ProjectSettings/                 Shared project settings
 ```
 
-**实际分工**　制作人确认变更范围与验收画面。主 Agent 指派可写路径并维护共享场景、预制体与工程设置。专业 Agent 在获准模块内工作。首次实验只需一个功能和一个验证场景时，就只建立相关目录。主 Agent 在简报里报告能否启动、测试是否被发现、剩余风险与下一项决定。
+**Responsibilities.** The producer confirms the scope of changes and what should be visible at acceptance. The lead agent assigns writable paths and maintains shared scenes, prefabs and project settings. Specialists work within authorized modules. If the first experiment needs just one feature and one verification scene, create only those directories. In the brief, the lead agent reports whether the game launches, whether tests are discovered, remaining risks and the next decision.
 
-**例外**　包管理器依赖、插件指定路径、Unity 保留目录和已存在的项目结构均按真实要求处理。原稿留在独立工作室或仓库外层 `ArtSource/`，后者默认忽略且需要另行备份。游戏内仅放获准导入的运行资源。不要把压缩包、服务密钥或原始授权证明放入 Assets。
+**Exceptions.** Follow actual requirements for Package Manager dependencies, plugin-specific paths, Unity reserved directories and existing project structures. Keep source artwork in the separate studio or in `ArtSource/` at the repository root. The latter is ignored by default and needs a separate backup. Put only approved runtime assets in the game. Keep archives, service keys and original licensing evidence out of Assets.
 
-下表是常见路径示例。实际文件由 Unity 版本、创建模板、已选包和游戏决定。它们不计入初始 53 个文件或 21 类项目记录。新工程默认位于 `Game/`，已有工程按实际根目录解释。
+The table gives common examples. Actual files depend on the Unity version, creation template, chosen packages and game. They fall outside the 53 original files and 21 additional project record types. New projects default to `Game/`. For existing projects, interpret paths relative to the real Unity root.
 
-| 路径或类型 | 谁创建，为什么出现 | 通常怎样管理 |
+| Path or type | Origin and purpose | Typical handling |
 |---|---|---|
-| `Game/Assets/` 下的 `*.cs`、`*.asmdef` 和测试 | 开发者或获准 Agent 创建玩法、模块边界、测试 | 作为源码提交。目录按工程约定组织，测试由主 Agent 在适用环境核实 |
-| `*.unity`、`*.prefab`、`*.asset` | 场景、可复用对象、配置或数据资源 | 与依赖和元数据一起保存。指定一位集成者，重新打开检验引用 |
-| `*.mat`、`*.shader`、`*.anim`、`*.controller`、模型、贴图和音频 | 样件通过后接入的运行资源和表现文件 | 记录来源、版本与预算，核对实际机位。大型二进制先确定可恢复的版本管理方式 |
-| `*.meta` | Unity 为 Assets 中的文件和目录生成的元数据，保存 GUID 和导入设置 | 与对应资源一起提交、移动或恢复。单独删除可能破坏场景引用 |
-| `Game/Packages/manifest.json` | 工程直接包依赖和相关配置 | 审核变更后提交，避免夹带私密凭据 |
-| `Game/Packages/packages-lock.json` | 包管理器解析后的依赖版本 | 生成后通常随项目提交，复现依赖时一起核对 |
-| `Game/ProjectSettings/ProjectVersion.txt` | 所用编辑器版本线索 | 作为工程设置提交。接手时先读，升级前保留恢复点 |
-| `Game/ProjectSettings/` 其余项目设置及必要的内嵌包 | 输入、物理、渲染、平台等项目行为 | 审阅必要改动后提交。避免各岗位同时修改全局设置 |
-| `Game/Library/`、`Temp/`、`Obj/`、`Logs/`、`UserSettings/` | 本机缓存、中间文件、日志和个人设置 | 默认忽略。需保留的日志摘取有效证据并单独保存 |
-| `Game/Build/`、`Game/Builds/`、`MemoryCaptures/`、`Recordings/` | 导出的构建、分析快照或录像 | 默认忽略。被引用的包和报告应另有受控归档及定位 |
-| `*.csproj`、`*.sln`、`*.slnx`、`.vs/`、`.idea/` | 本地开发环境生成的工程和用户状态 | 默认忽略。共享配置按项目实际需要另行审定 |
+| `*.cs`, `*.asmdef` and tests under `Game/Assets/` | Developers or authorized agents create gameplay, module boundaries and tests | Commit as source. Follow the project’s directory conventions. The lead agent verifies tests in the appropriate environment |
+| `*.unity`, `*.prefab`, `*.asset` | Scenes, reusable objects, configuration or data assets | Save with dependencies and metadata. Assign one integrator and reopen to verify references |
+| `*.mat`, `*.shader`, `*.anim`, `*.controller`, models, textures and audio | Runtime assets and presentation files integrated after sample approval | Record provenance, version and budget. Check through the actual camera. Choose recoverable versioning for large binaries first |
+| `*.meta` | Metadata Unity generates for files and directories under Assets, storing GUIDs and import settings | Commit, move or restore with the corresponding asset. Deleting metadata alone can break scene references |
+| `Game/Packages/manifest.json` | Direct project package dependencies and related settings | Review changes before committing. Keep private credentials out |
+| `Game/Packages/packages-lock.json` | Dependency versions resolved by Package Manager | Usually committed once generated. Check alongside the manifest when reproducing dependencies |
+| `Game/ProjectSettings/ProjectVersion.txt` | Identifies the Editor version | Commit with project settings. Read first at handoff and preserve a recovery point before upgrading |
+| Remaining `Game/ProjectSettings/` files and required embedded packages | Input, physics, rendering, platform and other project behavior | Review and commit necessary changes. Avoid simultaneous edits to global settings by different roles |
+| `Game/Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` | Local caches, intermediate files, logs and personal settings | Ignored by default. Extract relevant evidence from logs worth keeping and save it separately |
+| `Game/Build/`, `Game/Builds/`, `MemoryCaptures/`, `Recordings/` | Exported builds, profiling snapshots or recordings | Ignored by default. Keep controlled archives and location references for cited packages and reports |
+| `*.csproj`, `*.sln`, `*.slnx`, `.vs/`, `.idea/` | Projects and user state generated by local development environments | Ignored by default. Review shared configuration separately as the project requires |
 
-### 7.2　仓库之外的交付物与本地数据
+### 7.2 Deliverables outside version control and local data
 
-| 路径或类型 | 为什么出现 | 制作人需要确认什么 |
+| Path or type | Why it appears | What the producer should confirm |
 |---|---|---|
-| `.git/` 或工作树中的 `.git` 文件 | 克隆、初始化或建立工作树后由 Git 管理 | 离线包不包含它。不要在 Game 内重复初始化或拿别的项目的历史覆盖 |
-| `ArtSource/` | 可选的模型、贴图、动画源稿和候选导出区 | 模板默认忽略根目录下此路径。指定独立素材库或其他受控备份，记录源稿版本 |
-| `Artifacts/` | 可选的包、日志、测试结果、验证截图和录像 | 默认忽略。重要证据需另行保存，不能只留一个同事打不开的本机路径 |
-| `.local/` | 本机工具和私人工作资料 | 默认忽略。影响复现的非机密参数写明，私密值独立管理 |
-| `.env`、`.env.*`、签名密钥、证书、`.codex/auth.json`、`.codex/sessions/` | 外部服务、签名或客户端可能使用的本地资料 | 常见类型已忽略。`.env.example` 是例外，只放空值或假值。提交前仍要查实际差异 |
-| `*.studio-*-*` | 本地工具替换文件时暂存新内容 | 正常写完即消失。出现残留时先核对并发写入和原文件，避免盲目覆盖 |
-| 额外的 `AGENTS.md`、构建配置、CI 流程或第三方插件 | 团队需要局部约束、自动构建或外部能力时人工配置 | 非默认内容。先审阅作用范围、费用、数据传输和运行权限 |
+| `.git/` or the `.git` file in a worktree | Managed by Git after cloning, initialization or worktree creation | Absent from the offline package. Avoid initializing Git again inside Game or replacing history with another project’s |
+| `ArtSource/` | Optional area for model, texture and animation sources and candidate exports | Ignored at the root by default. Designate a separate library or other controlled backup and record source versions |
+| `Artifacts/` | Optional packages, logs, test results, verification screenshots and recordings | Ignored by default. Save important evidence separately so colleagues can access it even without your local path |
+| `.local/` | Local tools and private work material | Ignored by default. Document nonsecret parameters affecting reproducibility and manage private values separately |
+| `.env`, `.env.*`, signing keys, certificates, `.codex/auth.json`, `.codex/sessions/` | Local material used by external services, signing tools or clients | Common types are ignored. The exception, `.env.example`, should contain only blank or dummy values. Still check the actual diff before committing |
+| `*.studio-*-*` | Local tools temporarily stage new content when replacing a file | Normally disappears after a successful write. If leftovers remain, check concurrent writes and the original file before overwriting anything |
+| Additional `AGENTS.md` files, build settings, CI workflows or third-party plugins | Manually configured for local rules, automated builds or external capabilities | Optional additions. Review scope, fees, data transfers and execution permissions first |
 
-**独立美术项目**　可以单独保存大型源稿。游戏侧先给出资产编号、用途、单位、轴向、枢轴、机位、材质与性能预算。素材侧返回可编辑源稿、候选导出、预览、来源和成本。主 Agent 在 Unity 中集成并核实引用，制作人按实际镜头验样，再决定是否量产。资源台账同时记录源稿版本和游戏中使用的版本。
+**Separate art project.** Large source files can live separately. The game team supplies the asset ID, use, units, axes, pivot, camera, material and performance budgets. The art team returns editable source, candidate export, preview, provenance and cost. The lead agent integrates the asset in Unity and verifies references. The producer reviews the sample through the actual camera before deciding on batch production. The asset ledger records both the source version and the version used in the game.
 
-**备份判断**　能够重新生成的缓存可排除。无法重新制作的源稿、已验收包、证据和必要依赖必须有明确位置、版本与恢复人。忽略规则只改变 Git 的默认收集方式，不能提供备份。模板没有默认启用外部存储、Git LFS 或自动构建服务。
+**What to back up.** Exclude caches you can regenerate. For irreplaceable sources, accepted packages, evidence and required dependencies, specify a location, version and person responsible for recovery. Ignore rules control what Git collects by default. They provide no backup. External storage, Git LFS and automated builds are disabled by default.
 
-### 7.3　仅离线启动包附带的材料
+### 7.3 Material exclusive to the offline starter package
 
-| 位置 | 用途 | 是否带入新游戏 |
+| Location | Purpose | Include in a new game? |
 |---|---|---|
-| 外层 `LICENSE`、`THIRD_PARTY_NOTICES.md` | 说明本包和教学内容适用的许可和第三方范围 | 与 `project/` 内副本一致。重新分发时保留适用声明 |
-| 最外层 `README.md` | 说明压缩包结构与使用入口 | 留在包外层 |
-| `project/` | 与 GitHub 模板同一版的完整内容，含本手册和空白简报 | 仅复制此目录内的全部文件和目录 |
-| `examples/README.md` | 两个虚构时间点的背景及注意事项 | 仅教学 |
-| `examples/Multiplayer.html` 和 `examples/Multiplayer.json` | 预制作简报及生成它的示例输入 | 打开 HTML 即可，JSON 用于对照 |
-| `examples/PROJECT.md` 和 `examples/Docs/` | 预制作时的项目索引及各份原始资料 | 需要追溯示例时按第 6 章查 |
-| `examples/Delivery/Delivery.html` 和 `examples/Delivery/Delivery.json` | 内部交付简报及生成它的示例输入 | 与第一份比较审批和实测的变化 |
-| `examples/Delivery/PROJECT.md` 和 `examples/Delivery/Docs/` | 内部交付时的项目索引与累积资料，包括后续试玩、样件、扩量、打磨与候选 | 仅教学。文件与正式项目同名，严禁覆盖游戏记录 |
+| Outer `LICENSE` and `THIRD_PARTY_NOTICES.md` | Licensing and third-party terms for the package and teaching material | Match copies in `project/`. Retain applicable notices when redistributing |
+| Top-level `README.md` | Archive structure and starting points | Leave at the outer level |
+| `project/` | Full contents of the corresponding GitHub template version, including this guide and a blank brief | Copy all files and directories inside this directory only |
+| `examples/README.md` | Background and caveats for two fictional snapshots | For learning only |
+| `examples/Multiplayer.html` and `examples/Multiplayer.json` | Pre-production brief and example input used to generate it | Open the HTML and use the JSON for comparison |
+| `examples/PROJECT.md` and `examples/Docs/` | Pre-production project index and original records | See chapter 6 to trace an example |
+| `examples/Delivery/Delivery.html` and `examples/Delivery/Delivery.json` | Internal delivery brief and example input used to generate it | Compare changes in approvals and actual tests against the first example |
+| `examples/Delivery/PROJECT.md` and `examples/Delivery/Docs/` | Internal delivery index and accumulated material, including later playtests, samples, expansion, polish and a candidate | For learning only. These filenames match real project files. Never overwrite game records |
 
-### 7.4　两份教学快照的文件对照
+### 7.4 Compare files in the two teaching snapshots
 
-第一份的记录位于 `examples/Docs/`，第二份位于 `examples/Delivery/Docs/`。沿用同一文件名时，两个目录分别保存当时状态。对照时先看各自的 `PROJECT.md`，再找下表中的文件。以下均为示例，不代表模板预先确定了游戏内容。
+The first snapshot stores records in `examples/Docs/` and the second in `examples/Delivery/Docs/`. For reused filenames, each directory preserves the state at that time. Compare the two `PROJECT.md` files first, then locate files from the table. The examples illustrate one possible game. The template leaves game content open.
 
-| 文件名 | 示例中记录的内容 | 看简报时可回答的问题 |
+| Files | What the example records | Questions the brief can answer |
 |---|---|---|
-| `GDD.md`、`Systems.md` | 一人搬运、一人开闸的选择和系统依赖 | 为何要安排两个真人换位 |
-| `X1.md` | 直路 4 步加等待，绕路 7 步，比较等待 0 步与 5 步 | 两种时序能否改变路线选择 |
-| `Architecture.md`、`Multiplayer.md` | 交付由谁裁决，各端看见什么，换局后如何处理旧消息 | 为什么单看一端的动画无法判断结算是否正确 |
-| `Roadmap.md`、`D00.md` | 首轮只做一个房间，先测角色分工 | 为什么没有直接做第二张地图 |
-| `ArtBible.md`、后加入的 `Assets.md` | 电池的轮廓、机位、面数限制，以及 A1 样件的来源与用途 | 成品怎样验样，允许用到哪里 |
-| `P1.md`、`T3.md`、`S1.md` | 分控循环、重复计分技术验证和 V0.5 单房样件 | 技术正确后仍缺哪类体验证据 |
-| `D01.md` | 从等待选择到确定优先验证双人分工 | 下一次试玩要回答哪个问题 |
-| `P2.md`、`S2.md` | V0.5b 两名真人换位两局及代表段复核 | 允许有限扩量之前增加了哪些依据 |
-| `D02.md`、`T6.md` | 只准新增一个布局，返工超过半小时即停。任务记录新旧布局回归 | 本批投入是否越界，额度是否用完 |
-| `F1.md`、`RC1.md` | 冻结两间房，候选包内部归档与恢复验证 | 项目能否收尾，还有哪些外部动作没有获准 |
+| `GDD.md`, `Systems.md` | Choices and system dependencies for one carrier and one gate operator | Why have two human players swap roles? |
+| `X1.md` | A direct route of 4 steps plus a wait versus a 7-step detour, comparing waits of 0 and 5 steps | Can the two timings change route selection? |
+| `Architecture.md`, `Multiplayer.md` | Who resolves delivery, what each client sees and how to handle old messages in a new match | Why is one client’s animation insufficient to establish correct scoring? |
+| `Roadmap.md`, `D00.md` | One room in the first round to test role division first | Why wait before making a second map? |
+| `ArtBible.md` and later `Assets.md` | Battery silhouette, camera, polygon limits, provenance and use of sample A1 | How should the finished asset be reviewed and where may it be used? |
+| `P1.md`, `T3.md`, `S1.md` | One person controlling both roles, duplicate scoring checks and the V0.5 single-room sample | What experience evidence is still missing after the technical checks pass? |
+| `D01.md` | Moving from the choice to wait to prioritizing two-player role division | What question should the next playtest answer? |
+| `P2.md`, `S2.md` | Two humans swapping roles over two rounds in V0.5b and a representative slice review | What evidence was added before approving limited expansion? |
+| `D02.md`, `T6.md` | Only one new layout authorized. Stop if rework exceeds half an hour. The task records regression checks for both layouts | Did this batch exceed its scope? Is the allowance exhausted? |
+| `F1.md`, `RC1.md` | Two rooms frozen, candidate package archived internally and recovery verified | Can the project close? Which external actions still lack permission? |
 
-**一次追溯练习**　从 RC1 的内部归档倒查 F1 的冻结范围、T6 的实际产量、D02 的数量限制、S2 的品质依据，再查 P2 的真人观察。任一环节若换了版本，需要说明衔接依据。旧的 S1 和 P1 仍可用来解释为什么最初没有扩大制作。
+**Practice tracing evidence.** Work backward from the internal archive in RC1 to the scope frozen in F1, actual output in T6, quantity limit in D02, quality evidence in S2 and human observations in P2. Explain how the evidence connects wherever versions change. The earlier S1 and P1 still help explain why production initially stayed small.
 
-## 08　接手、改向与常见异常
+## 08 Handoffs, changes of direction and common problems
 
-### 8.1　交接是否合格
+### 8.1 Is the handoff complete?
 
-无需逐页读历史。新会话应能从索引找到当前任务、规则、决定与证据，复述当前能玩到哪里、哪一次尝试失败、谁保留什么文件、哪些结论不能下、下一步怎样复验以及何时停下。以下指令用于抽查。
+There is no need to read every historical page. A new session should locate the current task, rules, decisions and evidence through the index. It should explain how far you can play, which attempt failed, who reserved which files, what remains inconclusive, how to retest next and when to stop. Use this prompt for a spot check.
 
 ```text
-只读接手。请对照实际工作区、项目索引、当前任务及必要证据。
-按本版可体验内容、已验证、已签收、未测、保留路径和下一项授权分别报告。
-指出记录与现场不一致的地方。如缺资料，列出最小恢复步骤，不修改文件。
+Take over in read-only mode. Compare the actual workspace with the project index, current task and necessary evidence.
+Report separately on what I can experience in this version, verified results, sign-offs, untested items, reserved paths and next authorization.
+Identify any discrepancies between records and the workspace. If material is missing, list minimal recovery steps. Leave all files unchanged.
 ```
 
-如果报告与实际体验不符，先指出一条具体差异，要求主 Agent 核对版本和来源。允许修正后再更新原件、索引及简报。
+If the report differs from your experience, point out one specific discrepancy and ask the lead agent to check the version and source. Once corrections are authorized, update the originals, index and brief.
 
-### 8.2　何时停下排查
+### 8.2 When to stop and investigate
 
-| 遇到的情况 | 正常处理 |
+| Situation | Usual response |
 |---|---|
-| 空白项目没有 Docs、Game 或决定记录 | 正常。完成相应工作后才按需建立 |
-| 明明讨论了很多，简报没有变化 | 确认是否仅咨询、只读或尚未获准写入。核对当前仓库、最后成功同步和浏览器刷新 |
-| Agent 提示 Writing、索引被其他会话更新或出现临时文件 | 暂停同一文件的并发编辑。核对归属、差异和真实进度，由原写入者保存现场。避免手动清空标记 |
-| 简报显示未评估，实际已经有人玩过 | 核对构建、实际参与者、测试条件、证据定位和负责人评估。补原始信息后复核 |
-| 上次已签收，本版又要求复查 | 检查是否换版、证据或决定已修改、曾退回更早阶段。旧版结论保留，按影响范围复验 |
-| 没有 Node、Unity、专业角色或必要设备 | 能做的部分继续。缺 Node 时人工保留源记录并标出简报过期，缺 Unity 时不声称实机通过，缺专家时注明实际执行人 |
-| 想改变一个已确认的核心玩法 | 给出现有与期望行为各一个例子。主 Agent 找出受影响的规则、实现、资产、用例与授权，先保留可恢复版本 |
-| 看到模板仓库更新 | 已创建的游戏保持原状。先在副本比较通用文件，保留真实进度、签收和本地改动 |
+| Blank project has no Docs, Game or decision records | Expected. Create them as needed once the corresponding work occurs |
+| Extensive discussion but the brief is unchanged | Check whether the session was advisory, read-only or awaiting write permission. Verify the repository, last successful sync and browser refresh |
+| Agent reports Writing, another session updated the index or temporary files appear | Pause concurrent edits to the same file. Check ownership, differences and actual progress. Have the original writer save the current state. Avoid clearing markers manually |
+| Brief shows unassessed despite actual play | Check build, actual participants, test conditions, evidence location and owner assessment. Add original information and reassess |
+| A previously accepted result needs review again | Check for version changes, modified evidence or decisions, or a return to an earlier stage. Keep the previous conclusions and retest affected areas |
+| Node, Unity, a specialist or required equipment is missing | Continue feasible work. Without Node, retain source records manually and mark the brief stale. Without Unity, make no claims of on-device success. If a specialist is missing, name the actual contributor |
+| You want to change confirmed core gameplay | Give one example each of current and desired behavior. The lead agent identifies affected rules, implementation, assets, cases and permissions and preserves a recoverable version first |
+| The template repository has an update | Existing games remain unchanged. Compare shared files in a copy first, preserving actual progress, sign-offs and local edits |
 
-### 8.3　怎样判断一轮工作已经交付
+### 8.3 How to tell whether a round is delivered
 
-- 版本和验证入口明确，无法运行时列出原因。
-- 制作人能看出本次实际变化、失败、未测和历史差异。
-- 重要决定附来源、影响和范围，待决定事项写明需要回答什么。
-- 下一个会话能恢复现场并知道停止条件。
-- 下一项投入、外部动作和发布许可都有独立边界。没有授权时停在本次交付。
+- The version and verification entry point are clear. If the result cannot run, reasons are listed.
+- The producer can identify actual changes, failures, untested items and differences from previous work.
+- Important decisions include sources, impact and scope. Pending decisions specify what needs an answer.
+- The next session can resume work and identify stopping conditions.
+- Further investment, external actions and release permissions have separate boundaries. Without further authorization, stop at this delivery.
 
-## 09　与 Art Studio 协作
+## 09 Work with Art Studio
 
-### 9.1　两个项目怎样摆放
+### 9.1 Arrange the two projects
 
-游戏和工作室各自用 Codex 打开一个项目。每个游戏一个根目录，多个游戏共用同一套工作室。游戏里的 `Studio/` 只是项目工具目录。工作室使用现有的 GameAssets 项目。无需为模型、贴图和技术美术分别开仓库。日常制作技能留在工作室项目内。
+Open the game and studio as separate projects in Codex. Each game has its own root. Several games can share one studio. The game’s `Studio/` directory holds project tools only. Use the existing GameAssets project for the studio. Models, textures and technical art need no separate repositories. Keep everyday production skills in the studio project.
 
 ```text
-工作目录/
-  Games/Forest/      游戏甲，主会话管理玩法、委托和接入
-  Games/Harbor/      游戏乙，有独立的记录与资产版本
-  GameAssets/        共享工作室，管理源稿、制作与交付
+Workspace/
+  Games/Forest/      Game A. The main session manages gameplay, commissions and integration
+  Games/Harbor/      Game B. It has its own records and asset versions
+  GameAssets/        Shared studio managing sources, production and delivery
 ```
 
-| 使用方式 | 实际操作 | 是否需要绑定 |
+| Mode | What to do | Binding required? |
 |---|---|---|
-| 独立游戏 | 直接做设计、灰盒和程序。需要时在游戏内完成美术 | 不需要 |
-| 独立工作室 | 在工作室项目整理、制作、验证和登记通用资源 | 不需要 |
-| 偶尔委托一件 | 游戏写一份需求，让工作室按该文件接收。接入后也按单份文件回填 | 不需要长期绑定，双方仍需能访问交接文件 |
-| 长期协作 | 在游戏里按第 1.5 节绑定一次。之后通过单号交接 | 每个游戏指定一个主副本 |
+| Standalone game | Start design, grayboxing and programming directly. Make art in the game when needed | No |
+| Standalone studio | Organize, produce, verify and register reusable assets in the studio project | No |
+| Occasional commission | Write a request in the game and have the studio receive that file. Use a single file to report integration afterward | No long-term binding. Both sides still need access to the handoff files |
+| Ongoing collaboration | Bind once from the game as described in section 1.5. Use order IDs for subsequent handoffs | Designate one main checkout per game |
 
-**工作方式可以改变。** 今天用占位物，不影响明天委托正式资源。暂停联动期间，已经正确导入的游戏内容可继续使用。任何运行时依赖工作室绝对路径的资源都应在交付前修正。
+**You can change modes.** Using placeholders today leaves you free to commission final assets tomorrow. Correctly imported game content remains usable while collaboration is paused. Fix any assets that depend on absolute studio paths at runtime before delivery.
 
-**在工作室换工具**　打开工作室的 `Dashboard/Flow.html`。只想看一次方案就选“仅本单”，希望一款游戏持续使用就选“指定游戏”。调整单个环节后复制指令到工作室会话。只更改未来的选择，已有订单保留开工时的工具。Hunyuan3D 和 Tripo 都是可选项。未安装工作室时整个步骤都可跳过。
+**Change tools in the studio.** Open `Dashboard/Flow.html` in the studio. To preview a plan once, select “This order only” (仅本单). To keep using a choice for one game, select “Specific game” (指定游戏). Adjust an individual step and copy the prompt into the studio session. Changes affect future selections only. Existing orders keep the tools selected when work began. Hunyuan3D and Tripo are optional. Skip this step entirely if the studio is absent.
 
-### 9.2　第一次完整委托
+### 9.2 Your first complete commission
 
-以下示例假设游戏代号为 `Forest`。实际使用时沿用 Agent 返回的代号与单号。每段指令对应不同时间点。工作室与游戏通过本地文件交换信息。切换项目后，通常只需给出单号和本轮目标，无需复述设计。
+The example uses the game ID `Forest`. In practice, use the project and order IDs the agent returns. Each prompt applies at a different point in the process. The studio and game exchange information through local files. After switching projects, you usually need only the order ID and this round’s goal. No need to repeat the design.
 
-**第一步　在游戏主会话说明需求**
-
-```text
-为当前任务委托一个箱子样件。斜俯视下要能分辨是否开启。
-请读取已确认的机位和预算，补齐验收条件后只发一单给 Art Studio。
-工作室先评估现有资源，暂不制作、不外传、不付费。给我单号和转交用的一句话。
-```
-
-游戏主 Agent 核实当前任务、代号与规格，缺少关键事实时只提影响结果的问题。它负责创建需求单、把单号写入任务并更新美术区域。假设返回 `Forest-A001`。此时文件在游戏中，尚需工作室接收。
-
-**第二步　切到 Art Studio 会话收单**
+**Step 1. Describe the request in the main game session**
 
 ```text
-核对并接收 Forest-A001，只处理这一单。先查可复用版本和许可，
-给出一条推荐路线、样品成本和风险。到评估为止。
+Commission one chest sample for the current task. Players should be able to tell whether it is open from an angled overhead view.
+Read the confirmed camera settings and budget, complete the acceptance criteria and send just one order to Art Studio.
+Have the studio assess existing assets first. No production, external transfers or payments yet. Give me the order ID and a one-sentence handoff.
 ```
 
-工作室主 Agent 检查收件箱，按授权范围接收，核对是否已有同号记录。若有别的游戏待处理，本次只接收对应文件。工作室给出方案后，制作人确定是否制作及允许的投入。后续审样、返工和交付沿用该单号。上传、付费和扩大制作量分别按实际授权执行。
+The game’s lead agent checks the current task, ID and specifications. If key facts are missing, it asks only questions affecting the result. It creates the request, adds the order ID to the task and updates the art area. Suppose it returns `Forest-A001`. The file is now in the game and awaits studio intake.
 
-**第三步　交付后回到游戏会话**
+**Step 2. Switch to the Art Studio session for intake**
 
 ```text
-检查 Forest-A001 的交付范围、来源和内容。确认可回退后，只在测试场景接入获准文件。
-用实际机位检查辨认、尺寸、材质和引用。通过后记录回执，失败就保留问题。
-在简报里给出查看入口和我需要判断的那一项。不要批量替换。
+Check and receive Forest-A001. Handle only this order. First check reusable versions and licenses.
+Give me one recommended approach, sample cost and risks. Stop after assessment.
 ```
 
-游戏主 Agent 先核对原单和交付，再验证实际导入结果。若尚未交付、无权导入、编辑器不可用或测试失败，任务保持待处理，并明确缺少哪项证据。制作人看实际画面后决定保留或返工。
+The studio lead agent checks the inbox, receives orders within the authorized scope and looks for an existing record with the same ID. If other games have pending work, receive only the matching file. After the studio proposes an approach, the producer decides whether to proceed and how much to spend. Use the same order ID for sample review, rework and delivery. Uploads, payments and larger production runs each follow their own actual authorization.
 
-**第四步　回到工作室核销回执**
+**Step 3. Return to the game session after delivery**
 
 ```text
-只核对并回填 Forest-A001 的接入回执，确认所用资源版本和实际接入构建，更新工作室看板。
+Check the delivery scope, provenance and contents of Forest-A001. Confirm rollback is possible, then integrate only approved files in the test scene.
+Check readability, size, materials and references through the actual camera. Record a receipt if checks pass and retain the issue if they fail.
+In the brief, tell me where to look and the one thing I need to judge. Do not replace assets in bulk.
 ```
 
-工作室核验后保存接入记录。下次游戏主 Agent 继续该任务时核对结果并更新简报。工作室没有后台监听，打开简报不会触发同步。若工作室已在一次获准的同步中回填，主 Agent 只需核对现有结果。
+The game lead checks the original order and delivery before verifying the actual import. If delivery is pending, import permission is missing, the Editor is unavailable or tests fail, keep the task pending and specify which evidence is missing. The producer reviews the actual view and decides whether to keep the result or request rework.
 
-### 9.3　从游戏简报判断下一步
+**Step 4. Return to the studio to reconcile the receipt**
 
-| 看到的事实 | 下一位负责人 | 可以作出的判断 |
+```text
+Check and record only the integration receipt for Forest-A001. Confirm the asset version used and the actual build containing it, then update the studio dashboard.
+```
+
+The studio verifies and saves the integration record. When the game lead next resumes the task, it checks the result and updates the brief. The studio has no background watcher. Opening the brief triggers no sync. If an authorized studio sync has already recorded the receipt, the lead agent only needs to check the existing result.
+
+### 9.3 Decide what comes next from the game brief
+
+| What you see | Next owner | What it means |
 |---|---|---|
-| 需求只保存在游戏中 | 工作室主 Agent | 待收单，尚未投入制作 |
-| 已收单或制作中 | 工作室主 Agent | 看当前停止点、预算和阻断，等待明确的看样请求 |
-| 候选待审 | 制作人或指定审核者 | 比较约定的正反例，确认能否交付或只改一处 |
-| 已交付，游戏尚未验证 | 游戏主 Agent | 先核对许可、导入范围和测试入口 |
-| 游戏实测通过，回执待收 | 工作室主 Agent | 实测结果已保存，跨项目使用记录尚未核销 |
-| 工作室已登记接入 | 游戏主 Agent 与制作人 | 技术记录齐备。依据具体构建决定体验签收与后续投入 |
+| Request saved only in the game | Studio lead agent | Awaiting intake. Production has yet to begin |
+| Received or in production | Studio lead agent | Check the current stopping point, budget and blockers. Wait for a specific sample review request |
+| Candidate awaiting review | Producer or designated reviewer | Compare agreed positive and negative examples. Decide whether to deliver or make one correction |
+| Delivered, game verification pending | Game lead agent | Check permissions, import scope and test entry point first |
+| In-game checks passed, receipt awaiting intake | Studio lead agent | Test results are saved. Cross-project usage still needs reconciliation |
+| Integration registered in the studio | Game lead agent and producer | Technical records are complete. Use the specific build to decide on experience acceptance and further investment |
 
-**简报示例**　“美术 · Forest-A001 · B12。测试场景已接入，近景开合可辨，远景遮挡未测。游戏主 Agent 负责补测。请在 B12 仓库入口看两种距离，预计 5 分钟。”外部等待和本人投入分开记录。只有需要本人判断时才列出选择，详细制作过程保留在工作室。
+**Sample brief.** “Art · Forest-A001 · B12. Integrated into the test scene. Open and closed states are clear up close. Occlusion at a distance is untested. The game lead owns the follow-up test. Check both distances at the warehouse entrance in B12. Allow 5 minutes.” Record external waits separately from your own effort. List options only when your judgment is needed. Keep detailed production history in the studio.
 
-### 9.4　开发中增添的文件
+### 9.4 Files added during development
 
-| 文件所在位置 | 由谁建立 | 保留哪些信息 | 无需放入的内容 |
+| Location | Created by | What to keep | What to leave out |
 |---|---|---|---|
-| 游戏 `Docs/Art/ArtBible.md` | 游戏主 Agent，首次确定可复用的风格或样件标准时 | 机位、正反例、尺寸和验样办法 | 整个生产日志 |
-| 游戏 `Docs/Art/Assets.md` | 游戏主 Agent，首次涉及保留、替换或许可时 | 来源、用途、授权依据位置、版本、导入路径、GUID、成本和回退 | 账号信息、私有授权原件 |
-| 游戏 `Docs/Art/Requests/<单号>.json` | 发单时由游戏生成，或按工作室原单认领 | 代号、单号、标题、目标、运行条件、验收标准、预算、停止点 | 素材大文件、访问密钥、未经确认的许可 |
-| 游戏 `Docs/Art/Receipts/<单号>.json` | 游戏验证成功后由工具生成 | 构建、核验者、实测结果、交付指纹、实际文件与来源映射 | 伪造通过、未执行测试、主观签收 |
-| 工作室 `Production/Sources/` 与 `Disconnected/` | 明确连接或断开时 | 本机游戏目录绑定及归档 | 不复制到游戏仓库 |
-| 工作室 `Production/Jobs/`、`Rights/`、`Deliveries/` | 工作室按真实进展维护 | 工单、权限依据、交付快照和已核验的回执 | 不复制整套工作室到游戏 |
+| Game `Docs/Art/ArtBible.md` | Game lead agent when first defining a reusable style or sample standard | Camera, positive and negative examples, dimensions and sample review method | Full production log |
+| Game `Docs/Art/Assets.md` | Game lead agent when retention, replacement or licensing first matters | Source, use, location of permission evidence, version, import path, GUID, cost and rollback | Account information and private original permission records |
+| Game `Docs/Art/Requests/<order-id>.json` | Generated by the game on ordering or claimed from an original studio order | Project ID, order ID, title, goal, runtime conditions, acceptance criteria, budget and stopping point | Large asset files, access keys and unconfirmed permissions |
+| Game `Docs/Art/Receipts/<order-id>.json` | Generated by the tool after successful game verification | Build, verifier, actual results, delivery fingerprint and mapping between actual files and sources | Fabricated passes, tests never run and subjective acceptance |
+| Studio `Production/Sources/` and `Disconnected/` | Created on explicit connection or disconnection | Local game directory bindings and archives | Keep out of the game repository |
+| Studio `Production/Jobs/`, `Rights/`, `Deliveries/` | Maintained by the studio as work progresses | Jobs, permission evidence, delivery snapshots and verified receipts | Keep the studio as a separate project |
 
-游戏侧两份 Markdown 已在第 6 章说明。两类 JSON 为只增的附件。发布新要求时另开单并关联旧单。普通收发沿用同一个任务，不为每件模型建立正式决定。按仓库可见性审查游戏侧附件后再纳入版本管理。未获准披露的材料仅保留受控引用。
+Chapter 6 covers the two game-side Markdown files. Both JSON types are append-only attachments. Create a new order linked to the previous one for new requirements. Reuse the same task for routine exchanges. Individual models need no formal decision by default. Review game-side attachments against repository visibility before adding them to version control. Keep only controlled references for material that lacks disclosure permission.
 
-### 9.5　独立、暂停、断开和换机
+### 9.5 Standalone use, pauses, disconnection and migration
 
-- **一次性交接**　未绑定也可交付一份指定的需求文件。若工作室先建立订单，游戏主 Agent 核对项目和任务后认领相同原单。游戏保留原单和回执的实际位置，工作室核对时需要读取导入结果。完全没有工作室时走游戏内验收与台账流程。
-- **暂时不用**　不再发新单即可。绑定仍有效，后续工作室同步可能处理已存在的单据。若需停止后续扫描，明确断开。
-- **断开**　在原游戏主目录发送以下指令。工作室需要可访问，断开只归档该游戏的本机绑定，不取消旧工单，不删除资源、许可和回执。
+- **One-time handoff.** You can hand over a specific request file without a binding. If the studio created the order first, the game lead checks the project and task before claiming that same original order. The game retains the actual locations of the original order and receipt. The studio needs to read the import results during verification. If there is no studio, use the game’s own acceptance and asset ledger process.
+- **Temporary pause.** Simply stop placing new orders. The binding remains active, and later studio syncs may process existing records. To stop future scans, explicitly disconnect.
+- **Disconnect.** Send the following prompt from the original main game directory. The studio must be reachable. Disconnection archives only this game's local binding. It leaves existing jobs, assets, licenses and receipts intact.
 
 ```text
-核对当前游戏代号与尚未处理的订单。只断开本游戏的 Art Studio 绑定并验证结果。
-保留全部任务、交付和使用记录。不要处理其他游戏。
+Check the current game ID and outstanding orders. Disconnect only this game’s Art Studio binding and verify the result.
+Keep all tasks, deliveries and usage records. Leave other games untouched.
 ```
 
-- **更换目录或电脑**　能访问原副本时先断开。工作室换机需按其手册另行迁移素材与历史。恢复游戏仓库和工作室后，在新的主副本沿用原代号核对并绑定，先查未处理的单号。原目录丢失时由工作室负责人保留旧绑定备份后核实归属，避免直接覆盖。
-- **已有游戏升级**　GitHub 模板变更不会写入旧游戏。在副本比较第 5.2 节四个接驳文件和相应项目规则，保留真实记录、设置与本地改动。细节见[第三册第 5 章](Reference.md)。
+- **Change directories or computers.** Disconnect first if you can reach the original checkout. To move the studio to another machine, migrate assets and history separately following its manual. After restoring the game repository and studio, check pending order IDs first, then verify and bind the new main checkout using the original project ID. If the original directory is lost, the studio owner should back up the old binding and verify ownership before making changes.
+- **Upgrade an existing game.** GitHub template changes leave existing games untouched. Compare the four bridge files in section 5.2 and applicable project rules in a copy. Preserve real records, settings and local edits. See [volume 3, chapter 5](Reference.md).
 
-**继续阅读**　[第一册的制作方法与案例](Methodology.md)　·　[第三册的字段、命令和恢复方法](Reference.md)　·　[返回手册总览](Handbook.md)
+**Further reading** · [Volume 1, production methods and examples](Methodology.md) · [Volume 3, fields, commands and recovery](Reference.md) · [Back to the Handbook](Handbook.md)
 
-### 9.6　解绑、证据和个人设置
+### 9.6 Bindings, evidence and personal settings
 
-- 继续使用其他游戏时，只在需要断开的游戏主副本运行 `python -B Studio/art_bridge.py disconnect Forest`，将 Forest 换为真实代号。再次检查 `status` 和工作室 `python -B Tools/workflow.py location` 中的绑定数量。只有所有来源都已断开并确认取消本机登记，才运行 `unregister`。有绑定时 V1.2 保留定位并返回 2。
-- 交接时使用 `inspect` 核对范围、警告和文件指纹。工作室原始记录仍在本机。未经允许不得把原始交付单、授权证明、签收文本或本机看板带入游戏仓库。若只需数量，工作室运行 `python -B Tools/art_studio.py summary`，复核后再分享。
-- 先用 `python -B Tools/workflow.py plan prop --use shape=tripo` 预览工具选择。V1.2 在方案不可用时拒绝写入偏好。请核实所需工具或在获准后选择其他路线。仅调整工作流不会开工。
+- If other games still use the studio, run `python -B Studio/art_bridge.py disconnect Forest` only from the main checkout of the game to disconnect. Replace Forest with the actual ID. Recheck `status` and the binding count reported by `python -B Tools/workflow.py location` in the studio. Run `unregister` only once all sources are disconnected and removal of the local registration is confirmed. With active bindings, V1.2 preserves the location and returns 2.
+- During handoff, use `inspect` to check scope, warnings and file fingerprints. Original studio records stay local. Moving original delivery records, licensing evidence, sign-off text or the local dashboard into the game repository requires permission. For counts alone, run `python -B Tools/art_studio.py summary` in the studio and review the output before sharing.
+- Preview tool selection with `python -B Tools/workflow.py plan prop --use shape=tripo` first. V1.2 refuses to save preferences for an unavailable plan. Verify the required tools or choose another approach once authorized. Adjusting the workflow alone starts no work.

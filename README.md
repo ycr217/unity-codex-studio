@@ -1,90 +1,96 @@
-# Unity × Codex 游戏项目模板 V1.2
+# Unity × Codex Studio
 
-[从模板创建新游戏](https://github.com/ycr217/unity-codex-studio/generate)　·　[下载离线包](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2)　·　[第二册 · 上手与文件说明](Guide/Template.md)　·　[三册总览](Guide/Handbook.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**一个游戏仓库，一套可选的美术交接工具。** 默认独立开发。需要跨游戏复用时，多款游戏可分别连接同一套本机 Art Studio。工作室也能脱离游戏独立使用。
+[Use this template](https://github.com/ycr217/unity-codex-studio/generate) · [Download V1.2](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2) · [Template Guide](Guide/Template.md) · [Handbook](Guide/Handbook.md)
 
-## 快速开始
+A Unity game development template for solo developers and small teams working with Codex. Start with one player decision, turn it into a playable prototype, and review the results in a local producer brief. Each game has its own repository. Several games can share one optional local Art Studio, which also works independently.
 
-| 目标 | 从哪里开始 | 第一个可核实的结果 |
+## Quick start
+
+| Goal | First step | What to check |
 |---|---|---|
-| 只做游戏 | 通过模板创建独立仓库，建议选 Private。离线用户进入 `project/`。用 Codex 打开包含 `AGENTS.md` 的根目录，按下方启动语讨论设计。 | 先核对一页设计和实验范围。`brief/Brief.html` 显示初始简报。此时没有 Unity 工程是正常的。 |
-| 只做美术 | 到 [V1.2 Release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2) 取独立 Art Studio 包。用 Python 3.11+ 在 `GameAssets/` 运行 `python -B Tools/art_studio.py doctor`。 | 看到本机工具状态。空库有效，生成服务可保持关闭。 |
-| 两者联动 | 先在可信工作室登记位置，再从新游戏明确连接，见下文。 | 游戏端执行 `python -B Studio/art_bridge.py status` 显示 `connected` 和目标代号。不会自动发单或上传。 |
+| Make a game | Create a repository from this template. Private is recommended. For the offline kit, open `project/`. Start Codex in the directory containing `AGENTS.md` and use the prompt below. | Review the one-page design and experiment scope. Open `brief/Brief.html` for the initial brief. The Unity project comes later. |
+| Make art | Download the standalone Art Studio from the [V1.2 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2). With Python 3.11+, run `python -B Tools/art_studio.py doctor` in `GameAssets/`. | Check local tool availability. An empty library is valid. Generation services can stay disabled. |
+| Connect both | Register a trusted studio, then explicitly connect each new game as described below. | Run `python -B Studio/art_bridge.py status` in the game. Look for `connected` and the intended project ID. Connecting sends no orders or uploads. |
 
-只读自检在游戏根运行 `node Studio/memory.cjs check` 和 `node Studio/memory.cjs next`。GitHub 的 Source code 仅含游戏模板。游戏 ZIP 还包含教学示例。素材、模型、编辑器需另行准备。
+Run `node Studio/memory.cjs check` and `node Studio/memory.cjs next` from the game root for read-only checks. GitHub’s source archive contains the game template. The separate game ZIP also includes examples. Supply your own assets, models and editor. The published V1.2 archives retain their original documentation. Use the repository for the bilingual guides.
 
-**使用范围**　[MIT 许可](LICENSE) 覆盖本模板自编内容。可用于私有和商业项目，分发时保留适用的版权及许可声明。另见 [第三方范围](THIRD_PARTY_NOTICES.md) 与 [安全反馈](SECURITY.md)。
+The [MIT license](LICENSE) covers the original template material. Private and commercial use are permitted. Keep the applicable copyright and license notices when distributing it. See [third-party notices](THIRD_PARTY_NOTICES.md) and [security reporting](SECURITY.md).
 
-适用于独立开发者和小型团队。默认以一页设计、可玩原型和逐项验收开始。系统复杂后再增加架构、路线图和专业分工。
+## Find your guide
 
-**首次使用建议先读[第二册《模板使用手册》](Guide/Template.md)。** 日常在主会话确认工作范围，在本地打开 `brief/Brief.html` 查看成果。无需先读工具源码。
+Start with the **[Template Guide](Guide/Template.md)**. Agree on scope in the main Codex conversation and inspect results locally in `brief/Brief.html`. Add architecture, a roadmap and specialist roles as systems grow more complex.
 
-| 三册手册 | 内容 |
+| Volume | What it covers |
 |---|---|
-| [第一册　开发方法论](Guide/Methodology.md) | 从设计、多人验证、技术决策到生产和交付，含代码质量、Git、美术分工与完整示例 |
-| [第二册　模板使用手册](Guide/Template.md) | 开局、七阶段分工、简报操作、53 个自带文件、21 类新增记录和 2 类可选美术单据 |
-| [第三册　技术参考手册](Guide/Reference.md) | 项目规则、命令、评审、23 类记录的字段、接驳命令和排错 |
+| [1 · Development Methodology](Guide/Methodology.md) | Design, multiplayer validation, technical decisions, production, delivery, code quality, Git, art responsibilities and worked examples |
+| [2 · Template Guide](Guide/Template.md) | Setup, responsibilities across seven stages, the brief, the original 53 files, 21 record types and two optional art records |
+| [3 · Technical Reference](Guide/Reference.md) | Rules, commands, reviews, fields for all 23 record types, the art bridge and troubleshooting |
 
-[手册总览](Guide/Handbook.md) · [研究依据与取舍](Guide/Research.md) · [专业岗位](Team.md) · [简报维护](brief/README.md)
+[Handbook](Guide/Handbook.md) · [Research and design decisions](Guide/Research.md) · [Team roles](Team.md) · [Brief maintenance](brief/README.md)
 
-## 建立新游戏
+## Create a game
 
-1. 在**模板仓库**选择 **Use this template → Create a new repository**。为该游戏单独命名并核对可见性。克隆生成的仓库，后续游戏开发在新仓库中进行。
-2. 在仓库根目录开启 Codex。审阅项目规则和脚本，按需信任本地配置与钩子。项目工具使用 Node.js 内置模块，建议使用受维护的 LTS 版本。没有外部包安装步骤。
-3. 首次会话发送下方启动指令。制作人查看本地 `brief/Brief.html`。本地 `Guide/Handbook.html` 是三册总览。打开 `Guide/Template.html` 可按阶段跳转、检索文件和复制操作指令。
-4. 方向确定后，在仓库内的 `Game/` 新建 Unity 工程。Unity Hub 打开 `Game/`。Codex 和 Git 保持在仓库根。已有工程按真实路径配置。模板不锁定引擎、渲染管线、平台或联网方案。
+1. Select **Use this template → Create a new repository**. Name the game, check its visibility and clone the new repository. Work in that clone.
+2. Open Codex at the repository root. Review project rules and scripts before trusting local configuration or hooks. Use a maintained Node.js LTS release. The tools use built-in modules and require no package installation.
+3. Send the prompt below. Open `brief/Brief.html` locally to review results. Start at `Guide/Handbook.html` for offline reading. In `Guide/Template.html` you can jump between stages, search filenames and copy prompts.
+4. Once the direction is clear, create the Unity project in `Game/`. Open that folder in Unity Hub. Keep Codex and Git at the repository root. For an existing project, use its actual path. Choose the engine version, render pipeline, platform and networking approach for your game.
 
 ```text
-从项目根读取 AGENTS.md、PROJECT.md 和适用的项目技能。
-本轮只讨论设计。从一次具体的玩家选择开始，每轮聚焦一个关键问题。
-先形成一页设计、一个反例和最小验证方案。由主 Agent 维护交接和制作人简报。
-待制作人确认实验范围后再开始实现。
+Read AGENTS.md, PROJECT.md and the applicable project skill at the repository root.
+Please work in English. Discuss design only for this round. Start with one concrete
+player choice and focus on one key question at a time.
+Prepare a one-page design, a counterexample and the smallest experiment that could
+test the idea. Have the lead agent maintain the handoff and producer brief.
+Wait for the producer to confirm the experiment scope before implementing it.
 ```
 
-## 初次实现
+### First implementation
 
-阶段 03 或首次获准试作前，主 Agent 确认根目录并记录在 `PROJECT.md` 的 Baseline。新工程默认使用 `Game/Assets/_Project/`，自有代码与专属资源按 `Runtime/Features/<Feature>/` 组织。第三方资源与编辑器工具分开管理。已有工程保持其现状。工程存在后运行 `node Studio/layout.cjs Game`，核对目录、Git 排除项和跟踪状态。完整权责和示例见[第二册第 7 章](Guide/Template.md)。
+At Stage 03 or before the first authorized prototype, the lead agent confirms the root and records it under Baseline in `PROJECT.md`. New projects keep owned content in `Game/Assets/_Project/`. Group feature code and dedicated assets under `Runtime/Features/<Feature>/`. Keep third-party assets and editor tools separate. Preserve existing layouts. Once the project exists, run `node Studio/layout.cjs Game` to check folders, Git exclusions and tracking. See [Template Guide, chapter 7](Guide/Template.md).
 
-## 按需连接 Art Studio
+## Connect Art Studio if needed
 
-**只做游戏**　跳过本节。启动、设计、简报和常规检查都不依赖 Python 或美术库。如需美术，可在游戏内自行制作或导入已获许可的资源。
+**Game only.** Skip this section. Startup, design, the brief and routine checks work without Python or an art library. Create assets in the game or import licensed content.
 
-**首次使用工作室**　从 [V1.2 Release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2) 另取 Art Studio 工作室包，完整解压到与游戏相互独立的位置。在 Codex 中打开 `GameAssets/`，核对来源后运行 `python -B Tools/workflow.py register`。每台机器只需登记一次，工作室移位时重新核对。独立使用工作室无需登记。
+**First studio setup.** Download Art Studio separately from the [V1.2 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.2). Extract it fully outside the game. Open `GameAssets/` in Codex, verify its source and run `python -B Tools/workflow.py register` once per machine. Recheck after moving it. Standalone use requires no registration.
 
-**选择工具**　打开工作室的 `Dashboard/Flow.html`，按本单、某款游戏或本机默认调整环节。Hunyuan3D、Tripo 和 Blender MCP 在通用包中默认关闭。可以只交接文件。更换工具的详细说明见工作室 `Guide/Workflow.html`。
+**Choose tools.** Open the studio’s `Dashboard/Flow.html` to change one order, a game or machine defaults. Hunyuan3D, Tripo and Blender MCP start disabled in the general package. File handoff alone is supported. See the studio’s `Guide/Workflow.html`.
 
-**已有本机工作室**　在克隆出的新游戏根目录向 Codex 发送一次下方指令。每款游戏单独执行。游戏端文件已随模板提供，保留独立的 GameAssets 项目。
+**Connect an existing studio.** The template includes the game side of the bridge. Keep GameAssets separate. Send this once from the root of each new game clone.
 
 ```text
-把这款游戏接入本机 Art Studio。先核对当前游戏目录、项目代号和工作室，再绑定并回报状态。
-仅连接，不发单、不制作、不导入。遇到已有绑定冲突时保留原记录。
+Connect this game to the local Art Studio. Verify the game directory, project ID
+and studio first, then bind the game and report its status.
+Connect only. Do not place orders, produce assets or import anything.
+Preserve existing records if there is a binding conflict.
 ```
 
-临时位置可由本机会话设置 `ART_STUDIO_ROOT`。接驳需要 Python 3.11+ 和兼容的本机 Art Studio V1.2。模板不含工作室、生成技能、素材或服务凭据。绑定写在本机工作室，游戏无需提交机器路径。
+For a temporary location, set `ART_STUDIO_ROOT` in the local session. The bridge requires Python 3.11+ and a compatible local Art Studio V1.2. The studio stores the binding locally. No machine paths need to be committed to the game. The template excludes the studio itself, generation skills, assets and credentials.
 
-**实际委托时**　游戏主 Agent 生成需求单。工作室会话按授权收单、评估、制作与交付。回到游戏验收后才生成回执。没有后台监听或自动跨会话操作。若只用工作室，直接打开其项目即可。详见[第二册第 9 章](Guide/Template.md)和[第三册第 5 章](Guide/Reference.md)。
+**Commission work.** The game lead prepares a request. The studio session receives, evaluates, produces and delivers within the authorization given. The game issues a receipt only after reviewing the result in the game. There is no background watcher or automatic cross-session action. To use the studio alone, open its project directly. See [Template Guide, chapter 9](Guide/Template.md) and [Technical Reference, chapter 5](Guide/Reference.md).
 
-## 日常工作
+## Daily work
 
-| 入口 | 用法 |
+| Entry point | Purpose |
 |---|---|
-| `AGENTS.md` | 长期规则、责任、验证和停止条件 |
-| `PROJECT.md` | 当前阶段、范围、版本、证据入口和签收历史 |
-| `brief/Brief.html` | 成果、风险、待决定、个人投入、试玩入口和各区域进度 |
-| `.agents/skills/unity-studio-workflow/SKILL.md` | 主 Agent 的接手、文档选择、更新、验证与交付程序 |
-| `.codex/agents/` | 19 个按需使用的专业角色。主会话沿用客户端档位 |
-| `Studio/catalog.json` | 同一套阶段、文档格式、必填字段和排除项 |
-| `Studio/ArtStudio.md` | 可选美术交接规程。只有实际接驳或处理联动订单时才读取 |
-| `Docs/` | 出现实际需求后建立。不存在空白文档树 |
+| `AGENTS.md` | Standing rules, ownership, verification and stopping conditions |
+| `PROJECT.md` | Current stage, scope, version, evidence and sign-off history |
+| `brief/Brief.html` | Results, risks, open decisions, personal effort, playtest entry and progress by area |
+| `.agents/skills/unity-studio-workflow/SKILL.md` | How the lead resumes work, selects records, updates, verifies and delivers |
+| `.codex/agents/` | 19 optional specialists. The main session uses the client’s settings. |
+| `Studio/catalog.json` | Stages, document formats, required fields and exclusions |
+| `Studio/ArtStudio.md` | Optional procedure for bridge operations and linked orders |
+| `Docs/` | Created as real needs arise |
 
-**轻量流程**　概念 → 系统与技术检查 → 可玩原型 → 单项生产 → 收敛打磨 → 候选与维护。第 02、03 阶段可以并入首次试作。批量制作前另查代表性样件、成本和授权。
+**Minimal track.** Move from concept through systems and technical checks to a playable prototype, then produce one item at a time, polish, prepare a release candidate and maintain the game. Stages 02 and 03 can join the first prototype. Before scaling up, review a representative sample, cost and permission.
 
-**标准流程**　当多个系统相互依赖或需要多人交接时，在 `PROJECT.md` 选择 `Track: standard`。以当前证据补充系统索引、架构、路线图和打磨清单。原型未解决的故障继续保留。
+**Standard track.** For interdependent systems or team handoffs, select `Track: standard` in `PROJECT.md`. Use current evidence to add a system index, architecture, roadmap and polish checklist. Carry unresolved prototype failures forward.
 
-## 本地检查
+## Local checks
 
-以下命令从仓库根目录执行。常规记录由主 Agent 维护。只读自检可独立运行。
+Run these at the repository root. The lead maintains routine records. You can run read-only checks independently.
 
 ```bash
 node Studio/memory.cjs check
@@ -94,17 +100,17 @@ node Studio/memory.cjs spec gdd
 node --test Studio/workflow.test.cjs
 ```
 
-使用 `node Studio/memory.cjs finish` 保存并同步当前状态。`review` 返回 2 表示评审尚有缺口，初始空项目属于这种情况。通过结构检查不代表 Unity 验证通过。模板不自动推进、不自动提交或发布。
+Use `node Studio/memory.cjs finish` to save and synchronize state. Exit code 2 from `review` indicates outstanding gaps, as expected in an empty project. Unity requires separate verification. The template never advances stages, commits or publishes automatically.
 
-## 兼容性与升级
+## Compatibility and upgrades
 
-- 角色配置不固定模型，项目内按岗位配置推理强度。是否可用取决于实际客户端与账户。若环境不支持，需按实际能力调整项目配置，或由主 Agent 按岗位清单完成可做部分。预设不授予额外权限。
-- 钩子可选。启用前核查 `.codex/hooks.json` 和 `Studio/`。只有受支持、已信任的客户端才会运行。突然退出、从未登记的变更和只读会话均不能由钩子保证留档。
-- 审查参与者隐私、外部素材许可和构建产物。根目录 `ArtSource/`、`Artifacts/` 与 `.local/` 默认忽略，需另有受控备份。模板不使用 Git LFS。新游戏如需大型文件版本管理，应先确认远端支持和配额。
-- 已有项目按差异合并。先保留原始资料和签收，再核对实际成果与新阶段含义。旧模板中的原型与切片合并为新 04，批量制作对应新 05，新增 06 打磨。不能仅按旧编号转换。T 需核对 Version 和 Criteria。旧简报的历史结论先迁入 Stage history。只在副本运行首次同步。
+- Roles specify reasoning effort without pinning a model. Availability depends on the client and account. Adjust the project configuration to supported capabilities or let the lead work through the feasible items on the role checklist. Presets grant no extra permissions.
+- Hooks are optional. Inspect `.codex/hooks.json` and `Studio/` before enabling them. They run only in supported, trusted clients. Abrupt exits, unregistered changes and read-only sessions may leave gaps.
+- Review participant privacy, external asset licenses and builds. Back up the ignored root folders `ArtSource/`, `Artifacts/` and `.local/` separately under controlled access. The template uses no Git LFS. Confirm remote support and quotas before adding large-file versioning.
+- Merge upgrades by reviewing differences. Preserve original materials and sign-offs. Map actual results to the revised stages. Prototype and slice now share Stage 04, batch production is Stage 05 and polish is Stage 06. Check Version and Criteria on each T. Move past brief conclusions into Stage history before the first sync, and run it on a copy.
 
-本模板为独立编制的项目约定。参考项目和平台一手资料见 [研究依据](Guide/Research.md)。
+This project defines its own conventions. See the [research notes](Guide/Research.md) for upstream projects and platform sources.
 
-## V1.2 升级提示
+### V1.2 migration
 
-对已有模板依据差异合并，保留游戏选择、验收记录、引擎布局与资源 GUID。选择工作室联动时先在副本验证订单与回执。工作室会拒绝保存缺少依赖的流程。仍有绑定时请先在目标游戏内断开，再按需取消整台机器的工作室定位。看板仅供内部使用。
+Preserve game decisions, acceptance records, engine layout and asset GUIDs. If connecting a studio, validate orders and receipts on a copy first. The studio rejects workflows with missing dependencies. Disconnect bound games individually before removing machine-wide studio registration. Keep the dashboard private.

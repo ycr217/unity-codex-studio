@@ -1,4 +1,6 @@
-# 项目索引
+# Project index
+
+**English** · [简体中文模板](PROJECT.zh-CN.md)
 
 Stage: 1
 Track: minimal
@@ -15,20 +17,20 @@ Writing: -
 
 ## Direction
 
-尚未定案。先描述一段玩家经历，区分已确认的目标和待验证的假设。
+Undecided. Describe a player experience and separate confirmed goals from hypotheses to test.
 
 ## Current
 
-本轮只讨论方向。主 Agent 整理一页设计、反例和首个实验建议，实验范围确认前不实施。
+Discuss direction only. The lead prepares a one-page design, a counterexample and a first experiment. Wait for confirmation of the experiment scope before implementation.
 
 ## Baseline
 
-仓库根目录为协作入口。拟用 Game/ 存放 Unity 工程，自有内容默认在 Game/Assets/_Project/。首次实现前确认实际布局。编辑器、平台、包版本、场景、测试与构建方式尚待核实。
+Work from the repository root. Plan to keep the Unity project in Game/ and owned content in Game/Assets/_Project/. Confirm the actual layout before implementation. The editor, platforms, package versions, scenes, test and build procedures remain unverified.
 
 ## Sources
 
-尚无项目资料。按触发条件登记相对路径、用途和当前有效决定。旧记录引用原编号与位置。
+No project sources yet. Record relative paths, purposes and current decisions as needed. Reference older records by their original IDs and locations.
 
 ## Stage history
 
-<!-- 按时间追加。- YYYY-MM-DD | 阶段号 | 修订或构建 | accepted/limited/reopen/hold | 决定人、依据与范围 | 缺口、获准的下一步及停止条件 -->
+<!-- Append in date order. - YYYY-MM-DD | stage number | revision or build | accepted/limited/reopen/hold | decision maker, basis and scope | gaps, authorized next step and stop condition -->

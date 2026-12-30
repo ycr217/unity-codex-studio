@@ -1,440 +1,442 @@
-# Unity 游戏开发方法论
+# Unity Game Development Methodology
 
-第一册　制作与验收　·　V1.2　·　[模板使用手册](Template.md)　·　[技术参考手册](Reference.md)　·　[手册总览](Handbook.md)
+**English** · [简体中文](Methodology.zh-CN.md)
 
-**适用范围**　独立开发者及小型团队从概念到交付的制作管理。首轮通读第 1 至 4 章。进入实现后按风险查阅第 5 至 8 章。第 7.6 节说明何时启用 Art Studio，以及怎样在七个阶段控制美术投入。第 9 章以单人和多人项目示范一次交付如何获得继续投入的依据。
+Volume 1 · Production and acceptance · V1.2 · [Template Guide](Template.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
 
-**本册解决三个问题**　如何将创意转成可观察的玩法，如何用最低成本验证最重要的未知项，如何决定继续制作、缩减范围或停止。仓库操作与文件用途见第二册。字段约束和故障排查见第三册。
+**Who this is for** Independent developers and small teams managing production from concept to delivery. Start with Chapters 1–4. During implementation, consult Chapters 5–8 as risks arise. Section 7.6 explains when to use Art Studio and how to manage art costs across all seven stages. Chapter 9 uses single-player and multiplayer examples to show how one delivery can inform the next investment decision.
 
-## 01　制作原则与职责
+**Three questions guide this volume.** How do you turn an idea into observable gameplay? How can you test the most consequential unknown at the lowest cost? How do you decide whether to continue, cut scope or stop? See Volume 2 for repository operations and file purposes, and Volume 3 for field constraints and troubleshooting.
 
-一次迭代围绕一个有待证实的判断展开。先说明预期中的玩家行为，再列出足以推翻它的反例，最后确定为得到这一证据值得投入多少时间和资源。制作人的第一次签收可以只覆盖一个实验。
+## 01 Production principles and responsibilities
 
-| 提问 | 可以执行的回答 | 下一项交付 |
+Build each iteration around one claim you can test. Describe the player behavior you expect, identify a counterexample that would disprove the claim and decide how much time and effort that evidence is worth. The producer's first sign-off can cover just one experiment.
+
+| Question | Actionable answer | Next deliverable |
 |---|---|---|
-| 希望玩家做什么 | 在倒计时结束前决定是否等待同伴 | 一段可复述的操作和结果 |
-| 哪一项未知最危险 | 一人能包办两项操作，合作失去意义 | 能够检验这一点的最小规则 |
-| 哪种试作最省成本 | 两个输入、一道门、一次交付、一个重开入口 | 能反复验证的原型 |
-| 什么结果会改变计划 | 换位后仍由同一个人完成所有关键选择 | 调整分工，暂缓制作第二张地图 |
-| 何时值得增加内容 | 真人行为支持原假设，代表性样件达到品质与成本目标 | 明确上限的下一批工作 |
+| What should the player do? | Decide whether to wait for a teammate before the timer runs out | An action and outcome someone can describe |
+| Which unknown poses the greatest risk? | One person could perform both actions, making cooperation pointless | The smallest rule set that tests this possibility |
+| What is the cheapest prototype? | Two inputs, one door, one delivery and a restart option | A prototype you can test repeatedly |
+| What would change the plan? | After swapping roles, the same person still makes every key decision | Redistribute responsibilities and defer the second map |
+| When should we add content? | Human behavior supports the hypothesis and a representative sample meets quality and cost targets | A clearly bounded next batch |
 
-### 1.1　职责分配
+### 1.1 Assign responsibilities
 
-| 角色 | 主要职责 | 交付与权限 |
+| Role | Main duties | Deliverables and authority |
 |---|---|---|
-| 制作人 | 确定创作方向、预算、质量标准和范围 | 评审实际游玩体验，批准批量制作和对外发布 |
-| 主 Agent | 规划任务、分派工作、集成、验证和交接 | 维护项目索引和简报，统一修改共享场景、Prefab 与项目设置 |
-| 专业 Agent | 在指定范围内完成设计、实现或审查 | 返回产物、差异、证据、未解决风险和建议，不直接修改共享记录 |
-| 技术负责人 | 审查架构、核心规则、数据归属和恢复方案 | 制作人可兼任，具体分工见第 08 章 |
+| Producer | Set creative direction, budget, quality standards and scope | Review actual play, approve batch production and external releases |
+| Lead agent | Plan tasks, assign work, integrate, verify and hand off | Maintain the project index and brief, coordinate all edits to shared scenes, prefabs and project settings |
+| Specialist agent | Design, implement or review within an assigned scope | Return artifacts, diffs, evidence, unresolved risks and recommendations. Leave shared records to the lead |
+| Technical lead | Review architecture, core rules, data ownership and recovery plans | The producer can also fill this role. See Chapter 8 for the division of work |
 
-每项交付指定一名集成负责人。多个专业 Agent 可以并行调查或修改互不冲突的文件。需要编辑同一场景时，由主 Agent 汇总变更后统一操作。
+Name one integration lead for each delivery. Specialists can investigate in parallel or edit separate files. When several changes affect one scene, the lead agent consolidates and applies them.
 
-### 1.2　将设计讨论变成实验
+### 1.2 Turn design discussions into experiments
 
-每轮只处理一项会改变下一步的分歧。双方各自推演同一个场景，写出操作、代价、反馈、后续选择。若分歧来自事实，安排最小测试。若分歧来自取向，制作人明确优先级。若两个方案短期都能撤回，保留一个默认值及复查触发条件即可。
+Resolve one disagreement per round that could change the next step. Each side should walk through the same situation and describe the action, cost, feedback and subsequent choice. For a factual dispute, run the smallest useful test. For a question of direction, the producer sets priorities. If both options are easy to reverse in the near term, choose a default and define when to revisit it.
 
-一页设计至少能解释第一分钟、失败和重开的理由。原型阶段先验证会改变投入的假设。只有得到新证据才增加下一层承诺。核心选择发生变化时，重新检查旧实验和已批准的投入是否仍适用。
+A one-page design should explain at least the first minute of play, what failure means and why someone would try again. Prototype the assumptions that could change investment decisions first. Increase commitments only as new evidence comes in. When the core choice changes, revisit earlier experiments and approved spending.
 
-### 1.3　安排生产节奏
+### 1.3 Set the production rhythm
 
-| 时点 | 制作人 | 主 Agent |
+| When | Producer | Lead agent |
 |---|---|---|
-| 一轮开始 | 给出一个目标、限制、保留项和停止点 | 还原现场，列出可演示结果和反例 |
-| 进行中 | 处理影响方向、预算或时限的例外 | 在批准范围内实施，保留失败样本和恢复入口 |
-| 交付时 | 复现关键行为，说明哪些接受、哪些待测 | 核对最终版本，更新简报和交接，标出变化 |
-| 下一轮前 | 决定继续、改向、搁置或缩减 | 将决定写回唯一来源，准备最近一项工作 |
+| Start of a round | State one goal, constraints, reserved work and a stopping point | Reconstruct the current state and list what to demonstrate and what could disprove the idea |
+| During work | Handle exceptions affecting direction, budget or timing | Work within approved scope and preserve failure cases and recovery options |
+| At delivery | Reproduce the key behavior and identify what is accepted and what needs testing | Verify the final version, update the brief and handoff, and highlight changes |
+| Before the next round | Decide whether to continue, pivot, pause or cut scope | Update the authoritative record and prepare the next task |
 
-同时只推进一个主要交付目标。下一项工作准备到足以判断依赖即可。远期计划保留可玩里程碑、先后约束和可删项，避免在首次试玩之前承诺完整功能列表。评审由新证据和风险变化触发，日历单独安排。
+Keep one primary deliverable in progress. Prepare the next task just far enough to identify dependencies. For later work, keep playable milestones, ordering constraints and possible cuts. Avoid committing to a full feature list before the first playtest. Trigger reviews when evidence or risks change and schedule them separately.
 
-### 1.4　交付状态
+### 1.4 Track delivery status
 
-| 状态 | 判定依据 | 记录位置 |
+| Status | Basis | Where to record it |
 |---|---|---|
-| 已实现 | 存在可检查的设计修订、资源、代码或构建 | 任务交接中的变更路径和版本 |
-| 技术验证通过 | 指定环境下的实测结果符合预期 | 测试报告、复现步骤及未测范围 |
-| 制作人已签收 | 制作人明确接受特定版本和范围 | 阶段历史与简报 |
-| 下一批已获授权 | 已明确工作内容、投入上限和评审节点 | 当前目标，必要时附正式决定 |
+| Implemented | A design revision, asset, code change or build is available for inspection | Changed paths and version in the task handoff |
+| Technically verified | Observed results in the specified environment match expectations | Test report, reproduction steps and untested areas |
+| Accepted by the producer | The producer has explicitly accepted a specific version and scope | Stage history and brief |
+| Next batch authorized | Work, spending limits and review points are clear | Current objective and, when needed, a formal decision |
 
-四项分别记录。例如，制作人可接受本地联机实验，同时保留跨机测试，授权范围仅限下一次连接验证。
+Record all four independently. For example, the producer may accept a local networking experiment, leave cross-machine testing open and authorize only the next connection test.
 
 
-### 1.5　选择工作量
+### 1.5 Choose how much process you need
 
-| 选择 | 适用条件 | 日常执行 |
+| Track | When to use it | Daily practice |
 |---|---|---|
-| `minimal` 轻量，默认 | 一条核心循环，一个主要负责人，风险可撤回 | 一页设计内记录规则和顺序，技术基线在 PROJECT，按次开 T，单次验收 |
-| `standard` 标准 | 相互依赖的系统、多位实现者、跨版本维护或高返工成本 | 增加系统索引、架构、近期路线、打磨清单，按风险建专项页 |
+| `minimal` (default) | One core loop, one primary owner and reversible risks | Record rules and sequence in the one-page design and the technical baseline in PROJECT. Open a T for each delivery and review it once |
+| `standard` | Interdependent systems, several implementers, maintenance across versions or expensive rework | Add a systems index, architecture, near-term roadmap and polish checklist. Create dedicated pages as risks warrant |
 
-**切换依据**　另一位实现者无法仅据一页设计判断正确结果，或者一个变更已经同时影响两个系统时，先补最小系统页。依赖持续增加再切换 `Track`。切换前核实现有证据和确认范围，缺失签收保留为未评估。退回轻量时保留有效资料和失败历史。
+**When to switch** If another developer cannot determine the correct outcome from the one-page design, or a change already affects two systems, start with a short system page. Switch `Track` if dependencies keep growing. Check existing evidence and confirmed scope first. Leave missing sign-offs unevaluated. When returning to the minimal track, preserve useful records and past failures.
 
-**验证强度单独决定。** 单人制作的联网存档仍需严格的重复提交与恢复验证。标准项目改一行提示语，仍可只检查相关界面与语言。岗位数、文档量与测试力度可以分别调整。
+**Choose test depth separately.** Even a solo developer needs rigorous duplicate-submission and recovery tests for online saves. A one-line prompt change on a standard project may need only a check of the affected screen and language. Adjust staffing, documentation and test depth independently.
 
-**参考资料**　[GitHub 模板仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository)　·　[从模板创建项目](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)　·　[Unity 与 Codex](https://unity.com/blog/unity-plugin-codex)
+**Further reading** [GitHub template repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository) · [Create a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) · [Unity and Codex](https://unity.com/blog/unity-plugin-codex)
 
-## 02　七阶段开发与验收
+## 02 Seven stages of development and acceptance
 
-阶段用于说明当前要解决的问题。制作进度由可运行结果与证据表达。制作人可以限定下一次试作范围，也可以要求补测、返修、改向或停止。
+The stage tells you which question the team is tackling. Show progress through working results and evidence. The producer can limit the next experiment, request more testing or rework, change direction or stop.
 
-### 2.1　七阶段总览
+### 2.1 The seven stages at a glance
 
-| 阶段 | 轻量路径的最低材料 | 标准路径的最低材料 | 本阶段要看什么 |
+| Stage | Minimum on the minimal track | Minimum on the standard track | What to review |
 |---|---|---|---|
-| 01 概念与方向 | 一页 GDD | 同左 | 一次有代价的选择 |
-| 02 系统设计 | 复用 GDD | 系统索引 map | 规则与失败反例 |
-| 03 技术准备 | 项目索引 Baseline | 架构 arch | 可重现的 Unity 环境 |
-| 04 预制作 | T、试玩记录或切片 | 试玩记录或切片，另加路线图 | 一局与继续依据 |
-| 05 正式生产 | T | T | 可玩增量与回归 |
-| 06 收敛与打磨 | T 或打磨清单 | 打磨清单 polish | 冻结范围与质量 |
-| 07 发布与维护 | 候选记录 release | 同左 | 可恢复交付物 |
+| 01 Concept and direction | One-page GDD | Same | A choice with a cost |
+| 02 Systems design | Reuse the GDD | Systems index (map) | Rules and failure cases |
+| 03 Technical setup | Baseline in the project index | Architecture (arch) | A reproducible Unity environment |
+| 04 Pre-production | T, playtest record or vertical slice | Playtest record or vertical slice, plus a roadmap | One round and grounds to continue |
+| 05 Production | T | T | A playable increment and regression checks |
+| 06 Scope freeze and polish | T or polish checklist | Polish checklist (polish) | Frozen scope and quality |
+| 07 Release and support | Candidate record (release) | Same | A recoverable delivery |
 
-**轻量路径**　确定 01 后，可把 02 的规则推演和 03 的技术准备并入第一次获准试作，直接在 04 交付原型。合并检查保留必要事实和未测项。未解决的阻断与已暂停的工作不能跳过。正式生产和打磨均可按主要交付复用 T。
+**Minimal track** Once Stage 01 is settled, fold the Stage 02 rule walkthrough and Stage 03 setup into the first approved experiment and deliver a prototype in Stage 04. Preserve essential facts and untested areas when combining checks. Address unresolved blockers and paused work explicitly. Production and polish can each use a T for the main deliverable.
 
-**标准路径**　系统依赖、跨人实施或跨版本维护变复杂时，依序明确系统、架构、制作顺序与打磨清单。已存在有效资料时只补差异。两条路径在第 04 阶段都可采用切片作为本次评审对象，已有试玩记录列入关联资料。
+**Standard track** As system dependencies, shared implementation or maintenance across versions get more complex, define the systems, architecture, production sequence and polish checklist in order. Update only what has changed in valid existing records. Both tracks can use a vertical slice for the Stage 04 review, with existing playtest records linked as supporting material.
 
-### 2.2　概念与方向
+### 2.2 Concept and direction
 
-**交付目标**　一页游戏设计。开工前核对项目约束、首个玩家情境。仅在明确沿用时查看旧资料。
+**Deliverable** A one-page game design. Check project constraints and the first player situation before starting. Consult previous material only when reuse is explicit.
 
-**设计讨论的顺序**　先给出目标玩家、场景与预期情绪。随后演示第一分钟，让同一情境出现至少两种有代价的做法。分别写出反馈与下一次行动的变化。若只能描述题材、美术或功能名，先补一轮具体操作。
+**Design discussion** Identify the target player, setting and intended emotion. Walk through the first minute and offer at least two actions in the same situation, each with a cost. Describe the feedback and how it changes the next move for each action. If all you have is a theme, visual style or list of features, work through a concrete action first.
 
-**冻结首轮边界**　把内容分为必须保留、必须避免、本轮排除。必须保留的内容要能在未来构建中直接核对。无法核对的形容词应补观察方法。例如“有紧张感”可观察为玩家在倒计时临近时是否改走风险更高的短路。
+**Freeze the first round's scope** Separate what to keep, what to avoid and what to exclude this round. Make each requirement directly verifiable in a future build. Turn vague adjectives into observations. To test “tense,” for example, watch whether players take a riskier shortcut as the timer runs down.
 
-**评审与退回**　制作人能复述一轮并解释为何重玩，确定最小实验、停止条件和不做项。分歧回到一个玩家情境。可以继续比较草案，暂缓动工与技术定型。
+**Review and revision** The producer should be able to describe a round, explain why someone would replay it and define the smallest experiment, stopping conditions and exclusions. Return to one player situation to resolve disagreements. You can continue comparing drafts while deferring implementation and technical commitments.
 
-### 2.3　系统设计
+### 2.3 Systems design
 
-**交付目标**　核心规则、依赖和首个反例。开工前核对一页设计的选择、后果、保留项和失败信号。
+**Deliverable** Core rules, dependencies and the first counterexample. Check the choices, consequences, requirements and failure signals in the one-page design before starting.
 
-**规则推演**　沿正常、边界和失败各走一遍。找出玩家看不见但必需的系统，例如重置、轮次身份、重复事件和结算顺序。两条规则冲突时，先判断是否影响玩家权益或结局。能从已有原则推导的行为用反例测试固定。
+**Walk through the rules** Trace a normal case, a boundary case and a failure. Identify invisible but essential systems such as resets, round identity, duplicate events and scoring order. When rules conflict, first determine whether player entitlements or outcomes are affected. If existing principles already determine the behavior, capture it with a counterexample test.
 
-**实验方法**　若疑问来自顺序或概率，先纸面推演或固定输入模拟。若来自操作、摄像机或网络，转入第 03、04 阶段做隔离实验。先定失败阈值，再看结果。只有需要独立复验的实验才开 `trial/X1`。
+**Experiments** For questions about sequence or probability, start on paper or simulate with fixed inputs. For controls, camera or networking, run an isolated experiment in Stages 03 and 04. Set the failure threshold before seeing the results. Open `trial/X1` only for an experiment that needs independent retesting.
 
-**评审与退回**　能用同一规则推演正常路径与反例，最先验证的风险已明确。数值规则具备单位与样例。只澄清会改变结果的缺口。核心选择失效回到 01，技术不确定则做一次隔离实验。
+**Review and revision** Use the same rules to explain the normal case and the counterexample. Identify the risk to test first. Give units and examples for numerical rules. Clarify only gaps that affect outcomes. Return to 01 if the core choice fails. Isolate technical uncertainty in a single experiment.
 
-### 2.4　技术准备
+### 2.4 Technical setup
 
-本阶段同时确认模块归属、共享文件集成者和 Git 排除规则。第 5.6 节列出阶段分工，第二册第 7 章给出位置。已有项目优先保留现有布局。
+Confirm module ownership, who integrates shared files and what Git should ignore. Section 5.6 lists duties by stage, and Chapter 7 of Volume 2 gives locations. Preserve the layout of an existing project wherever possible.
 
-**交付目标**　可复现的 Unity 基线。开工前核对核心规则、首个技术风险、目标设备、实际工程版本与包依赖。
+**Deliverable** A reproducible Unity baseline. Check core rules, the first technical risk, target devices, actual project version and package dependencies before starting.
 
-**工程建立顺序**　核对已有工程和设备需求，选择实际可用的编辑器与渲染方案，记录根目录、版本与依赖锁。建立可恢复基线，再跑一次空场景启停、脚本编译、最小断言或等价的手动检查。明确入口、运行方式、退出与恢复路径。
+**Set up the project** Check the existing project and device requirements, choose an available editor and rendering pipeline, and record the root, versions and dependency lock. Establish a recoverable baseline. Start and stop an empty scene, compile scripts and run a minimal assertion or equivalent manual check. Identify the entry point, how to run and exit, and how to recover.
 
-**设计边界**　架构从一条操作开始。输入谁接收、合法性谁判断、谁唯一写入、表现何时刷新、谁负责清空旧状态。先写已知约束和可改动的接口，首轮原型后再根据失败记录修订。编辑器打不开时保留控制台和最小复现，避免同时更换引擎版本、管线与依赖。
+**Design boundaries** Trace one action through the architecture. Who receives input and checks validity? Who alone can write state? When does the display refresh, and who clears old state? Record known constraints and adjustable interfaces, then revise them in light of failures after the first prototype. If the editor will not open, preserve console output and a minimal reproduction. Avoid changing the engine version, pipeline and dependencies all at once.
 
-**评审与退回**　能在指定环境重现启动、验证和回退。关键技术边界有依据，缺失的环境和替代验证已区分。环境或关键风险未解时，先缩小实验范围。允许纸面试作，但不能把它记作 Unity 运行通过。
+**Review and revision** Reproduce startup, verification and rollback in the specified environment. Support key technical boundaries with evidence and distinguish missing environments from substitute checks. Narrow the experiment if the environment or a critical risk remains unresolved. Paper prototypes are fine. Only actual Unity runs can pass a Unity runtime check.
 
-### 2.5　预制作
+### 2.5 Pre-production
 
-**交付目标**　可重复的一局与继续依据。开工前核对一页设计、技术基线、最近实验、已知问题和需要保留的体验。
+**Deliverable** A repeatable round and evidence for a decision to continue. Check the one-page design, technical baseline, latest experiment, known issues and essential player experience before starting.
 
-**原型回答体验问题。** 保证进入、选择、反馈、结束、重开能反复运行。将首轮计划中的每个保留项标记为已实现、缺失、损坏或未测，附复现入口。先排除无法操作，再判断规则是否易懂，最后观察关键取舍是否真的发生。灰盒看不出行动后果时，先补足必要的镜头、声音与反馈。
+**A prototype tests the experience.** Make sure players can repeatedly enter, choose, see feedback, finish and restart. Mark each requirement in the initial plan as implemented, missing, broken or untested and provide a way to reproduce it. First confirm players can operate the game, then check whether they understand the rules and finally observe whether the key trade-off actually occurs. If a graybox obscures the consequences of an action, add the necessary camera work, sound and feedback first.
 
-| 原型判断 | 依据 | 下一步 |
+| Decision | Evidence | Next step |
 |---|---|---|
-| 继续 | 关键选择可观察，有证据支持继续投入 | 核对能否在目标品质下重复制作 |
-| 改向 | 一个关键假设受反例挑战，仍有小成本替代方案 | 保留可用部分，只改一个主要变量 |
-| 搁置 | 关键选择失效，替代方案超出范围 | 保存基线、失败依据与重启条件，停止制作 |
-| 未评估 | 缺少实际运行、观察对象或关键证据 | 说明缺口与最小可行补测，不推断体验 |
+| Continue | The key choice is observable and evidence supports further investment | Check whether production can repeat the result at target quality |
+| Pivot | A counterexample challenges a key assumption and a low-cost alternative remains | Keep what works and change one major variable |
+| Pause | The key choice fails and alternatives exceed scope | Save the baseline, evidence of failure and restart conditions. Stop production |
+| Unevaluated | An actual run, participants or key evidence are missing | State the gap and smallest useful follow-up test. Leave the experience undecided |
 
-**切片回答生产问题。** 若首版涉及批量关卡、美术管线、多端同步或高返工成本，选择最有代表性的一段，把机制、交互、资源、性能和恢复接到一起。缩短长度，保持目标品质。采用同一设备和机位对比标杆。一次性建设、每件制作、接入、返工、等待和支出分别计量。只做一件小作品时可以用已经验证的原型继续，保留未解决的切片失败。
+**A vertical slice tests production.** If the first release involves many levels, an art pipeline, synchronization across devices or costly rework, select a representative segment and integrate mechanics, interaction, assets, performance and recovery. Shorten the segment while maintaining target quality. Compare it with the benchmark on the same device from the same camera position. Measure one-time setup, per-item production, integration, rework, waiting and expenses separately. A small one-off game can proceed from a verified prototype. Keep unresolved slice failures visible.
 
-**生产准备**　先排出可玩里程碑并给出删减顺序，只细化当前与下一项。第一张卡从玩家可感知的结果命名。例如“交付后所有参与者只看到一次加分”，再拆成输入、裁决、界面和复测。每个分项可检查，整张卡在最终集成后验收。
+**Prepare for production** Order playable milestones and identify what to cut first. Detail only the current and next tasks. Name the first card after a player-visible outcome, such as “After a delivery, every participant sees the score increase exactly once.” Break that down into input, adjudication, UI and retesting. Make each part testable and review the whole card after final integration.
 
-**评审与退回**　可复现一轮并逐项核对保留项。提出继续、改向、搁置或未评估。批量前验证标杆质量、单位成本及最小真人组合。分开技术故障和体验问题。未验证的人际体验仅保留试作，不扩量。若切片已做且关键标准失败，先返修。
+**Review and revision** Reproduce a round and check each requirement. Recommend continuing, pivoting, pausing or leaving the result unevaluated. Before batch production, check benchmark quality, unit cost and the smallest valid group of human players. Separate technical faults from experience issues. Limit unverified social interactions to experiments. Repair any failed critical criteria in an existing slice first.
 
-### 2.6　正式生产
+### 2.6 Production
 
-**交付目标**　一项可玩增量与回归证据。开工前核对批准范围及剩余额度、样件与系统规范、当前卡、上一批未结项。
+**Deliverable** One playable increment and regression evidence. Check approved scope, remaining allowance, samples, system specifications, the current card and open items from the previous batch before starting.
 
-**单项的完整循环**　确认现行规则与依赖 → 先写验收和失败条件 → 明确负责人及保留路径 → 实现最小变化 → 主 Agent 集成 → 在最终版本复测 → 对照标准逐项报告 → 制作人决定接收、返修或删减。
+**One complete cycle** Confirm current rules and dependencies → write acceptance and failure criteria → assign owners and reserve paths → implement the smallest change → have the lead agent integrate → retest the final version → report against each criterion → let the producer accept, request revisions or cut scope.
 
-**同一版本上的比较**　使用相同输入、机位、设备和必要的随机种子。核对新增行为、原有主路径以及受影响的边界。重放失败样本后再增加不同种子，降低只对单一样本有效的风险。若实现与原规则产生偏差，先说明原因和影响，再按批准结果修正规则或实现。
+**Compare on the same version** Use the same inputs, camera position, device and random seed where needed. Check new behavior, the existing main path and affected boundaries. Replay failure cases before adding other seeds to guard against a fix that works for only one sample. If implementation diverges from the original rule, explain the cause and impact before updating the rule or implementation as approved.
 
-**单项与扩量**　单项工作按明确批准的范围开展。批量复制须关联第 04 阶段的样件与数量上限，逐批扣减。数量用完或假设改变即停止扩量。制作人可以只接收本批并暂缓下一批。
+**Individual work and scaling up** Work within the scope explicitly approved for each item. Tie batch production to a Stage 04 sample and a quantity limit. Deduct each batch from the allowance. Stop expanding when the allowance runs out or assumptions change. The producer can accept this batch and defer the next one.
 
-**评审与退回**　本批达到验收标准，原有路径未退化。收尾前须能从头玩到结尾、通过启动与重开检查，且无已知致命问题。失败时暂停新增内容，修复或退回最后可玩版本。范围变化回 02，标杆变化回 04。
+**Review and revision** The batch meets its acceptance criteria and existing paths still work. Before wrapping up, ensure the game is playable from start to finish, launch and restart checks pass and no known critical issues remain. If a check fails, pause new content and repair or roll back to the last playable build. Return to 02 for scope changes and 04 for benchmark changes.
 
-### 2.7　收敛与打磨
+### 2.7 Scope freeze and polish
 
-**交付目标**　冻结清单与最终质量证据。开工前核对一页设计的保留项、可玩构建、当前批次、试玩记录和未结缺陷。
+**Deliverable** A frozen scope list and final quality evidence. Check the requirements in the one-page design, playable build, current batch, playtest records and open defects before starting.
 
-**第一轮只评范围。** 把已经承诺的保留项与可运行版本并排核对。删减建议应优先挑选不支撑核心循环、尚未开始且代价高的项目。写明能节省的工作、玩家可见影响、材质或数据依赖以及恢复条件。未经制作人确认不移除功能。
+**Review only scope in the first pass.** Compare commitments side by side with the running build. Propose cuts first for expensive work that has yet to start and contributes little to the core loop. Describe effort saved, visible effects on players, material or data dependencies and restoration conditions. Remove features only with producer confirmation.
 
-**第二轮只修质量。** 先处理崩溃、进度损坏、不能完成主要路径等阻断问题，再解决反馈错误、可读性、等待、性能和辅助操作。用目标设备验证首次进入、完整游玩、重开与退出。根据实际发行范围检查输入方式、屏幕比例、文本、语言与音量反馈。冻结后出现的新玩法进入下一版本。
+**Address only quality in the second pass.** Fix blockers such as crashes, corrupted progress and an impossible main path first. Then address incorrect feedback, readability, waiting, performance and accessibility. Verify first launch, a complete playthrough, restart and exit on target hardware. Check input methods, aspect ratios, text, languages and volume feedback for the intended release. Defer new gameplay ideas after the freeze to the next version.
 
-**评审与退回**　保留项可玩，无致命阻断。目标设备的启动、重开、主要路径及多人目标环境有证据，剩余风险和支持人已明确。不在打磨中悄悄加功能。涉及玩法变化回 02 或 04，实装问题回 05，复测受影响路径。
+**Review and revision** Required features are playable and critical blockers are resolved. Evidence covers launch, restart, the main path on target devices and the intended multiplayer environment. Identify remaining risks and support owners. Keep new features out of polish. Return to 02 or 04 for gameplay changes and 05 for implementation issues, then retest affected paths.
 
-### 2.8　发布与维护
+### 2.8 Release and support
 
-**交付目标**　绑定产物的候选与交付记录。开工前核对冻结范围、确切源版本、目标平台、测试证据、授权与未结问题。
+**Deliverable** Candidate and delivery records tied to an artifact. Check frozen scope, exact source revision, target platform, test evidence, permissions and open issues before starting.
 
-**候选生成**　从可定位的代码、资源、包锁与设置生成带唯一编号的包。保留平台、配置、构建号、产物位置和校验值。对同一包执行新装、升级、完整游玩、退出重启、数据兼容、目标机性能和恢复演练。修改构建内容后使用新候选号。
+**Build a candidate** Create a uniquely numbered package from traceable code, assets, package lock and settings. Record platform, configuration, build number, artifact location and checksum. Test fresh installation, upgrades, a full playthrough, exit and relaunch, data compatibility, target-device performance and recovery on that same package. Assign a new candidate number whenever the build contents change.
 
-| 交付状态 | 需要具备的事实 | 停止边界 |
+| Delivery status | Required facts | Where to stop |
 |---|---|---|
-| 候选可评审 | 提交、产物、验证与缺口一一对应 | 等待指定范围的验收 |
-| 内部项目完成 | 可从归档恢复源码、依赖、构建与说明，目标设备复验，未结项有归属 | 项目只要求内部交付时可在此收尾 |
-| 允许对外交付 | 制作人批准明确版本、渠道、范围和时点，平台条件已核实 | 上传、提审和公开发布按各自许可执行 |
-| 已交付 | 有实际回执、渠道可见性及交付后启动记录 | 记录支持入口、监测人和回退触发条件 |
-| 维护或归档 | 归档可恢复版本，遗留问题有处置方式 | 热修重新开 T，复测并换候选编号 |
+| Candidate ready for review | The commit, artifact, checks and gaps map to each other | Wait for acceptance of the specified scope |
+| Internal project complete | Source, dependencies, build and instructions can be recovered from the archive. Target hardware was retested and open items have owners | Stop here if the project requires only internal delivery |
+| External delivery authorized | The producer approved the specific version, channel, scope and timing. Platform requirements are verified | Obtain the respective permissions for upload, submission and public release |
+| Delivered | Actual receipt, channel visibility and a post-delivery launch record are available | Record the support contact, monitoring owner and rollback triggers |
+| Maintenance or archive | A recoverable version is archived and remaining issues have a plan | Open a new T for a hotfix, retest and assign a new candidate number |
 
-**发布后异常**　先保存故障版本、影响范围和复现条件。区分可回滚的客户端、不可逆数据变更与在线服务配置。核实可用的回退权限和兼容性后执行获准动作。修复完成后重跑受影响路径，追加实际交付回执。
+**Post-release incidents** Preserve the affected version, impact and reproduction conditions first. Distinguish reversible client releases, irreversible data changes and online service configuration. Check available rollback permissions and compatibility before carrying out approved actions. After a fix, rerun affected paths and append the actual delivery receipt.
 
-**评审与退回**　候选有可核验产物、兼容结果、剩余风险、回退步骤和责任人。实际交付另有凭据。阻断项回到 05 修复并重走打磨。变更产物须另建候选并复测。无发布授权时只做已授权的内部归档。
+**Review and revision** The candidate has a verifiable artifact, compatibility results, residual risks, rollback steps and an owner. Actual delivery requires separate evidence. Return blockers to 05 for repair and repeat polish. Create and retest a new candidate when an artifact changes. Without release authorization, limit work to approved internal archiving.
 
-### 2.9　多人游戏的分层验证
+### 2.9 Layers of multiplayer verification
 
-| 验证对象 | 方法 | 可以支持的结论 |
+| What to test | Method | What the evidence can establish |
 |---|---|---|
-| 规则 | 纸面推演、单人分控、脚本或机器人 | 是否存在死局、重复结算、单人包办等情况 |
-| 同步 | 实时联机使用多实例或独立设备，同机玩法检查输入归属，异步玩法模拟重复提交 | 特定版本、设备与网络条件下的状态一致性 |
-| 互动体验 | 由不同真人承担核心角色，交换角色后复测 | 角色之间能否相互影响，等待、合作或竞争是否符合预期 |
-| 目标规模 | 按目标人数、设备和环境组织完整对局 | 满员条件下的节奏、稳定性及资源消耗 |
+| Rules | Paper walkthroughs, one person controlling multiple roles, scripts or bots | Whether deadlocks, duplicate scoring or one person doing everything are possible |
+| Synchronization | Use multiple instances or separate devices for live networking, check input ownership for local multiplayer and simulate duplicate submissions for asynchronous play | State consistency for specific versions, devices and network conditions |
+| Social interaction | Assign core roles to different people, then swap roles and retest | Whether roles influence each other and waiting, cooperation or competition works as intended |
+| Target scale | Run a full match with the intended player count, devices and environment | Pacing, stability and resource use at full capacity |
 
-真人不足时，预制作阶段可继续已批准且可撤回的试作。简报应保留实际人数、缺失角色和未验证结论。从第 04 阶段扩大制作前，应取得当前版本的技术证据、最少有效真人组合的试玩记录和明确授权。第 06 阶段结束前还应完成目标规模验证。若新的构建会影响体验，必须补做相应验证。
+When too few people are available, approved reversible experiments can continue during pre-production. Keep the actual participant count, missing roles and unverified conclusions in the brief. Before expanding production from Stage 04, obtain technical evidence for the current version, a playtest record for the smallest valid group of people and explicit approval. Complete target-scale checks before Stage 06 ends. Repeat the relevant checks if a new build affects the experience.
 
-**短测示例。** 双人合作原型可安排 20 分钟。前 2 分钟说明目标，随后进行两轮各 6 分钟的试玩，第二轮交换角色。最后 6 分钟分别询问两位玩家在哪一刻因队友改变了决定。记录操作时间、角色、实际行为和不同解释，区分观察与推断。
+**A short test** Allow 20 minutes for a two-player cooperative prototype. Explain the goal for two minutes, then play two six-minute rounds, swapping roles in the second. Spend the final six minutes asking each person separately when a teammate made them change their decision. Record action times, roles, actual behavior and differing explanations. Separate observation from inference.
 
-**参考资料**　[Unity 一页设计方法](https://unity.com/blog/one-page-game-design-document)　·　[核心循环](https://unity.com/blog/find-your-core-game-loop)　·　[发布检查](https://unity.com/blog/when-is-your-video-game-ready-to-publish)　·　[Unity 合作原型](https://docs.unity.com/en-us/multiplayer/quickstarts/casual-co-op-quickstart)　·　[竞技原型](https://docs.unity.com/en-us/multiplayer/quickstarts/competitive-quickstart)　·　[Unity 试玩指南](https://unity.com/blog/how-to-playtest-your-first-video-game)
+**Further reading** [Unity's one-page design method](https://unity.com/blog/one-page-game-design-document) · [Core game loop](https://unity.com/blog/find-your-core-game-loop) · [Release checks](https://unity.com/blog/when-is-your-video-game-ready-to-publish) · [Unity cooperative prototype](https://docs.unity.com/en-us/multiplayer/quickstarts/casual-co-op-quickstart) · [Competitive prototype](https://docs.unity.com/en-us/multiplayer/quickstarts/competitive-quickstart) · [Unity playtesting guide](https://unity.com/blog/how-to-playtest-your-first-video-game)
 
-## 03　文档、交接与决策
+## 03 Documentation, handoffs and decisions
 
-制作人简报用于了解成果、决定和个人投入。项目索引用于找到正在进行的工作。规则、任务与授权各有一处正式来源，其他文档通过引用保持一致。
+Use the producer brief to see results, decisions and personal time commitments. Use the project index to find work in progress. Give each rule, task and authorization one authoritative source and reference it elsewhere to keep documents consistent.
 
-### 3.1　何时建立文档
+### 3.1 When to create documents
 
-| 用途 | 创建与更新 | 应避免 |
+| Document | When to create or update it | What to avoid |
 |---|---|---|
-| `AGENTS.md` | 启动时已有。长期执行规则或反复出现的错误发生变化时修改 | 项目进度、单次任务、空泛要求 |
-| `PROJECT.md` | 启动时已有。交付、接手、版本变化与评审时同步 | 详细规则、原始日志、每次回复全文 |
-| `brief/Brief.html` | 主 Agent 根据已核对的记录生成，制作人直接阅读 | 手改页面、推测工时、隐藏未测信息 |
-| `Docs/Design/GDD.md` | 核心场景能够说明后建。方向改变时更新一页 | 功能愿望清单、完整设定集、架构和技术日志 |
-| `Docs/Handoffs/T数字.md` | 一项可独立恢复的工作开始前建，贯穿复测与交接 | 每条消息建一单、整段复制旧需求 |
-| `Docs/Decisions/D数字.md` | 跨任务重大取舍、昂贵反转或需要追溯的专项授权时建 | 普通问答、已有规则的推论、无范围的批准 |
+| `AGENTS.md` | Supplied at startup. Revise when standing rules or recurring mistakes change | Project progress, one-off tasks and vague requirements |
+| `PROJECT.md` | Supplied at startup. Sync at delivery, takeover, version changes and reviews | Detailed rules, raw logs and full transcripts of every reply |
+| `brief/Brief.html` | The lead agent generates it from verified records for the producer to read directly | Manual page edits, guesses about hours and hidden test gaps |
+| `Docs/Design/GDD.md` | Create once you can describe the core situation. Update the one-page design when direction changes | Feature wish lists, exhaustive lore, architecture and technical logs |
+| `Docs/Handoffs/T<number>.md` | Create before starting independently resumable work. Use it through retesting and handoff | Opening a new task for each message or copying entire old requirements |
+| `Docs/Decisions/D<number>.md` | Create for significant trade-offs across tasks, costly reversals or specific approvals that need an audit trail | Routine questions, deductions from existing rules and unbounded approval |
 
-系统、架构、路线图、试玩、切片、打磨和候选按第 02 章选择。[第三册第 3 章](Reference.md)提供每个类型的路径、查阅对象、必要内容、排除项、更新时机和示例。各专业资料只在出现实际任务后生成。
+Choose system, architecture, roadmap, playtest, slice, polish and candidate records according to Chapter 2. [Volume 3, Chapter 3](Reference.md) covers each type's path, audience, required content, exclusions, update triggers and examples. Create specialist materials only when actual work calls for them.
 
-### 3.2　任务交接
+### 3.2 Task handoffs
 
-可独立暂停、恢复和验收的一项工作使用一个 T 编号。`Docs/Handoffs/T3.md` 表示任务 T3 的交接记录。补充问题、失败尝试、复测和负责人变更沿用原编号。
+Assign one T number to a piece of work that can be paused, resumed and accepted independently. `Docs/Handoffs/T3.md` is the handoff record for task T3. Keep the same number for follow-up questions, failed attempts, retests and changes of owner.
 
-1. **恢复现场。** 从 `PROJECT.md` 查看正在写入的记录、未完成任务、最近任务和待决定事项。核对分支、提交、暂存区、未暂存和未跟踪文件。无 Git 时使用带日期的路径快照。
-2. **限定范围。** 记录目标、负责人、可写路径、保留给开发者的文件、当前版本和完成条件。并行工作区提前分配不同编号。
-3. **保存进展。** 实验得出结论、方案失败、任务受阻、即将进行高风险操作或交接人员时，补充检查点。保留最后成功步骤和失败原因。
-4. **集成验证。** 主 Agent 核对实际差异，分别列出预期、实测、未测和证据路径。子 Agent 只提交本次变更与发现。
-5. **结束本轮。** 记录未提交内容、首个可执行的后续步骤和恢复路径。同步简报。完成的任务退出 `Active`，原文件继续保留。
+1. **Recover the current state.** Check `PROJECT.md` for records being edited, unfinished work, recent tasks and pending decisions. Check the branch, commit, staging area, unstaged changes and untracked files. Without Git, use a dated snapshot of paths.
+2. **Define scope.** Record the goal, owner, writable paths, files reserved for the developer, current version and completion criteria. Assign distinct numbers to parallel workspaces in advance.
+3. **Save progress.** Add a checkpoint when an experiment yields a result, an approach fails, work stalls, a high-risk operation is imminent or ownership changes. Preserve the last successful step and the reason for failure.
+4. **Integrate and verify.** The lead agent inspects the actual diff and lists expectations, observations, untested areas and evidence paths separately. Subagents submit only their changes and findings for this task.
+5. **Close the round.** Record uncommitted work, the first actionable next step and how to recover. Sync the brief. Remove completed tasks from `Active` and keep their original files.
 
-### 3.3　决策记录的适用范围
+### 3.3 When to record a decision
 
-正式决定使用 D 编号，适用于影响多项后续工作的重大取舍、撤回成本高的变更，以及需要追溯范围的授权。先检查现行规则和后续修订，再按下表处理。
+Use a D number for formal decisions involving major trade-offs across later tasks, expensive reversals or authorizations whose scope must remain traceable. Check current rules and subsequent revisions before using this table.
 
-| 事项 | 保存位置 | 处理方式 |
+| Issue | Where to save it | How to handle it |
 |---|---|---|
-| 已有规则能推导的边界行为 | 验收用例或自动化测试 | 补充反例，注明依据 |
-| 局部玩法澄清 | GDD 或系统章节 | 更新现行结论，保留必要的简短理由 |
-| 临时参数、尚待观察的体验 | 试玩计划 | 标明试值、观察指标和复查条件 |
-| 可逆的实现选择 | T 记录或提交说明 | 说明影响范围与撤回方法 |
-| 核心取舍或专项授权 | `Docs/Decisions/D01.md` 等正式记录 | 记录备选、理由、证据、影响、决定人和复议条件 |
+| Boundary behavior implied by existing rules | Acceptance case or automated test | Add a counterexample and cite the basis |
+| Local gameplay clarification | GDD or system section | Update the current rule and keep a short explanation if needed |
+| Temporary parameter or experience awaiting observation | Playtest plan | State the trial value, observation metric and review conditions |
+| Reversible implementation choice | T record or commit message | Explain the impact and how to undo it |
+| Core trade-off or specific authorization | Formal record such as `Docs/Decisions/D01.md` | Record alternatives, rationale, evidence, impact, decision maker and conditions for reconsideration |
 
-**归并原则。** 理由相同且需要一同撤回的细节可以合并。能够分别接受或拒绝的方案应分别保留依据。例行签收写入阶段历史。只有当前确实需要制作人裁定的正式提案才标记为 `proposed`。
+**Grouping decisions** Combine details that share a rationale and must be reversed together. Keep separate evidence for options that can be accepted or rejected independently. Record routine acceptance in stage history. Reserve `proposed` for formal proposals that actually need a producer decision now.
 
-**示例。** 若规则已规定每局每件物品只计分一次，断线重发属于测试场景。若同一物品可以重新生成，是否获得新的计分资格需要先检查物品身份规则。规则未覆盖且两种处理会影响胜负时，由制作人明确原则。
+**Example** If each item can score only once per round, resending after a disconnect is a test case. If the item can respawn, first check the identity rules to see whether it can score again. Ask the producer to set a principle if the rules leave this open and the choice could change the winner.
 
-### 3.4　决定的生效与修订
+### 3.4 Applying and revising decisions
 
-| 状态 | 含义 | 主 Agent 的操作 |
+| Status | Meaning | Lead agent action |
 |---|---|---|
-| `proposed` | 当前待裁定 | 列出建议、备选、延后影响和最晚决定节点，进入简报待办 |
-| `accepted` | 已明确接受 | 更新同一编号，记录决定人、版本、日期和依据，同步关联规则和测试 |
-| `rejected` | 已明确否决 | 保留原提案、否决依据及对后续工作的影响 |
-| `superseded` | 已被完整替代 | 新决定用 `Supersedes` 引用原编号，新决定生效后再更新旧状态 |
+| `proposed` | Awaiting a decision | Add the recommendation, alternatives, cost of delay and latest decision point to the brief's action list |
+| `accepted` | Explicitly approved | Update the same ID with the decision maker, version, date and rationale. Sync related rules and tests |
+| `rejected` | Explicitly declined | Preserve the original proposal, grounds for rejection and impact on later work |
+| `superseded` | Fully replaced | Reference the original ID in the new decision's `Supersedes` field. Update the old status once the new decision takes effect |
 
-提问、沉默和测试通过均不构成批准。仅修改部分内容时，双方记录在 `Timeline` 中互相引用，写明仍然有效的部分。扩大制作和撤销授权分别使用 `scale` 与 `revoke`，记录适用构建及制作人明确确认的范围。对外操作用 `release` 记录具体渠道、对象与动作。
+Questions, silence and passing tests never establish approval. For a partial amendment, cross-reference both records in `Timeline` and state what remains valid. Use `scale` to expand production and `revoke` to withdraw authorization. Record the applicable build and the scope explicitly confirmed by the producer. Use `release` to specify the channel, recipient and action for external operations.
 
-**旧资料兼容。** 原始答复、需求、验收案例和项目决定保留原有编号。旧总表通过 `Sources` 和交接正文中的路径、章节及原编号引用。`Decisions` 和 `Supersedes` 仅填写有独立记录文件的 D 编号，无对应文件时填写 `-`。无需将旧问卷逐条转换为决定文件。
+**Legacy records** Keep the original IDs of responses, requirements, acceptance cases and project decisions. Reference legacy master tables by path, section and original ID in `Sources` and the handoff body. Use only D IDs with their own record files in `Decisions` and `Supersedes`. Enter `-` when no file applies. Old questionnaires can stay in their original form.
 
 
 
-### 3.5　设计发生变化时
+### 3.5 When the design changes
 
-1. **定位现行结论。** 记录旧行为和新行为各一个例子。先确认变更触及玩家体验、难以撤销的投入或外部承诺中的哪一项。
-2. **查找受影响对象。** 从规则向下追踪状态所有者、数据、界面、资源、用例、构建及已授范围。用一张 T 记下受影响、无需改变及需要复核的部分。
-3. **更新唯一来源。** 先改规则，再改实现与测试。已经完成的实验保留原始条件和结果。无效证据注明原因，保留失败样本。
-4. **重新建立依据。** 换构建号，复测受影响路径。必要时在阶段历史追加 `reopen`，撤回失效的扩量决定，更新简报并说明对已有成果的影响。
+1. **Locate the current rule.** Give one example each of the old and new behavior. Identify whether the change affects player experience, hard-to-reverse investments or external commitments.
+2. **Trace the impact.** Follow the rule through state owners, data, interfaces, assets, test cases, builds and approved scope. Use one T to distinguish affected areas, unchanged areas and items needing review.
+3. **Update the authoritative source.** Change the rule first, then the implementation and tests. Preserve the original conditions and results of completed experiments. Explain why any evidence is invalid and keep failure samples.
+4. **Rebuild the evidence.** Assign a new build number and retest affected paths. When needed, append `reopen` to stage history, withdraw invalid approvals to scale, update the brief and explain the impact on existing work.
 
-**示例**　允许电池在同一局中重新生成后，“按物品编号去重”可能与规则冲突。先确认新实例是否有得分资格。若属于新物品，更新身份定义、同步消息和重发测试。若仍是同一件，保留原规则并增加重生反例。仅在身份原则影响多个系统或代价较高时增加一条正式决定。
+**Example** Allowing a battery to respawn in the same round might conflict with deduplication by item ID. First decide whether the new instance can score. If it counts as a new item, update the identity definition, synchronization messages and resend tests. If it remains the same item, keep the rule and add a respawn counterexample. Create a formal decision only if the identity principle affects multiple systems or carries a significant cost.
 
-### 3.6　交接合格标准
+### 3.6 Handoff quality
 
-新会话在不读全部历史的条件下，应能回答五个问题。当前版本可以完成什么，哪些路径由谁保留，最后一次失败排除了什么，哪些结果尚无依据，下一步怎样复现并在何处停止。任何一项无法回答，优先补原记录。
+A new session should be able to answer five questions without reading the entire history. What can the current version do? Who has reserved which paths? What did the last failure rule out? Which results still lack evidence? How can the next step be reproduced, and where should it stop? Fill gaps in the original records first.
 
-**读取顺序**　有效指令 → 项目索引 → 当前 T 或本次资料 → 相关规则和生效 D → 最近一份证据的定位。仅在结论冲突时追溯更早原件。原始模型、长日志、历史截图和已关闭任务保留位置，按问题打开。
+**Reading order** Applicable instructions → project index → current T or relevant material → related rules and active D records → location of the latest evidence. Trace older originals only if conclusions conflict. Keep pointers to raw models, long logs, historical screenshots and closed tasks, opening them as needed.
 
-## 04　制作人简报与评审
+## 04 Producer brief and reviews
 
-`brief/Brief.html` 是最近一次成功生成的项目快照。主 Agent 维护摘要和证据，制作人据此安排试玩、评审和决策时间。日历与人员排期单独管理。
+`brief/Brief.html` is the most recent successfully generated project snapshot. The lead agent maintains the summary and evidence. The producer uses them to plan playtests, reviews and decisions. Manage calendars and staffing separately.
 
-### 4.1　简报阅读顺序
+### 4.1 How to read the brief
 
-| 顺序 | 核对内容 | 评审动作 |
+| Order | Check | Review action |
 |---|---|---|
-| 1 | 更新日期、设计修订或构建号 | 确认报告与实际评审对象一致 |
-| 2 | 本轮变化、启动入口和复现步骤 | 先体验主要变化，再查技术细节 |
-| 3 | 待决定、受阻和待验收事项 | 查看备选、影响、建议和最晚决定时间 |
-| 4 | 各区域的证据与缺口 | 区分实际完成、环境限制和未测部分 |
-| 5 | 制作人投入与下一步 | 分开估算当下工作、需要其他人员到场的工作以及外部等待 |
+| 1 | Update date, design revision or build number | Confirm the report matches the item under review |
+| 2 | Changes this round, launch point and reproduction steps | Try the main change first, then inspect technical details |
+| 3 | Pending decisions, blockers and items awaiting acceptance | Review alternatives, impact, recommendation and decision deadline |
+| 4 | Evidence and gaps by area | Distinguish completed work, environmental limits and untested areas |
+| 5 | Producer time and next steps | Estimate immediate work, work requiring others to attend and external waits separately |
 
-例如，方案裁定需要 5 分钟，双人试玩及复盘需要 15 至 25 分钟，制作人预计投入合计 20 至 30 分钟。招募等待和 Agent 执行时间另列。
+For example, allow five minutes for a decision and 15–25 minutes for a two-player test and debrief. The producer's total commitment is 20–30 minutes. List recruitment delays and agent execution time separately.
 
-### 4.2　签收与范围控制
+### 4.2 Acceptance and scope control
 
-简报中的阶段标记以明确签收记录为准。点击阶段可查看应交付的成果，展开区域可查证据和缺口。复制回复只生成草稿。制作人提交结论后，主 Agent 更新记录并重新生成简报。
+Stage indicators in the brief reflect explicit sign-off records. Click a stage to see expected deliverables and expand an area to inspect evidence and gaps. Copying a reply creates a draft only. Once the producer submits a decision, the lead agent updates the records and regenerates the brief.
 
-**部分签收示例**
+**Example of partial acceptance**
 
 ```text
-评审对象　V0.5，任务 T3
-签收范围　本地双端计分一致，重开后旧请求失效
-未测项目　跨机连接、真人协作体验
-后续授权　仅验证第二台设备的启动与退出，提交结果后复核
+Review target    V0.5, task T3
+Accepted         Both local clients agree on scores. Restarting invalidates old requests.
+Untested         Cross-machine connections and cooperation between human players
+Authorized next  Verify launch and exit on a second device only. Review after reporting results.
 ```
 
-若技术验证通过但关键体验尚待判断，对应区域保持“待验收”。全部验收条件满足后再标记阶段通过。退回前一阶段时保留旧证据，将失效的结论标为需复核。
+If technical checks pass but the core experience still needs judgment, keep the area marked “Awaiting acceptance.” Mark the stage as passed only when all acceptance criteria are met. When returning to a previous stage, keep old evidence and flag invalidated conclusions for review.
 
-### 4.3　异常报告与复盘
+### 4.3 Reporting exceptions and running retrospectives
 
-涉及核心玩法、隐私、存档、费用、交付范围或公开发布的重大风险，应在发现时直接报告。说明影响范围、已采取的措施、待确定事项和可继续进行的独立工作。
+Report major risks to core gameplay, privacy, saves, costs, delivery scope or public release as soon as you discover them. Describe the impact, steps already taken, pending questions and independent work that can continue.
 
-迭代结束时，主 Agent 汇总实际成果、依据、未测范围、待决定事项和下一步。同类失误反复出现时，优先补充一条可执行的检查或可重复的验收用例。
+At the end of an iteration, the lead agent summarizes actual results, supporting evidence, untested areas, pending decisions and next steps. If the same mistake recurs, prioritize adding one actionable check or repeatable acceptance case.
 
-### 4.4　固定汇报口径
+### 4.4 Consistent status reporting
 
-| 看到的状态 | 对制作人的含义 |
+| Status | What it means for the producer |
 |---|---|
-| 未通过 | 已确认必要条件失败。先看复现、影响和恢复方案 |
-| 未评估 | 关键证据缺失、过期，或负责人尚未复核。可以决定是否允许有限试作 |
-| 有保留 | 已知风险或阻塞需处理，保留影响与复查条件 |
-| 可送审 | 负责人提交了当前依据，可以开始验收 |
-| 已记录签收 | 有对应范围的确认。仍需查看未测项与下一步界限 |
+| Failed | A required condition has failed. Start with reproduction, impact and recovery |
+| Unevaluated | Key evidence is missing, stale or awaiting owner review. Decide whether to allow a limited experiment |
+| Reservations | A known risk or blocker needs attention. Preserve the impact and review conditions |
+| Ready for review | The owner submitted current evidence and acceptance review can begin |
+| Acceptance recorded | Confirmation exists for a specific scope. Check untested items and the limits of the next step |
 
-简报区分本次增量、历史签收、当前证据与待决定事项。失败优先于未评估，未评估优先于保留意见。历史签收不会自动批准新版本。制作人需要估算个人安排时，以具体任务的时间区间为准，避免将阶段号转换为项目完成比例。
+The brief separates the latest increment, past acceptance, current evidence and pending decisions. Failure takes priority over unevaluated status, which takes priority over reservations. Earlier sign-off never automatically approves a new version. Plan the producer's time using task-specific ranges and avoid converting stage numbers into a percentage complete.
 
-**参考资料**　[OpenAI 开发工作流教程](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
+**Further reading** [OpenAI development workflow tutorial](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
 
-## 05　代码质量与验证
+## 05 Code quality and verification
 
-验证范围取决于改动可能造成的后果。验收前先明确预期行为和失败条件，再确定测试层次。报告将通过、失败、跳过、未发现用例和缺少报告分别列出。
+Let the potential consequences of a change determine the scope of verification. Define expected behavior and failure conditions before choosing test levels for acceptance. Report passes, failures, skips, zero tests discovered and missing reports separately.
 
-### 5.1　风险分级
+### 5.1 Classify risk
 
-| 改动类型 | 基础检查 | 追加检查 |
+| Change | Basic checks | Additional checks |
 |---|---|---|
-| 文案、布局、局部参数 | 检查差异与游戏内效果 | 相关分辨率、语言和输入方式 |
-| 玩法规则 | 正常、边界、反例和重复输入 | 涉及时钟、事件或生命周期时增加 Play Mode 测试 |
-| 场景、Prefab、交互 | 编译、控制台、组件引用、退出再进入 | 切换角色或重开后验证监听与状态清理 |
-| 联网、存档、共享状态 | 独立审查、异常路径、兼容与恢复方案 | 多端读数、真实网络、存档副本上的升级和恢复 |
-| 候选版本 | 从已知提交构建，在目标设备上完整运行 | 干净环境安装、关键性能、回退和遗留风险 |
+| Text, layout or local parameter | Review the diff and in-game result | Relevant resolutions, languages and input methods |
+| Gameplay rule | Normal cases, boundaries, counterexamples and repeated input | Add Play Mode tests for clocks, events or lifecycle changes |
+| Scene, prefab or interaction | Compilation, console, component references, exit and re-entry | Check listener and state cleanup after switching roles or restarting |
+| Networking, saves or shared state | Independent review, exceptional paths, compatibility and recovery plan | Compare readings across clients, test real networks, upgrade and restore copies of saves |
+| Release candidate | Build from a known commit and run a full playthrough on target hardware | Clean installation, critical performance metrics, rollback and residual risks |
 
-### 5.2　状态归属与重复计分
+### 5.2 State ownership and double scoring
 
-以下采用虚构合作游戏《电池快递员》的任务 T3。两名玩家将同一块电池送达终点。系统须保证该电池在本局只计一次分。
+Consider task T3 in the fictional cooperative game *Battery Couriers*. Two players deliver the same battery to the destination. The system must award points for that battery only once in the round.
 
 ```text
-交互层提交请求（局号、物品编号、操作者）
-  → 裁决方校验当前局、操作者权限和物品状态
-  → 首次有效交付更新计分状态
-  → 各端读取结算结果，刷新界面和音效
+The interaction layer submits a request (round ID, item ID, actor)
+  → The authority checks the current round, actor permissions and item state
+  → The first valid delivery updates the score
+  → Each client reads the result and updates the UI and sound effects
 ```
 
-排查时先比较裁决端的累计分数、客户端状态和显示事件。如果累计分数正确而音效重复，应检查订阅与事件分发。若累计分数已经增加两次，调整界面动画无法修复计分。
+Start debugging by comparing the authoritative total, client state and display events. If the total is correct but the sound plays twice, inspect subscriptions and event dispatch. If the total already increased twice, changing the UI animation cannot fix scoring.
 
-### 5.3　验收用例
+### 5.3 Acceptance cases
 
-| 层次 | 输入与条件 | 预期结果 |
+| Level | Inputs and conditions | Expected outcome |
 |---|---|---|
-| Edit Mode | 第 7 局依次交付 A、A、B | 累计分数依次为 1、1、2 |
-| Edit Mode | 第 8 局先收到第 7 局的 A，再收到本局 A | 累计分数依次为 0、1 |
-| Edit Mode | 无权限玩家先交付 A，随后合法玩家交付 A | 前者被拒，后者正常得分 |
-| Play Mode | 重复进出触发区、重载场景、重新交付 | 每次有效交付只触发一次，旧监听不再生效 |
-| 多进程 | 两端同时交付 A，交换请求顺序并模拟延迟 | 裁决端和两端最终分数均为 1 |
+| Edit Mode | Deliver A, A, B in sequence in round 7 | Running totals of 1, 1, 2 |
+| Edit Mode | In round 8, receive A from round 7 before A from the current round | Running totals of 0, 1 |
+| Edit Mode | An unauthorized player delivers A, then an authorized player delivers A | Reject the first attempt and award points for the second |
+| Play Mode | Enter and leave the trigger repeatedly, reload the scene and deliver again | Each valid delivery fires once. Old listeners stay inactive |
+| Multiple processes | Both clients deliver A simultaneously. Reverse request order and simulate latency | The authority and both clients all finish with a score of 1 |
 
-使用 Unity Test Runner 或项目既有命令保存用例名称、版本、执行环境与结果。无法自动执行的场景应提供手动复现方法。测试脚本未编译和行为断言失败应分开报告。
+Use Unity Test Runner or existing project commands to save case names, version, execution environment and results. Provide manual reproduction steps where automation is unavailable. Report test script compilation errors separately from failed behavior assertions.
 
-### 5.4　性能与持续集成
+### 5.4 Performance and continuous integration
 
-根据目标设备、代表场景和负载设定性能预算。60 FPS 的整帧时间约为 16.7 毫秒，30 FPS 约为 33.3 毫秒。固定设备、构建、操作路线与采样时长，比较典型帧和慢帧耗时、内存峰值、加载时间及网络指标。
+Set performance budgets for the target device, representative scene and load. A full frame takes about 16.7 ms at 60 FPS and 33.3 ms at 30 FPS. Hold the device, build, play route and sampling duration constant. Compare typical and slow frame times, peak memory, load times and network metrics.
 
-原型阶段保留可复现的关键用例。流程稳定后，将编译和快速回归纳入常规提交检查。场景、网络或存档变更追加专项测试。配置持续集成（CI）前核实运行环境、许可证、凭据管理与成本。
+Keep reproducible critical cases during prototyping. Once the workflow stabilizes, include compilation and quick regression tests in routine commit checks. Add dedicated tests for changes to scenes, networking or saves. Verify the environment, licenses, credential management and costs before configuring continuous integration (CI).
 
-### 5.5　实现与独立审查
+### 5.5 Implementation and independent review
 
-| 维度 | 合并前应能回答的问题 |
+| Area | Questions to answer before merging |
 |---|---|
-| 职责 | 哪个组件拥有状态，哪些代码只能读或发出意图，谁负责重置 |
-| 可测试性 | 纯规则能否脱离场景验证，随机源、时钟与输入能否复现失败 |
-| 生命周期 | 事件订阅是否成对，销毁或重开能否结束旧协程、计时器与异步回调 |
-| 数据与资源 | 默认值、单位、范围是否可追踪，序列化字段变更是否破坏既有场景或存档 |
-| 依赖 | 新增包或公共接口是否确有必要，版本、使用范围、替代方案与恢复成本是否清楚 |
-| 正确性 | 正常、拒绝、重试、穿越轮次、多个参与者同时操作时是否有明确期望 |
-| 审查 | 审查对象是否为实际合并差异，发现项能否通过路径、输入和结果复现 |
+| Responsibilities | Which component owns the state? Which code can only read it or express intent? Who resets it? |
+| Testability | Can pure rules be verified outside the scene? Can random sources, clocks and inputs reproduce a failure? |
+| Lifecycle | Are subscriptions paired with unsubscriptions? Can destruction or restart end old coroutines, timers and asynchronous callbacks? |
+| Data and assets | Can you trace defaults, units and ranges? Will serialized field changes break existing scenes or saves? |
+| Dependencies | Is a new package or public interface necessary? Are its version, scope, alternatives and recovery costs clear? |
+| Correctness | Are expectations explicit for normal use, rejection, retries, requests crossing rounds and simultaneous actions by several participants? |
+| Review | Did the reviewer inspect the actual merge diff? Can others reproduce findings from the paths, inputs and outcomes? |
 
-**验证顺序**　先查编译与控制台，再跑规则、场景及集成验证。等待编辑器重载完成后核对实际工程及场景。对可见变化，保留真实机位截图或短录制的位置。对输入和动态反馈，记录操作及结果。最终候选需要验证目标平台构建。单张截图无法证明交互或声音反馈。
+**Verification order** Start with compilation and the console, then run rule, scene and integration checks. Wait for the editor to finish reloading before checking the actual project and scene. For visible changes, record where to find a screenshot or short recording from the player's camera. For input and dynamic feedback, record the actions and results. Verify the final candidate as a target-platform build. A screenshot alone cannot establish interaction or audio feedback.
 
-**最小报告示例**
+**Minimal report example**
 
 ```text
-对象　T3 / V0.5 / 同机双进程
-输入　局 7 连续交付 A、A、B，重开后重投旧请求
-预期　累计 1、1、2，重开后忽略旧请求
-实测　两端与预期一致
-证据　T3 的 Checks 与报告定位
-缺口　第二台设备、不同网络和真人换位
+Target      T3 / V0.5 / two processes on one machine
+Input       Deliver A, A, B in round 7, then resend an old request after restart
+Expected    Totals of 1, 1, 2. Ignore the old request after restart
+Observed    Both clients matched expectations
+Evidence    T3 Checks and the report location
+Gaps        Second device, different networks and human players swapping roles
 ```
 
-**参考资料**　[在 Player 中测试](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/running-tests/workflow-run-playmode-test-standalone)　·　[Build Profiles](https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profiles-reference)　·　[目标设备性能采样](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler/profiling-applications/profiling-target-device)　·　[Unity 测试模式说明](https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/edit-mode-vs-play-mode-tests.html)　·　[命令参考](https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands)
+**Further reading** [Testing in a Player](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/running-tests/workflow-run-playmode-test-standalone) · [Build Profiles](https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profiles-reference) · [Profiling a target device](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler/profiling-applications/profiling-target-device) · [Unity test modes](https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/edit-mode-vs-play-mode-tests.html) · [Command reference](https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands)
 
-### 5.6　把工程布局纳入第一次实现
+### 5.6 Plan the project layout during the first implementation
 
-目录服务于三个问题。新文件放在哪里，哪些改动需要联合验证，以及出现冲突时谁负责整合。模板预设第一方、第三方、测试与编辑器代码的边界，主 Agent 在技术准备阶段根据真实工程落实。多人、单人、2D 和 3D 都能使用这一做法。
+A directory structure should answer three questions. Where do new files go? Which changes need testing together? Who integrates conflicting changes? The template separates first-party, third-party, test and editor code. The lead agent applies those boundaries to the actual project during technical setup. This works for multiplayer and single-player games in 2D or 3D.
 
-| 时间 | 主 Agent 的交付 | 制作人需要决定的事项 |
+| When | Lead agent deliverable | Producer decisions |
 |---|---|---|
-| 01–02 设计 | 保持设计资料独立于 Assets。标明是否有既有工程和必须保留的约束。 | 核心玩法、目标设备与投入范围。没有实现许可时不建空工程。 |
-| 03 技术准备 | 确认 Unity 根、版本、管线、入口、可写路径和测试命令。运行布局检查并将结果写入 Baseline。轻量流程在首次实施时完成同样的确认。 | 需要付费、迁移、引入长期依赖或更换平台时作决定。 |
-| 04–05 预制作与生产 | 为每项任务标明模块归属、可写路径和集成者。先证明复用，再将有第二个实际调用方的内容移入 Shared。 | 验收可见结果，判断是否扩大规模。 |
-| 06–07 打磨与交付 | 用干净检出复核包、资源、引用和测试数量，在目标平台验证实际构建。清理样件前核对引用与恢复点。 | 确认已知缺陷、授权范围、上线与回退条件。 |
+| 01–02 Design | Keep design materials outside Assets. Identify any existing project and constraints to preserve. | Decide core gameplay, target devices and investment scope. Wait for implementation approval before creating an empty project. |
+| 03 Technical setup | Confirm the Unity root, version, pipeline, entry point, writable paths and test commands. Run the layout check and record results in Baseline. On the minimal track, confirm the same details during first implementation. | Decide on costs, migration, long-term dependencies or platform changes. |
+| 04–05 Pre-production and production | Identify the module owner, writable paths and integrator for each task. Move content to Shared once a second real caller demonstrates reuse. | Review visible outcomes and decide whether to expand. |
+| 06–07 Polish and delivery | Check packages, assets, references and test counts in a clean checkout. Verify the actual build on the target platform. Check references and recovery points before removing samples. | Confirm known defects, authorized scope, launch and rollback conditions. |
 
-**工作示例**　背包规则、背包专用面板和默认容量配置共同归属于 `Runtime/Features/Inventory/`。测试放 `Tests/EditMode/Inventory/`。图标首次被商店和背包共同使用时可提取到 `UI/Icons/`。只影响该模块的文件选择写进任务即可。引入共用存档格式、变更包边界或批量迁移 GUID 时才评估是否需要 D。
+**Example** Keep inventory rules, the inventory panel and default capacity settings together in `Runtime/Features/Inventory/`. Put tests in `Tests/EditMode/Inventory/`. Move an icon to `UI/Icons/` when both the store and inventory use it. The task record is enough for file choices local to a module. Consider a D record when introducing a shared save format, changing package boundaries or migrating GUIDs in bulk.
 
-**分工示例**　玩法工程师只写背包规则，测试工程师只写对应测试。主 Agent 集成共享场景、共享预制体与依赖。美术可交付原稿与预览，游戏端仅接入经批准的运行文件。保留原稿的独立备份。Unity 导入和玩家机位验证完成后，才能填写接入回执。
+**Division of work** The gameplay engineer writes only the inventory rules and the test engineer writes only the corresponding tests. The lead agent integrates shared scenes, prefabs and dependencies. Artists can deliver source files and previews, while the game imports only approved runtime files. Back up the originals separately. Complete the integration receipt only after Unity import and verification from the player's camera.
 
-**维护策略**　一个功能文件夹无需对应一个程序集。在存在实际编译隔离、平台依赖或测试需求时划分程序集并复核引用。不要为了对齐新模板搬迁已有工程。Unity 特殊目录与供应商的固定路径优先。参见 [Unity 项目组织建议](https://unity.com/how-to/organizing-your-project) 及 [资源元数据](https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata)。
+**Maintenance** Several feature folders can share one assembly. Split assemblies for actual compilation isolation, platform dependencies or testing needs and check references afterward. Avoid moving an existing project just to match a new template. Unity special folders and fixed vendor paths take priority. See [Unity project organization](https://unity.com/how-to/organizing-your-project) and [asset metadata](https://docs.unity.com/en-us/engine/6000.0/manual/assets-and-media/import-assets/asset-metadata).
 
-## 06　Git 版本管理
+## 06 Version control with Git
 
-以下示例使用 `main` 作为主分支，并假设 Unity 工程位于仓库内的 `Game/` 目录。命令按步骤执行，先核对实际分支、文件路径与操作权限。已采用合并请求的仓库遵循既有审核流程。
+These examples use `main` as the primary branch and assume the Unity project is under `Game/` in the repository. Work through the commands in order after confirming the actual branch, paths and permissions. Follow the existing review process in repositories that use pull requests.
 
-### 6.1　工作区与项目基线
+### 6.1 Working tree and project baseline
 
-| 检查范围 | 命令 | 说明 |
+| Check | Command | Purpose |
 |---|---|---|
-| 仓库根目录 | `git rev-parse --show-toplevel` | 检查外层仓库，避免误建嵌套仓库 |
-| 当前工作区 | `git status --short --branch` | 查看分支、已修改、已暂存和未跟踪文件 |
-| 未暂存差异 | `git diff` | 显示已跟踪文件的未暂存变化 |
-| 暂存区 | `git diff --cached` | 核对下一次普通提交包含的全部变更 |
-| 提交历史 | `git log -5 --oneline --decorate` | 定位基线、分支和已有标签 |
+| Repository root | `git rev-parse --show-toplevel` | Detect an enclosing repository and avoid accidental nesting |
+| Current working tree | `git status --short --branch` | Inspect the branch and modified, staged and untracked files |
+| Unstaged diff | `git diff` | Show unstaged changes in tracked files |
+| Staging area | `git diff --cached` | Check everything included in the next ordinary commit |
+| Commit history | `git log -5 --oneline --decorate` | Locate the baseline, branches and existing tags |
 
-仅在确认需要新建独立仓库时执行 `git init -b main`。已有仓库先保留未提交内容。若暂存区包含其他人的工作，应协调处理或使用独立工作区。
+Run `git init -b main` only after confirming that a new independent repository is needed. Preserve uncommitted work in existing repositories first. If someone else's work is staged, coordinate with them or use a separate working tree.
 
-**应纳入版本控制的内容**包括 Unity 根目录内的 `Assets/` 及其资源与目录的 `.meta`、`ProjectSettings/`、`Packages/manifest.json`、生成的 `packages-lock.json` 和项目使用的嵌入包。项目协作规则、脚本和文档经审核后按路径提交。
+**Track in version control** Include `Assets/` under the Unity root and the `.meta` files for its assets and folders, `ProjectSettings/`, `Packages/manifest.json`, the generated `packages-lock.json` and any embedded packages the project uses. Review collaboration rules, scripts and documents, then commit them by path.
 
-**应排除的内容**包括 `Library/`、`Temp/`、`Logs/`、`Obj/`、个人编辑器设置和构建输出。私钥、令牌、未经授权的素材及含个人信息的试玩记录不得提交。新增忽略规则不会自动移除已经跟踪的文件。
+**Exclude from version control** Ignore `Library/`, `Temp/`, `Logs/`, `Obj/`, personal editor settings and build output. Never commit private keys, tokens, unauthorized assets or playtest records containing personal information. Adding an ignore rule leaves already tracked files under version control.
 
-模板已提供根目录忽略和文本规则。旧工程按实际目录核对差异。Unity 资源移动时保留原有 GUID，优先通过 Project 面板操作。检查可见元数据和文本序列化设置。旧工程批量重序列化应单独审查。
+The template supplies root-level ignore and text rules. Check differences against the actual directories of older projects. Preserve existing GUIDs when moving Unity assets, preferably through the Project window. Check visible metadata and text serialization settings. Review bulk reserialization of an older project separately.
 
-### 6.2　提交与合并
+### 6.2 Commit and merge
 
-**建立初始版本。** 以下示例适用于文件已经存在、内容已经审阅的新工程。
+**Create the initial version.** This example assumes a new project with existing files whose contents have been reviewed.
 
 ```bash
 git status --short --branch
@@ -445,7 +447,7 @@ git diff --cached
 git commit -m "chore: record project baseline"
 ```
 
-**建立任务分支。** 工作区与暂存区应符合预期。切换分支前保存编辑器中的工作。
+**Create a task branch.** Check that the working tree and staging area are as expected. Save your work in the editor before switching branches.
 
 ```bash
 git status --short --branch
@@ -454,7 +456,7 @@ git switch main
 git switch -c fix/t3-single-score
 ```
 
-**提交实现。** 先复现任务 T3 的计分缺陷，再完成修改并执行第 5.3 节的用例。示例中 `Delivery.cs` 已存在，测试脚本及其元数据为新增文件。
+**Commit the implementation.** Reproduce the T3 scoring defect, make the change and run the cases in Section 5.3. Here, `Delivery.cs` already exists. The test script and its metadata are new.
 
 ```bash
 git status --short
@@ -466,9 +468,9 @@ git diff --cached
 git commit -m "fix: count a delivery once per round (T3)"
 ```
 
-`git diff --cached --check` 可帮助发现空白错误和冲突标记。还应单独检查是否意外修改了主场景、包锁文件或项目设置。普通文本的局部修改可用 `git add -p` 审阅。Unity 序列化资源应保持引用完整。
+`git diff --cached --check` helps detect whitespace errors and conflict markers. Check separately for accidental changes to the main scene, package lock or project settings. Review individual changes in plain text with `git add -p`. Keep references intact in serialized Unity assets.
 
-**合并与复测。** 在允许本地快进合并的仓库中执行以下步骤。快进失败时，保留双方提交，按仓库约定解决分歧后重新验证。
+**Merge and retest.** Use these steps in a repository that permits local fast-forward merges. If a fast-forward fails, preserve both sets of commits, resolve the divergence according to repository conventions and verify again.
 
 ```bash
 git log --oneline main..HEAD
@@ -478,255 +480,255 @@ git merge --ff-only fix/t3-single-score
 git status --short --branch
 ```
 
-**标记可复现版本。** 在 Unity 中复核入口场景、引用和目标用例，确认最终提交后再创建标签。已有同名标签时使用新名称。
+**Tag a reproducible version.** Recheck the entry scene, references and target cases in Unity. Confirm the final commit before tagging. Choose a new name if a tag already exists.
 
 ```bash
 git tag -a playtest-05 -m "T3 double delivery verified"
 git log -1 --oneline --decorate
 ```
 
-标签标识源码快照。构建产物还需记录平台、配置、构建号及存放位置。同步远端前核对访问范围、素材分发权和推送授权。使用合并请求时，摘要应包含修改目的、关键差异、实测范围和回退方法。
+A tag identifies a source snapshot. For a build artifact, also record the platform, configuration, build number and storage location. Check access scope, asset distribution rights and push authorization before syncing a remote. Include the purpose, key changes, actual tests and rollback steps in a pull request summary.
 
-### 6.3　并行工作与恢复
+### 6.3 Parallel work and recovery
 
-只读审查应固定到一个提交或稳定差异。独立实现可用 `git worktree add -b art/b01 ../Relay-art main` 建立工作区。新目录从指定提交检出，不包含当前未提交修改。Unity 会为该目录生成独立缓存，需预留磁盘空间与导入时间。
+Pin read-only reviews to a commit or stable diff. For independent implementation, create a working tree with `git worktree add -b art/b01 ../Relay-art main`. The new directory checks out the specified commit and excludes current uncommitted changes. Allow disk space and import time for Unity to create a separate cache there.
 
-| 情况 | 处理方式 |
+| Situation | Response |
 |---|---|
-| 文件误暂存 | 已有 HEAD 时执行 `git restore --staged -- 路径`，核对工作区内容是否保留 |
-| 临时检查旧版 | 在未占用的路径使用 `git worktree add --detach ../Relay-check playtest-05`，保持原工作区不变 |
-| 共享分支出现错误提交 | 在干净分支上核实目标，用 `git revert 提交号` 生成反向提交并复测。合并提交需另行确认主线 |
-| 场景或 Prefab 冲突 | 由指定负责人核对双方修改，必要时使用 UnityYAMLMerge，再打开场景检查组件与引用 |
-| 模型或贴图冲突 | 保留双方文件，交资产负责人处理。后续采用单一写入者 |
-| 大型二进制资源增长 | 核实远端和 CI 对 Git LFS 的支持及配额，再按路径配置，已有历史迁移另行评估 |
+| File staged by mistake | With an existing HEAD, run `git restore --staged -- <path>` and verify the working copy is intact |
+| Temporarily inspect an older version | Use `git worktree add --detach ../Relay-check playtest-05` at an unused path, leaving the original working tree unchanged |
+| Incorrect commit on a shared branch | Verify the target on a clean branch, use `git revert <commit>` to create a reversing commit and retest. Confirm the mainline separately for a merge commit |
+| Scene or prefab conflict | Have the designated owner inspect both changes, use UnityYAMLMerge if needed, then open the scene and check components and references |
+| Model or texture conflict | Preserve both files for the asset owner to reconcile. Assign a single writer going forward |
+| Growth in large binary assets | Check remote and CI support and quotas for Git LFS before configuring it by path. Assess migration of existing history separately |
 
-GitHub 模板不得包含使用 Git LFS 存储的文件。在独立游戏仓库启用 LFS 前，应先决定源文件存放位置。模板默认忽略根目录 `ArtSource/`，如需跟踪该目录，应先调整对应的忽略规则并核实来源。已启用 Git LFS 的游戏项目可用 `git lfs track "ArtSource/**/*.psd"` 设定源稿范围，审阅并提交 `.gitattributes`，再通过 `git lfs ls-files` 核对实际跟踪结果。
+GitHub templates cannot contain files stored with Git LFS. Decide where source files belong before enabling LFS in an independent game repository. The template ignores `ArtSource/` at the root by default. To track it, adjust the ignore rule and verify provenance first. In a game already using Git LFS, set the source art pattern with `git lfs track "ArtSource/**/*.psd"`, review and commit `.gitattributes`, then verify actual tracking with `git lfs ls-files`.
 
-### 6.4　从模板到新游戏
+### 6.4 From template to new game
 
-每个新仓库从模板得到一份起始快照。日后模板改动不会自动进入已生成的游戏。升级时单独比较项目指令、技能、角色配置与工具，在副本中运行检查。保留游戏自己的 PROJECT、Docs、简报与实际工程。
+Each new repository receives a starting snapshot of the template. Later template changes do not propagate automatically to existing games. When upgrading, compare project instructions, skills, role configurations and tools separately. Run checks on a copy. Preserve the game's PROJECT, Docs, brief and actual project.
 
-同一个功能尽量保持行为、测试和相关规则在可追踪的提交中。大型二进制导入与大规模格式化独立审查。交接若引用提交号，应在代码提交后再记录明确基线，避免文档引用尚未产生的自身提交。合并后用最终差异复测，不直接沿用子工作区的成功结论。
+Keep behavior, tests and related rules for a feature in traceable commits wherever possible. Review large binary imports and broad formatting changes separately. If a handoff cites a commit, record the baseline after committing the code to avoid referring to the document's own future commit. Retest the final diff after merging. A successful check in a separate working tree covers only that version.
 
-**参考资料**　[Unity 版本控制](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/versioncontrolintegration)　·　[编辑器序列化设置](https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager)　·　[GitHub 的 Unity 忽略模板](https://github.com/github/gitignore/blob/main/Unity.gitignore)　·　[Git 忽略规则说明](https://git-scm.com/docs/gitignore)　·　[Unity 元数据](https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/import-assets/asset-metadata)　·　[包锁文件](https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/dependencies-lp/upm-conflicts-auto)　·　[Git diff](https://git-scm.com/docs/git-diff)　·　[restore](https://git-scm.com/docs/git-restore)　·　[merge](https://git-scm.com/docs/git-merge)　·　[revert](https://git-scm.com/docs/git-revert)　·　[worktree](https://git-scm.com/docs/git-worktree)　·　[Unity 智能合并](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/smart-merge)　·　[配置 Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)
+**Further reading** [Unity version control](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/versioncontrolintegration) · [Editor serialization settings](https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager) · [GitHub's Unity ignore template](https://github.com/github/gitignore/blob/main/Unity.gitignore) · [Git ignore rules](https://git-scm.com/docs/gitignore) · [Unity metadata](https://docs.unity.com/en-us/engine/6000.7/manual/assets-and-media/import-assets/asset-metadata) · [Package lock file](https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/dependencies-lp/upm-conflicts-auto) · [Git diff](https://git-scm.com/docs/git-diff) · [restore](https://git-scm.com/docs/git-restore) · [merge](https://git-scm.com/docs/git-merge) · [revert](https://git-scm.com/docs/git-revert) · [worktree](https://git-scm.com/docs/git-worktree) · [Unity Smart Merge](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/project-configuration/version-control/smart-merge) · [Configure Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage)
 
-### 6.5　许可、隐私和发行边界
+### 6.5 Licensing, privacy and distribution boundaries
 
-把模板和每款新游戏视作独立的发行对象。模板的 MIT 声明随适用文件保留。新增游戏内容的授权由权利人决定。原型可以保持私有。若另行开放游戏仓库，在首页说明哪些内容采用何种许可，先检查提交身份、历史版本、Release、示例和构建产物。
+Treat the template and each new game as independent releases. Keep the template's MIT notice with applicable files. Rights holders decide how to license new game content. Prototypes can remain private. Before making a game repository public, review commit identities, history, releases, examples and build artifacts. Explain which licenses cover which content on the home page.
 
-对每项外来依赖保留来源、版本、适用范围与证明编号。合同、发票、试玩身份及工具凭据存放在受控位置。制作人简报只保留影响判断的风险和下一项决定。对外版本从审查过的文件清单构建，工作室的运行看板和生产库不得混入。参考 [MIT 原文](https://opensource.org/license/mit) 和 [GitHub 许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。
+Keep the source, version, scope of use and evidence ID for each external dependency. Store contracts, invoices, playtester identities and tool credentials in controlled locations. Limit the producer brief to risks affecting the decision and the next decision needed. Build external releases from a reviewed file list. Exclude live studio dashboards and production libraries. See the [MIT license](https://opensource.org/license/mit) and [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
-## 07　专业分工与资源管理
+## 07 Specialist roles and asset management
 
-主 Agent 负责一项完整交付。只有在专业判断、独立审查或并行处理能减少等待或返工时，才调用子 Agent。启动包内的 `Team.md` 列出 19 个预设岗位，具体配置位于 `.codex/agents/`。
+The lead agent owns the entire delivery. Use subagents only when specialist judgment, independent review or parallel work can reduce waiting or rework. The starter package lists 19 preset roles in `Team.md`, with their configurations in `.codex/agents/`.
 
-### 7.1　任务分派
+### 7.1 Assign work
 
-| 工作内容 | 适用岗位 | 预期返回 |
+| Work | Relevant roles | Expected response |
 |---|---|---|
-| 玩法取舍与试玩 | `game_designer`、`playtest_lead` | 行为假设、反例和最小观察方案 |
-| 系统耦合与网络 | `architect`、`netcode_engineer` | 写入权限、状态转换、失败恢复和成本 |
-| 实现与集成 | `gameplay_engineer`、`ui_engineer` | 指定目录内的补丁、验证结果和接入要求 |
-| 美术样件 | `art_director`、`model_artist`、`technical_artist` | 目标机位对照、候选资源、导入参数与性能影响 |
-| 测试与审查 | `test_runner`、`slice_reviewer` | 失败步骤、风险位置、证据及复测要求 |
+| Gameplay trade-offs and playtesting | `game_designer`, `playtest_lead` | Behavioral hypothesis, counterexample and minimal observation plan |
+| System coupling and networking | `architect`, `netcode_engineer` | Write permissions, state transitions, recovery from failure and costs |
+| Implementation and integration | `gameplay_engineer`, `ui_engineer` | Patch within the designated directory, verification results and integration requirements |
+| Art sample | `art_director`, `model_artist`, `technical_artist` | Comparison from the target camera, candidate assets, import settings and performance impact |
+| Testing and review | `test_runner`, `slice_reviewer` | Failure steps, risk locations, evidence and retest requirements |
 
-委派说明应包含任务编号、可写范围、只读依赖、验收方式和停止条件。调查任务默认只读。专业 Agent 将结果交回主 Agent 统一核验。
+Include the task ID, writable scope, read-only dependencies, acceptance method and stopping conditions in each assignment. Investigations are read-only by default. Specialists return results to the lead agent for verification.
 
 ```text
-任务 T3　定位重复计分的来源
-范围　只读检查交付入口、计分写入点和重开逻辑
-限制　不启动编辑器，不修改文件
-交付　调用路径、最小复现步骤、尚待运行验证的假设
+Task T3    Find the source of double scoring
+Scope      Inspect the delivery entry point, score writes and restart logic in read-only mode
+Limits     Keep the editor closed and leave all files unchanged
+Return     Call path, minimal reproduction steps and hypotheses awaiting runtime checks
 ```
 
-### 7.2　推理强度与用量
+### 7.2 Reasoning effort and usage
 
-以下分配用于估算任务需求。主会话保留客户端选择，复杂取舍可使用 Ultra。预设岗位采用各自配置的模型和推理强度，普通子 Agent 的项目默认值为 Medium。配置允许每个会话最多并发三个子线程。具体可用性取决于客户端、项目配置和账户权限。
+Use these allocations to estimate task needs. The main session retains the client setting and can use Ultra for complex trade-offs. Preset roles follow their respective model and reasoning settings. Ordinary subagents default to Medium in this project. The configuration permits up to three concurrent child threads per session. Actual availability depends on the client, project configuration and account permissions.
 
-| 阶段 | 需要深入判断的工作 | 可按既定标准复查的工作 |
+| Stage | Work requiring deeper judgment | Work with established review criteria |
 |---|---|---|
-| 01 概念 | High，核心选择与反例 | Light，提炼已确认条目 |
-| 02 系统 | High，取舍、极端值与规则冲突 | Medium，执行已定义推演 |
-| 03 技术 | Extra High，跨系统架构、兼容或迁移 | Medium，追踪调用与核对依赖 |
-| 04 预制作 | High，试玩因果、机制失效与样件偏差 | Medium，按明确规格试制 |
-| 05 生产 | High，跨系统审查与疑难回归 | Medium，边界明确的实现 |
-| 06 打磨 | High，删减、性能归因和优先级 | Light，执行确定的检查与汇总结果 |
-| 07 发布 | High，发布风险与恢复取舍 | Medium，构建证据审查 |
+| 01 Concept | High for core choices and counterexamples | Light for extracting confirmed items |
+| 02 Systems | High for trade-offs, extreme values and rule conflicts | Medium for predefined walkthroughs |
+| 03 Technical setup | Extra High for cross-system architecture, compatibility or migration | Medium for tracing calls and checking dependencies |
+| 04 Pre-production | High for interpreting playtests, failed mechanics and sample deviations | Medium for trials with clear specifications |
+| 05 Production | High for cross-system review and difficult regressions | Medium for well-bounded implementation |
+| 06 Polish | High for cuts, performance diagnosis and priorities | Light for defined checks and result summaries |
+| 07 Release | High for release risks and recovery trade-offs | Medium for reviewing build evidence |
 
-岗位配置优先于临时请求。更改预设后应在新会话中核对实际加载结果。降低推理强度前应准备相同的验收用例，对比缺陷、返工次数和用量。不能预先保证各档位结果等同。
+Role configuration takes precedence over one-off requests. After changing a preset, check what actually loads in a new session. Before reducing reasoning effort, prepare identical acceptance cases and compare defects, rework cycles and usage. Equivalent results across settings cannot be guaranteed in advance.
 
-为控制上下文长度，交接时提供当前任务、适用规则、最近一次失败证据和相关路径。原始网格、全部截图与历史日志留在工作区。连续两次尝试无改善时，先补充能够区分不同原因的观察，再安排下一次修改。
+To keep context manageable, hand off the current task, applicable rules, latest failure evidence and relevant paths. Leave raw meshes, full screenshot collections and historical logs in the workspace. After two consecutive attempts without improvement, gather an observation that distinguishes possible causes before scheduling another change.
 
-### 7.3　美术与建模工作区
+### 7.3 Art and modeling workspaces
 
-源文件较大、迭代频繁或计划跨项目复用时，可建立独立素材工作区。游戏工程保留验收规范和已采用版本的来源记录。
+Consider a separate asset workspace when source files are large, iteration is frequent or reuse across projects is planned. Keep acceptance specifications and provenance for adopted versions in the game project.
 
-1. 美术指导确定目标机位、比例、风格、性能预算、来源和使用范围。
-2. 模型制作人员提交一件样品，附可编辑源稿、导出版本、预览和导入参数。
-3. 主 Agent 在测试场景中对照实际机位，逐项检查轮廓、材质、灯光和交互可读性。
-4. 制作人签收样件后，再确定批量制作范围。导入记录保留来源、版本、GUID 和可回退样件。
+1. The art director defines the target camera, scale, style, performance budget, sources and scope of use.
+2. The model artist submits one sample with editable source, export, preview and import settings.
+3. The lead agent checks silhouette, materials, lighting and interaction readability individually in a test scene using the actual camera view.
+4. After the producer accepts the sample, define the batch scope. Retain the source, version, GUID and a fallback sample in the import record.
 
-上传外部素材、消耗付费额度和采购资源分别按授权执行。样件不符合预期时，每轮先修正一个可观察的偏差。
+Obtain separate authorization for uploading external material, spending paid credits and purchasing assets. When a sample falls short, address one observable deviation per round.
 
-### 7.4　角色配置与调用
+### 7.4 Configure and invoke roles
 
-项目级角色文件的 `name` 是委派时使用的标识。`description` 说明触发条件，`model_reasoning_effort` 指定岗位档位，通用模板省略可选的 `model`，`developer_instructions` 列明任务范围、证据与禁止动作。主 Agent 按需挑选角色。命名角色明确指定的配置优先生效，未覆盖的设置按调用参数、项目默认和继承规则解析。给新角色只改模型时应同时核对它的默认推理强度。
+In a project role file, `name` identifies the role for delegation. `description` specifies when to use it, `model_reasoning_effort` sets the effort level and `developer_instructions` defines scope, evidence and prohibited actions. The general template omits the optional `model`. The lead agent selects roles as needed. Explicit settings for a named role take precedence. Other settings follow invocation arguments, project defaults and inheritance rules. When changing only the model for a new role, check its default reasoning effort as well.
 
-| 情况 | 默认做法 |
+| Situation | Default approach |
 |---|---|
-| 目标明确，已有本地检查 | 主 Agent 直接完成 |
-| 需要定位问题、比较方案或独立复核 | 只派一位相应专家，返回定位、证据与风险 |
-| 两项工作独立且没有共享写入 | 最多并行两位，主 Agent 集成并复测 |
-| 要改同一场景或 Prefab | 仅主 Agent 写入，其他岗位提供变更建议 |
-| 没有可用的模型、角色或委派权限 | 按相同验收清单由主 Agent 处理可执行部分，报告实际执行方式 |
+| Clear goal and existing local check | The lead agent handles it directly |
+| Diagnosis, comparison or independent review needed | Assign one relevant specialist to return the location, evidence and risks |
+| Two independent tasks without shared writes | Run up to two specialists in parallel. The lead agent integrates and retests |
+| Edits to the same scene or prefab | Only the lead agent writes. Others propose changes |
+| Model, role or delegation permission unavailable | The lead agent handles feasible work against the same acceptance checklist and reports how it was done |
 
-**降低用量的顺序**　先减少无关上下文和重复导出，复用可重复的检查脚本，最后调整推理强度。长期使用高档位不会补齐规格或证据。对确定性步骤，只有在相同输入、验收结果、缺陷与返工成本均有可比较记录后，才调整该类任务的默认档位。
+**How to reduce usage** Remove irrelevant context and repeated exports first, reuse repeatable check scripts, then adjust reasoning effort. Sustained use of a high setting cannot fill gaps in specifications or evidence. For deterministic steps, change the default effort only once comparable records cover identical inputs, acceptance results, defects and rework costs.
 
-### 7.5　独立素材项目的交付接口
+### 7.5 Deliveries from a separate asset project
 
-主工程提供样件编号、用途、目标机位、米制或像素单位、预算、正反例和允许使用的来源。素材工作区只处理该样件与批准的输入，提交可编辑源稿、导出文件、低成本预览、来源与许可定位、关键参数、变化摘要和已知缺陷。跨项目宜使用相对位置或受控的资源编号。原始素材与大网格不进入每次对话。
+The game project supplies a sample ID, purpose, target camera, units in meters or pixels, budget, positive and negative examples and permitted sources. The asset workspace processes only that sample and approved inputs. Return editable source, exports, lightweight previews, source and license references, key parameters, a change summary and known defects. Use relative paths or controlled asset IDs across projects. Keep raw assets and large meshes out of routine conversations.
 
-主 Agent 先在预览场景验尺寸、原点、碰撞、骨骼、材质及兼容性，再到实际镜头观察反馈。通过后才接入正式场景，记下 GUID、来源版本、替换与回退路径。音效同样核对触发事件、并发、静音与重放，避免预测与确认各播放一次。同一件连续两轮无法改善时，先找出能区分原因的对照，暂停重复生成。
+The lead agent first checks dimensions, origin, collisions, rig, materials and compatibility in a preview scene, then observes feedback from the actual camera. Integrate into the production scene only after checks pass. Record the GUID, source version, replacement steps and rollback path. For sound effects, check triggers, concurrency, muting and replay so prediction and confirmation do not each play the sound. If the same item fails to improve twice in a row, pause regeneration and identify a comparison that can distinguish the causes.
 
-### 7.6　可选的 Art Studio 协作
+### 7.6 Optional collaboration with Art Studio
 
-**工作方式按资源选择。** 游戏内可直接制作低成本占位物、验证性特效和单次使用的界面元素。需要保留可编辑源稿、使用专门平台、迭代多个版本或跨游戏复用时，再考虑委托独立工作室。一款游戏可同时使用两种方式，同一件资源只指定一个制作方。工作室也可在没有游戏订单时单独整理资产、建立通用基准或做工具实验。
+**Choose a workflow per asset.** Make cheap placeholders, experimental effects and one-off UI elements directly in the game. Consider commissioning an independent studio when you need editable source, a specialist platform, multiple revisions or reuse across games. One game can use both workflows. Assign a single maker to each asset. Even without a game order, the studio can organize assets, establish general benchmarks or experiment with tools.
 
-**项目边界**　每款游戏拥有自己的设计、任务、版本库、实际导入文件和制作人简报。多款游戏可以共用一个 Art Studio。工作室独立保存源稿、制作工具、候选版本、授权依据和使用记录。游戏以“项目代号、单号、资源版本”追溯来源。共享能力不自动扩大许可，第二款游戏仍需核对来源、适用范围和目标平台。
+**Project boundaries** Each game owns its design, tasks, repository, imported files and producer brief. Multiple games can share one Art Studio. The studio independently stores source files, production tools, candidates, evidence of rights and usage records. Trace provenance through the project code, order number and asset version. Sharing the studio leaves license scope unchanged. Check the source, permitted use and target platform again for the second game.
 
-| 阶段 | 美术工作应解决的问题 | 足以继续的证据 |
+| Stage | Question for art production | Evidence sufficient to proceed |
 |---|---|---|
-| 01 概念 | 玩家必须在什么时机看清什么 | 一项可观察的识别或反馈要求，必要时一张低成本示意图 |
-| 02 系统 | 状态切换、阵营、交互与反馈如何对应 | 正反例说明玩家可能混淆的状态，并有可行的占位方案 |
-| 03 技术 | 交付规格能否被目标工程稳定读取 | 实际机位、尺寸、渲染管线、预算、测试入口与回退点。计划联动时核对项目绑定 |
-| 04 预制作 | 单件样品能否改善目标行为 | 同一机位下比较占位物和样件，记录可读性、导入问题、单件成本与未测项 |
-| 05 正式生产 | 批量替换是否维持标杆与预算 | 在已批准数量内按小批接入，逐批检查旧场景、引用和剩余额度 |
-| 06 收敛 | 哪些偏差真正影响体验或交付 | 在目标设备复核最明显的偏差、内存、加载与表现，保留可恢复版本 |
-| 07 发布与维护 | 离开工作室环境还能否恢复和合法使用 | 干净副本能构建或按已记录步骤恢复，依赖与许可齐全，版本和回退可追溯 |
+| 01 Concept | What must players recognize, and when? | One observable recognition or feedback requirement and a low-cost sketch if needed |
+| 02 Systems | How do state changes, factions, interactions and feedback correspond? | Positive and negative examples of states players might confuse and a viable placeholder plan |
+| 03 Technical setup | Can the target project reliably read the specified delivery? | Actual camera, dimensions, rendering pipeline, budget, test entry point and rollback point. Verify the project binding if linking is planned |
+| 04 Pre-production | Can one sample improve the target behavior? | Compare placeholder and sample from the same view. Record readability, import problems, unit cost and untested items |
+| 05 Production | Can batch replacements maintain the benchmark and budget? | Integrate in small batches within the approved quantity. Check existing scenes, references and remaining allowance each time |
+| 06 Scope freeze | Which deviations actually affect play or delivery? | Recheck the most visible deviations, memory, loading and presentation on target hardware. Retain a recoverable version |
+| 07 Release and support | Can the game be recovered and used legally outside the studio environment? | A clean copy builds or can be restored by documented steps. Dependencies and licenses are complete, with traceable versions and rollback steps |
 
-**工具替换**　以单件资产为单位先决定交付要求，再选生产环节。工作室 V1.2 支持本机、游戏和单次选择。替换某个环节时固定来源和机位，先比较一件。更换供应商、增加对外传输或费用时分别核实范围。已开工的路线保留在工单历史。游戏接入、许可和验收标准继续适用。
+**Changing tools** Define delivery requirements for one asset before selecting production steps. Studio V1.2 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.
 
-**一件样品的四次判断**
+**Four decisions for one sample**
 
-1. 游戏负责人提出可检验的要求。制作人确定投入和停止点。工作室先检索已有版本，说明复用限制，再推荐修改、重做或暂缓。
-2. 工作室交付可定位的候选、所选文件、成本和缺陷。制作人能据此决定是否值得放进游戏测试。交付通过只说明该版本满足约定的交付条件。
-3. 游戏负责人核对许可和交付内容，在可回退的环境中测试。将实际构建、导入路径、GUID、检查结果和遗漏写入台账。只有完成技术验证才回传接入回执。
-4. 制作人依据实际镜头和玩家行为决定保留、返工或撤下。是否扩大制作另按数量、成本和有效期决定。多人项目缺少真人证据时，技术接入可以完成，关于协作体验的结论继续保留。
+1. The game lead sets a testable requirement. The producer defines the investment and stopping point. The studio searches existing versions, explains reuse limits and recommends adapting, rebuilding or deferring the asset.
+2. The studio delivers a traceable candidate, selected files, costs and defects. The producer decides whether it merits an in-game test. Passing delivery checks establishes only that this version meets the agreed delivery conditions.
+3. The game lead checks rights and delivery contents, then tests in an environment that supports rollback. Record the actual build, import path, GUID, results and gaps in the ledger. Return the integration receipt only after technical verification.
+4. The producer uses the actual camera view and player behavior to decide whether to keep, rework or remove the sample. Decide on expansion separately by quantity, cost and validity period. A multiplayer project can complete technical integration without human evidence while leaving conclusions about cooperation open.
 
-**示例**　双人游戏中，玩家要分辨队友能打开的箱子。先用两个灰盒测试信息是否传达。若双方都理解规则，但在目标机位无法分辨，委托一件带清晰轮廓的样品。固定摄像机与关卡，比较遮挡、尺寸和辨认结果。若玩家看清箱子仍不理解谁能操作，问题应回到规则和反馈设计。此时继续增加模型细节缺少依据。
+**Example** In a two-player game, players need to recognize which chest their teammate can open. Start with two grayboxes to test whether the message gets across. If both players understand the rule but cannot tell the chests apart from the intended view, commission one sample with a distinct silhouette. Hold the camera and level constant and compare occlusion, size and recognition. If players see the chest clearly and still cannot tell who can operate it, revisit the rules and feedback. More modeling detail lacks evidence at this point.
 
-**向制作人汇报**　美术区域显示当前单号、最后核实的结果、负责人、下一步和未测项。等待工作室时写明等待条件。需要本人看样时给出入口与预计投入。完整制作日志和源稿继续由工作室保管。日常收发用现有任务串联，只有跨任务承诺、难以逆转的取舍和需追溯的授权才进入 D。
+**Reporting to the producer** The art section shows the current order number, last verified result, owner, next step and untested areas. State what is pending when waiting on the studio. When the producer needs to review a sample, provide an access point and time estimate. The studio retains full production logs and source files. Use existing tasks to connect routine exchanges. Reserve D records for commitments across tasks, hard-to-reverse trade-offs and approvals requiring traceability.
 
-具体开局、跨项目交接与断开步骤见[第二册第 9 章](Template.md)。工具检查范围及故障恢复见[第三册第 5 章](Reference.md)。
+See [Volume 2, Chapter 9](Template.md) for setup, cross-project handoffs and disconnection. See [Volume 3, Chapter 5](Reference.md) for tool checks and recovery.
 
-**参考资料**　[OpenAI 子代理说明](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+**Further reading** [OpenAI subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
-## 08　技术负责人参与方式
+## 08 How the technical lead participates
 
-独立团队中，制作人可兼任技术负责人。参与深度取决于变更风险、返工成本和可用时间。技术负责人优先掌握会影响多个系统的规则、接口和验证依据。
+On an independent team, the producer can also serve as technical lead. The depth of involvement depends on change risk, rework cost and available time. Prioritize rules, interfaces and verification evidence that affect multiple systems.
 
-### 8.1　参与范围
+### 8.1 Areas of involvement
 
-| 领域 | 技术负责人 | 可委派工作 |
+| Area | Technical lead | Work to delegate |
 |---|---|---|
-| 核心玩法 | 定义状态转换、必须始终成立的条件和反例 | 组件接入、表现反馈、参数化和回归 |
-| 架构 | 确定共享状态的写入方、接口和引入依赖的条件 | 调查现有约束、整理迁移范围、实施局部调整 |
-| 联机 | 检查从输入到裁定的完整路径，复现关键分歧 | 准备多端环境、执行异常组合、整理报告 |
-| 数值与 AI | 选择基线、指标、对照组和失败条件 | 执行批量实验、整理分布和异常回放 |
-| 工程质量 | 审查高风险差异、验证恢复路径 | 静态检查、常规回归、证据索引 |
-| 真人体验 | 观察玩家行为并判断设计是否达标 | 记录匿名事件、整理不同解释与复测方案 |
+| Core gameplay | Define state transitions, invariants and counterexamples | Component integration, presentation feedback, parameterization and regression tests |
+| Architecture | Choose shared-state writers, interfaces and conditions for new dependencies | Investigate current constraints, map migration scope and make local changes |
+| Networking | Inspect the full path from input to authoritative decision and reproduce critical discrepancies | Set up multiple clients, exercise combinations of failures and prepare reports |
+| Balancing and AI | Choose baselines, metrics, control groups and failure conditions | Run batches of experiments, summarize distributions and replay anomalies |
+| Engineering quality | Review high-risk diffs and verify recovery paths | Static checks, routine regression tests and evidence indexing |
+| Human experience | Observe players and judge whether the design meets its goal | Record anonymous events, compile alternative explanations and plan retests |
 
-### 8.2　共同实现示例
+### 8.2 Joint implementation example
 
-以任务 T3 的计分逻辑为例。技术负责人保留核心判定函数，主 Agent 负责测试准备、接入和集成。下表为示例工时，合计 60 至 90 分钟，环境准备另计。
+Consider the scoring logic in task T3. The technical lead reserves the core decision function. The lead agent prepares tests, connects components and integrates the result. The illustrative estimates below total 60–90 minutes, excluding environment setup.
 
-| 环节 | 时间 | 交付要求 |
+| Step | Time | Deliverable |
 |---|---|---|
-| 定义预期 | 10 分钟 | 按第 5.3 节列出正常、重发、跨局和越权用例 |
-| 准备接口 | 10 分钟 | 以可编译的占位实现展示行为断言失败，登记保留路径 |
-| 实现判定 | 20 至 30 分钟 | 核实局号和物品编号的生成方式、权限校验顺序及状态重置时机 |
-| 集成复核 | 15 至 25 分钟 | 比较两端请求顺序、延迟和重开后的状态，核对最终差异 |
-| 交接 | 5 至 15 分钟 | 记录未提交文件、测试报告、未测条件和继续工作的方法 |
+| Define expectations | 10 minutes | List normal, resend, cross-round and unauthorized cases as in Section 5.3 |
+| Prepare the interface | 10 minutes | Use a compiling stub to demonstrate failed behavior assertions and record reserved paths |
+| Implement the decision | 20–30 minutes | Check round and item ID generation, the order of permission checks and when state resets |
+| Review integration | 15–25 minutes | Compare request order, latency and post-restart state on both clients. Inspect the final diff |
+| Hand off | 5–15 minutes | Record uncommitted files, test reports, untested conditions and how to resume |
 
-技术负责人保留的路径应在任务记录中明确列出。主 Agent 可同步推进不依赖该路径的工作，集成前以实际文件差异为准。
+List the technical lead's reserved paths explicitly in the task record. The lead agent can work in parallel on tasks independent of those paths. Check actual file differences before integration.
 
-### 8.3　策略实验与分工评估
+### 8.3 Strategy experiments and evaluating the division of work
 
-以合作游戏中的角色等待为例。先使用固定路线和即时开门两种简单行为建立基线，再加入允许换位的策略。固定地图种子与初始条件，比较完成率、最长无决策等待时间、交换角色次数和失败场景。保存异常输入供复现。
+Consider waiting between roles in a cooperative game. Establish baselines with two simple behaviors, following a fixed route and opening a door immediately. Then add a strategy that allows role swaps. Fix the map seed and starting conditions. Compare completion rates, longest wait without a decision, number of role swaps and failure scenarios. Save anomalous inputs for reproduction.
 
-若不同策略得出相同结果，先检查指标能否区分已知差异。仅在简单脚本无法覆盖重要失败模式时考虑学习型代理。机器人数据可用于筛选异常场景，玩家是否享受合作仍需真人观察。
+If strategies yield identical results, first check whether the metrics can distinguish known differences. Consider learning agents only when simple scripts miss important failure modes. Bot data can highlight unusual scenarios. Assessing whether people enjoy cooperation still requires observing human players.
 
-评估分工时，可选两项规模和风险接近的任务，分别采用共同实现和委派实现。使用相同的验收标准，记录负责人投入、返工次数、遗漏缺陷与后续独立修改难度。少量样本只用于调整下一轮分工。
+To assess how work is divided, select two tasks of similar size and risk. Implement one jointly and delegate the other. Apply identical acceptance criteria and record the owner's time, rework cycles, missed defects and difficulty of making independent changes later. Use small samples only to refine the next round of assignments.
 
-## 09　完整工作示例
+## 09 Complete worked examples
 
-本章案例全部为虚构的教学情境，时间和测试结果不构成实际工程的验证证据。先看单人轻量流程，再对照双人项目何时需要增加记录。
+All cases in this chapter are fictional teaching scenarios. Their timings and test results provide no verification evidence for a real project. Start with a minimal single-player workflow, then see where a two-player project needs additional records.
 
-### 9.1　轻量项目从第一轮到内部归档
+### 9.1 A minimal project from the first round to internal archiving
 
-假设单人短局只有两条路线，一条路短但需要等门，另一条可以立刻通过。目标是在有限步数内抵达出口。
+Imagine a short single-player game with two routes. One is shorter but requires waiting for a door. The other is immediately accessible. The goal is to reach the exit within a limited number of steps.
 
-| 时间点 | 制作人能看到的结果 | 实际保存 |
+| Point in time | What the producer sees | What is saved |
 |---|---|---|
-| 01 | 相同起点的两种选择、代价、必留项及反例。确认只试做这段路线 | GDD 版本 G1 |
-| 02 与 03 合并检查 | 比较等门步数，确认短路并非永远有利。核实工程入口和恢复方法 | GDD 的示例及 PROJECT 的 Baseline |
-| 04 | 原型 P1 可完成、超时和重开。确认只补一项倒计时反馈 | T4，含首测与缺口 |
-| 05 | 构建 B1 只改变倒计时表达，原有路径仍可玩 | T5 的验收与复现 |
-| 06 | 构建 F1 冻结两条路线，无新增成长系统，旧路径复测通过 | T6 的保留项、差异和回归 |
-| 07 | RC1 归档可恢复，说明没有外部发布权限 | release/RC1 |
+| 01 | Two choices from the same starting point, their costs, requirements and a counterexample. Approval covers only a trial of this route segment | GDD revision G1 |
+| Combined 02 and 03 checks | Compare how many steps the door takes to open and confirm the shortcut is not always better. Verify the project entry point and recovery method | GDD examples and Baseline in PROJECT |
+| 04 | Prototype P1 supports completion, timeout and restart. Approval covers only one countdown cue | T4 with initial tests and gaps |
+| 05 | Build B1 changes only the countdown display. Existing routes remain playable | T5 acceptance and reproduction steps |
+| 06 | Build F1 freezes both routes, adds no progression system and passes retests of existing paths | T6 requirements, changes and regression tests |
+| 07 | The RC1 archive is recoverable. External release remains unauthorized | release/RC1 |
 
-此例只需要一份设计、三份可恢复任务与一份候选记录。没有批量复制、跨系统争议或对外操作，因此没有正式 D。游戏规模很小时，同一次交付的多个检查也可以沿用相关 T，前提是保留版本、尝试和验收范围。
+This example needs just one design, three resumable tasks and one candidate record. No batch replication, cross-system dispute or external operation requires a formal D. For a very small game, several checks on a single delivery can share the relevant T if you preserve the version, attempts and acceptance scope.
 
-### 9.2　多人项目的原型与样件
+### 9.2 Multiplayer prototypes and samples
 
-两位玩家分别负责搬运和开闸，并在第二轮交换角色。设计目标是让每人至少作出一次由队友行为引起的路线选择。首轮仅使用一个房间、一块电池和一道闸门，暂缓第二张地图。
+One player carries a battery while the other operates a gate. They swap roles in the second round. The design goal is for each player to make at least one route choice in response to a teammate's behavior. The first round uses only one room, one battery and one gate. Defer the second map.
 
-**反例。** 搬运者独立安排全部路线，开闸者只需等待指令。即使两人顺利通关，仍需检查角色之间是否存在足够的决策空间。
+**Counterexample** The carrier plans the entire route alone while the gate operator simply waits for instructions. Even if both players finish successfully, check whether each role has enough decisions to make.
 
-**资料增加的原因**　双人项目《电池快递员》需要明确裁决权与重复交付，采用标准路径。先在 X1 中推演等待步数，再建立系统索引与架构。P1 只确认分控循环。V0.5 首件样品进入预制作评审，仍缺真人观察。
+**Why add records?** The two-player game *Battery Couriers* uses the standard track because it needs explicit authority and duplicate-delivery rules. First work through waiting steps in X1, then create a systems index and architecture. P1 confirms only the loop with one person controlling both roles. The first V0.5 sample enters pre-production review with observations of human players still missing.
 
-| 项目 | 示例记录 |
+| Item | Example record |
 |---|---|
-| 任务 T3 | 同局同一块电池仅计一次分，两端读数一致 |
-| 版本范围 | 起点标签 `playtest-04`，测试构建 `V0.5` |
-| 修改范围 | 交付规则和测试，不修改奖励、地图或协议 |
-| 已排除方案 | 限制动画播放频率只影响显示，无法消除实际重复计分 |
-| 本地验证 | 第 7 局累计 1、1、2。第 8 局收到旧请求后为 0，合法交付后为 1 |
-| 证据缺口 | 一人控制两个进程，未验证第二台设备、真实网络或双人体验 |
-| 后续工作 | 核对保留文件，验证第二台设备首启和退房，等待试玩目标确认 |
+| Task T3 | Score each battery once per round, with matching totals on both clients |
+| Version scope | Starting tag `playtest-04`, test build `V0.5` |
+| Change scope | Delivery rules and tests. Leave rewards, map and protocol unchanged |
+| Ruled-out approach | Rate-limiting the animation affects only the display and cannot eliminate actual double scoring |
+| Local verification | Totals of 1, 1, 2 in round 7. In round 8 the score stays at 0 after an old request and reaches 1 after a valid delivery |
+| Evidence gaps | One person controlled two processes. A second device, real network and two-player experience remain untested |
+| Follow-up | Check reserved files, verify first launch and leaving the room on a second device, and await confirmation of the playtest goal |
 
-### 9.3　评审与后续工作
+### 9.3 Review and follow-up
 
-**D00 已确认。** 首轮仅使用一个房间，避免路线差异干扰分工实验。第二张地图的复查条件为真人换位后，双方均能描述因队友改变的决定。
+**D00 confirmed.** Use one room in the first round to keep route differences from interfering with the role experiment. Revisit the second map when both human players can describe a decision they changed because of their teammate after swapping roles.
 
-**D01 待裁定。** 本轮只有一次双人试玩机会。方案 A 使用熟悉的搭档观察换位后的分工，方案 B 观察首次合作的玩家能否独立理解操作。两项实验需要不同对象和观察指标，应在确定试玩脚本前选定主要目标。
+**D01 pending.** Only one two-player playtest is possible this round. Option A uses an established pair to observe how duties change after a role swap. Option B checks whether first-time partners can independently understand the controls. The experiments need different participants and metrics. Choose the primary goal before finalizing the playtest script.
 
 
-压缩包中的 `examples/Multiplayer.html` 与同目录 PROJECT、T3、D00 和 D01 代表这个时间点。教学资料和临时数据不进入新游戏仓库。
+The archive's `examples/Multiplayer.html` and the accompanying PROJECT, T3, D00 and D01 represent this point in time. Keep teaching materials and temporary data outside the new game repository.
 
-### 9.4　从预制作到交付
+### 9.4 From pre-production to delivery
 
-在第二份教学快照中，D01 已解决，P2 两位真人换位试玩的记录与 S2 代表性样件共同支持评审。D02 只授权按 V0.5b 样件增加一间房。T6 记录制作与返工、旧房间回归和剩余额度。F1 冻结两间房。RC1 绑定内部归档与复查，外部发布仍未获准。
+In the second teaching snapshot, D01 is resolved. P2 records two human players swapping roles and supports the review alongside representative sample S2. D02 authorizes just one more room based on sample V0.5b. T6 records production and rework, regression tests on the old room and the remaining allowance. F1 freezes both rooms. RC1 links the internal archive and review. External release remains unauthorized.
 
-| 检查点 | 有效依据 | 不能据此推出 |
+| Checkpoint | Supported by the evidence | What remains unproven or unauthorized |
 |---|---|---|
-| P1 分控 | 规则可重现且能重开 | 两名真人都会享受协作 |
-| V0.5 双端 | 同局重复提交没有加两次分 | 真实网络和陌生人体验均正常 |
-| S2 代表段 | 当前样件成本和最小组合观察 | 可以无限量制作 |
-| D02 批准扩量 | 限一个额外布局及返工阈值 | 允许新增系统或继续加图 |
-| RC1 内部归档 | 归档可恢复且复查有记录 | 允许上传或公开发布 |
+| P1 with split controls | Rules are reproducible and the round can restart | Both human players will enjoy cooperating |
+| V0.5 on two clients | Duplicate submissions in one round do not score twice | Real networking and play between strangers both work well |
+| S2 representative segment | Current sample cost and observations from the smallest group | Unlimited production |
+| D02 expansion approval | One extra layout with a rework threshold | Adding new systems or further maps |
+| RC1 internal archive | The archive is recoverable and the review is recorded | Upload or public release |
 
-第二份快照位于启动包 `examples/Delivery/Delivery.html`。同目录保留当前索引和源记录。只使用 GitHub 模板的项目可直接按本节对照，不需要复制案例。
+The second snapshot is in the starter package at `examples/Delivery/Delivery.html`. The same directory contains the current index and source records. Projects using only the GitHub template can follow this section directly without copying the examples.
 
-### 9.5　复核指令
+### 9.5 Review prompt
 
 ```text
-只读核对当前项目索引、任务交接、实际工作区和最近的验证证据。
-按版本、已实现、已验证、已签收、未测范围及下一步授权分别报告。
-列出记录与现场不符的项目、开发者保留路径及首个可安全执行的操作。
-不得修改文件或将待定提案标为已接受。
+Perform a read-only review of the current project index, task handoff, actual working tree and latest verification evidence.
+Report the version, implemented work, verified work, accepted scope, untested areas and authorization for the next step separately.
+List discrepancies between the records and the working tree, developer-reserved paths and the first safe action.
+Do not modify files or mark pending proposals as accepted.
 ```
 
-本手册中的分工、评审顺序和投入条件属于项目管理建议。软件功能、命令及配置适用范围以项目采用的版本和各章所列技术文档为准。
+The division of work, review sequence and investment criteria in this guide are project management recommendations. For software capabilities, commands and configuration scope, refer to the versions your project uses and the technical documentation cited in each chapter.
 
-**资料依据**　[项目取样、原始出处与取舍](Research.md)提供参考项目的固定版本、可复用做法与适用边界。
+**Sources** [Project selection, original sources and trade-offs](Research.md) lists pinned versions of reference projects, reusable practices and limits on their use.

@@ -1,39 +1,41 @@
-# Unity × Codex 技术参考手册
+# Unity × Codex Technical Reference
 
-第三册　配置、命令与记录规范　·　V1.2　·　[模板使用手册](Template.md)　·　[开发方法论](Methodology.md)　·　[手册总览](Handbook.md)
+**English** · [简体中文](Reference.zh-CN.md)
 
-**使用范围**　技术负责人、主 Agent 及模板维护者按需查阅。日常评审可直接使用第二册。命令均以仓库根为工作目录，写入操作仅在已授权的实际项目或独立测试副本执行。
+Volume III　Configuration, commands and record formats　·　V1.2　·　[Template Guide](Template.md)　·　[Development Methodology](Methodology.md)　·　[Handbook](Handbook.md)
 
-| 需要解决的问题 | 定位 |
+**Audience**　Technical leads, lead agents and template maintainers can consult this reference as needed. For everyday reviews, use Volume II. Run commands from the repository root. Only run commands that write files in an authorized project or an isolated test copy.
+
+| Question | Where to look |
 |---|---|
-| 项目指令是否生效，如何保存和恢复 | 第 1 章 |
-| 如何确定评审对象，哪些校验可以自动完成 | 第 2 章 |
-| 索引、T、D、简报或任一种专业资料如何填写 | 第 3 章，按名称或文件名查找 |
-| 如何排错、验证与维护模板 | 第 4 章 |
-| 如何连接 Art Studio、核对单据、排查接入与解绑 | 第 5 章 |
+| Are the project instructions active? How do I save and resume work? | Chapter 1 |
+| What is under review? Which checks are automated? | Chapter 2 |
+| How do I fill in the index, a T or D record, the brief or a specialist document? | Chapter 3, by name or filename |
+| How do I troubleshoot, verify and maintain the template? | Chapter 4 |
+| How do I connect Art Studio, check records and troubleshoot connections or disconnections? | Chapter 5 |
 
-## 01　Codex 项目指令与工具
+## 01　Codex project instructions and tools
 
-`AGENTS.md` 适合保存跨任务反复适用的规则。阶段、目标和任务进度写入 `PROJECT.md`。两类信息分开维护，可以避免已失效的临时约束继续影响后续工作。
+Keep rules that apply across tasks in `AGENTS.md`. Put the current stage, objectives and task progress in `PROJECT.md`. Keeping these separate prevents temporary constraints from affecting later work after they expire.
 
-### 1.1　指令作用域
+### 1.1　Instruction scope
 
-Codex 启动时读取适用的全局和项目指令。全局配置通常位于 `~/.codex`，设置 `CODEX_HOME` 时使用对应目录。项目指令通常从 Git 根目录向当前工作目录逐层查找，每层优先读取非空的 `AGENTS.override.md`，其次为 `AGENTS.md` 和已配置的候选文件。
+At startup, Codex reads applicable global and project instructions. Global configuration normally lives in `~/.codex` or in the directory specified by `CODEX_HOME`. Codex typically looks for project instructions in each directory from the Git root down to the working directory. At each level, it prefers a nonempty `AGENTS.override.md`, then `AGENTS.md`, then configured fallback filenames.
 
-从根目录启动的会话不应假定所有子目录指令均已加载。局部规则可以通过对应目录启动会话，或由根目录指令明确规定在修改该路径前读取。项目指令的默认合并容量为 32 KiB，具体设置以所用客户端为准。
+A session started at the root cannot assume that it has loaded all instructions in subdirectories. Start a session in the relevant directory or use the root instructions to require reading local rules before editing that path. The default combined limit for project instructions is 32 KiB. Check the actual client settings.
 
-### 1.2　规则编写方法
+### 1.2　Writing rules
 
-每条规则应说明适用条件、责任人、操作、证据和无法完成时的处理。优先从已发生的错误提取规则。能够稳定自动检测的问题应转为测试。
+For each rule, state when it applies, who acts, what to do, what evidence to collect and how to handle an incomplete check. Start with mistakes that have actually happened. Turn reliably detectable problems into tests.
 
-| 触发条件 | 执行动作 | 验收证据 |
+| Trigger | Action | Acceptance evidence |
 |---|---|---|
-| 修改共享计分 | 验证正常提交、重发和新局迟到请求 | 裁决结果、各端读数、版本与未测环境 |
-| 移动 Unity 资源 | 保留对应 `.meta`，检查场景和 Prefab 引用 | GUID 一致，重新打开后引用有效 |
-| 多人并行修改 | 指定共享文件的唯一写入者，分配可写目录 | 文件归属、集成顺序、合并后的复测结果 |
-| 仅咨询或明确只读 | 限于检查与说明 | 无文件变更 |
+| Shared scoring changes | Test normal submissions, retries and late requests after a new round starts | Authoritative result, values on each client, version and untested environments |
+| A Unity asset moves | Keep its `.meta` file and check scene and prefab references | Unchanged GUID and valid references after reopening |
+| Several contributors edit in parallel | Assign a single writer for shared files and allocate writable directories | File ownership, integration order and post-merge test results |
+| Advice only or explicitly read-only work | Limit work to inspection and explanation | No file changes |
 
-**指令示例**
+**Example instruction**
 
 ```text
 When a change affects shared scoring, verify duplicate requests and round resets.
@@ -43,814 +45,814 @@ If a required client is unavailable, mark that check as untested and give a repr
 ```
 
 
-**分层维护。** 根目录保留责任、批准边界、工程约束、恢复步骤和收尾协议。把阶段操作放在 `.agents/skills/unity-studio-workflow/SKILL.md`，岗位放在 `.codex/agents/`，资料规格放在 `Studio/catalog.json`。新增项目约定时说明触发条件、禁止范围、验证动作和不能执行时的报告方式。能用测试固定的行为优先交给测试。
+**Where rules belong.** Keep responsibilities, approval boundaries, project constraints, recovery steps and closing procedures at the root. Put stage procedures in `.agents/skills/unity-studio-workflow/SKILL.md`, roles in `.codex/agents/` and document specifications in `Studio/catalog.json`. For new project conventions, state the trigger, prohibited actions, verification steps and how to report a check that cannot run. Use tests wherever they can enforce behavior.
 
-### 1.3　主 Agent 的命令
+### 1.3　Commands for the lead agent
 
-以下命令都在仓库根目录使用。表中省略统一前缀 `node Studio/memory.cjs`。无需由制作人逐条执行。T 和 D 的数字是示例，先检查现有编号。
+Run these from the repository root. Prefix every subcommand with `node Studio/memory.cjs`. The producer need not run them individually. The T and D numbers are examples. Check existing IDs first.
 
-| 子命令 | 读写 | 作用 |
+| Subcommand | Access | Purpose |
 |---|---|---|
-| `next` | 读 | 根据写入标记、阻断、提案和已记录结果给出一个建议动作 |
-| `plan` 或 `plan 4` | 读 | 查看当前或指定阶段的最低材料、条件材料、验证和退回规则 |
-| `spec gdd`、`spec T`、`spec D` | 读 | 查看一种文档的结构和正反例。其他类型见第 3 章 |
-| `new gdd`、`new play/P1` | 写 | 按需建立空白材料，已有文件拒绝覆盖。补真实正文后保存 |
-| `open T4`、`open D01` | 写 | 新建或继续 T、D，写入 Writing。已有专业稿可用 `open gdd` |
-| `ready T4` | 读 | 检查开工字段和显式依赖，随后核实实际环境、未决问题和写入边界 |
-| `finish` | 写 | 校验并保存交接，投影决定和历史，生成简报。受阻、草稿均可保存 |
-| `check` | 读 | 核对引用、状态、简报数据和 HTML 是否同步 |
-| `assess unassessed` | 写 | 重置本轮的证据评估，保存当前状态 |
-| `assess failed`、`assess concerns`、`assess ready` | 写 | 主 Agent 核实证据后记录失败、保留或可送审结论，同步简报 |
-| `review` | 读 | 查看当前材料、评审缺口、签收和范围提示。不会切换阶段 |
+| `next` | Read | Suggest one action based on the writing marker, blockers, proposals and recorded results |
+| `plan` or `plan 4` | Read | Show minimum and conditional documents, checks and conditions for returning to an earlier step for the current or specified stage |
+| `spec gdd`, `spec T`, `spec D` | Read | Show the structure of one document type with good and bad examples. See Chapter 3 for other types |
+| `new gdd`, `new play/P1` | Write | Create a blank document on demand. Refuse to overwrite existing files. Fill in actual content before saving |
+| `open T4`, `open D01` | Write | Start or resume a T or D and set Writing. Use `open gdd` for an existing design document |
+| `ready T4` | Read | Check required starting fields and explicit dependencies. Then verify the environment, open questions and write boundaries |
+| `finish` | Write | Validate and save the handoff, update derived decisions and history, and generate the brief. Drafts and blocked work can be saved |
+| `check` | Read | Check references, status and synchronization of brief data and HTML |
+| `assess unassessed` | Write | Reset the current evidence assessment and save the current state |
+| `assess failed`, `assess concerns`, `assess ready` | Write | After verifying evidence, the lead agent records failure, outstanding concerns or readiness for review and updates the brief |
+| `review` | Read | Show current documents, review gaps, acceptance and scope guidance. Leave the stage unchanged |
 
-**退出状态。** `check` 成功表示结构和同步正常。`ready` 或 `review` 返回 2 表示需要补充或处理阻断，返回 1 表示数据、引用、调用或同步错误。`review` 返回 0 仅表示可送审。接受结果与许可范围必须另有证据。
+**Exit status.** A successful `check` confirms structure and synchronization. For `ready` and `review`, exit code 2 indicates missing information or a blocker. Code 1 indicates a data, reference, invocation or synchronization error. A `review` status of 0 means only that the work is ready for review. Acceptance and permission to proceed each require evidence.
 
-### 1.4　一个完整的保存周期
+### 1.4　A complete save cycle
 
-1. 以 `next` 恢复现场。新方向首个基线可取 `Revision: G1`。在首次形成可说明的方案时执行 `new gdd`。读取 `spec gdd`，替换所有占位。纯咨询或只读任务保持原状。
-2. 修改专业页，核对适用版本、更新日期及 `PROJECT.md` 的 Current、Baseline、Sources。本轮以 T 为主时，先填开工条件，再执行 `ready`。中途受阻可如实填写未完成原因和恢复方法。
-3. 更新简报叙述、可玩入口、人工投入与未测项。执行 `finish`、`check`。此时可以安全交接，尚不意味着通过。
-4. 评审时逐项核实实际结果。执行 `assess` 和 `review`。指纹覆盖本轮登记的资料、版本、关联模式和决定等输入。它不核实外部报告、代码差异、Unity 包内容或批准人的身份。任何实质变化须换适用版本并复核。
-5. 制作人给出明确范围后，在 Stage history 追加一行，更新简报并保存。切换阶段时先保存旧结论，再改 Stage、Review、Also、Revision 或 Version，Assessment 重置为 `unassessed`。不沿用旧签收扩大投入。
+1. Run `next` to resume. A new direction can start at `Revision: G1`. Run `new gdd` when you first have a proposal you can explain. Read `spec gdd` and replace every placeholder. Leave the project unchanged for advice or read-only tasks.
+2. Edit the specialist document. Check its applicable version and update date, plus Current, Baseline and Sources in `PROJECT.md`. For a task centered on a T, fill in the starting conditions before running `ready`. If work stalls, state what remains unfinished, why and how to resume.
+3. Update the brief narrative, play instructions, human time estimates and untested items. Run `finish` and `check`. Work can now change hands safely. Acceptance is still pending.
+4. At review, verify each actual result. Run `assess` and `review`. The fingerprint covers inputs such as registered documents, versions, relevant modes and decisions for this review. It cannot verify external reports, code changes, Unity package contents or the approver's identity. Assign a new applicable version and reassess after any material change.
+5. Once the producer confirms the scope, append a row to Stage history, update the brief and save. When changing stages, save the previous conclusion first. Then update Stage, Review, Also, Revision or Version and reset Assessment to `unassessed`. Never use prior acceptance to expand the commitment.
 
-**阶段历史示例**
+**Example stage history**
 
 ```text
-- 2026-12-29 | 4 | P1 | limited | 制作人复核 P1，只接受分控循环与重开 | 真人互动未测，只允许继续单件试作
+- 2026-12-29 | 4 | P1 | limited | Producer reviewed P1 and accepted only the split-control loop and restart | Human interaction untested, only one more sample authorized
 ```
 
-日期、阶段、版本、结论、决定人及依据与范围、缺口及下一停点共六列。结论为 `accepted`、`limited`、`hold` 或 `reopen`。每次独立确认在原记录后追加。第 01 至 03 阶段用 Revision 标识评审对象，后续使用 Version。退回会让后续阶段的签收退出当前视图，原始历史仍可查阅。
+The six columns are date, stage, version, outcome, decision-maker with rationale and scope, and gaps with the next stopping point. Outcomes are `accepted`, `limited`, `hold` or `reopen`. Append each separate confirmation after the original entry. Stages 01–03 use Revision to identify the review target. Later stages use Version. Returning to an earlier stage removes later acceptances from the current view while preserving the original history.
 
-### 1.5　本地钩子与恢复检查
+### 1.5　Local hooks and recovery checks
 
-本地客户端支持并信任项目钩子后，`SessionStart` 提示恢复现场，`Stop` 在存在未收尾写入时最多请求一次继续处理。钩子无法识别从未登记的改动，也无法保证进程异常终止前完成保存。关闭客户端后没有常驻记录服务。
+When the local client supports and trusts project hooks, `SessionStart` prompts you to resume work. If writes remain unfinished, `Stop` requests at most one continuation. Hooks cannot detect changes that were never registered or guarantee a save before an abrupt exit. No recording service runs after the client closes.
 
-发生中断时，先核对 `Writing` 中的记录及真实文件差异，再决定是否继续。不得手动清空标记来绕过校验。简报刷新失败时保留原版本信息，报告失效范围。
+After an interruption, compare the records in `Writing` with the actual file changes before deciding whether to continue. Never clear the marker manually to bypass validation. If refreshing the brief fails, keep the original version information and report which parts are stale.
 
-**接入验收。** 在新会话中进行只读检查。接手者应能定位当前构建、最近失败的方案、开发者保留的文件和下一步操作。再以一次实际任务验证索引、交接和简报是否同步。
+**Testing the setup.** Start a new session and run a read-only check. A new contributor should be able to locate the current build, the most recent failed approach, files reserved by the developer and the next action. Then verify that the index, handoff and brief stay synchronized during a real task.
 
-**参考资料**　[OpenAI 官方项目指令指南](https://learn.chatgpt.com/docs/agent-configuration/agents-md)　·　[OpenAI Hooks](https://learn.chatgpt.com/docs/hooks)　·　[项目技能](https://learn.chatgpt.com/docs/build-skills)
+**Resources**　[OpenAI project instructions guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)　·　[OpenAI Hooks](https://learn.chatgpt.com/docs/hooks)　·　[Project skills](https://learn.chatgpt.com/docs/build-skills)
 
-### 1.6　配置与调度
+### 1.6　Configuration and delegation
 
-| 配置 | 生效范围 | 维护约束 |
+| Configuration | Scope | Maintenance |
 |---|---|---|
-| `.codex/config.toml` | 当前项目可用的代理配置 | 预置同一会话至多 3 个子线程，主线程沿用客户端选择。先确认加载环境 |
-| `.codex/agents/*.toml` | 使用对应名称时加载的岗位定义 | 核对名称、描述、模型、推理强度、职责和返回格式。与 `Team.md` 及第二册的清单同步 |
-| `.codex/hooks.json` | 受支持且已受信的项目会话 | 本地调用 `node Studio/memory.cjs hook`。处理程序仅匹配项目根，重复停止调用有保护 |
-| `.agents/skills/unity-studio-workflow/SKILL.md` | 实际项目工作的执行程序 | 只描述操作顺序。具体字段与章节来自资料目录 |
+| `.codex/config.toml` | Agent configuration available in this project | Preset for up to 3 child threads per session. The main thread uses the client's selection. Verify which environment loads the configuration first |
+| `.codex/agents/*.toml` | Role definition loaded when that name is used | Check name, description, model, reasoning effort, duties and return format. Keep `Team.md` and the list in Volume II in sync |
+| `.codex/hooks.json` | Supported, trusted project sessions | Runs `node Studio/memory.cjs hook` locally. The handler matches only the project root and guards against repeated stop calls |
+| `.agents/skills/unity-studio-workflow/SKILL.md` | Procedures for actual project work | Describes the order of operations. Fields and sections come from the document catalog |
 
-角色档位使用 `low`、`medium`、`high`、`xhigh`。上下文、写入权限和可用模型取决于实际运行环境。操作规则需要由负责人核查，角色声明不能替代系统级文件权限。客户端不支持委派时由主 Agent 独立执行，说明实际执行者和缺少的独立复核。
+Role effort levels are `low`, `medium`, `high` and `xhigh`. Context, write access and available models depend on the runtime environment. The person responsible must verify operating rules. Role descriptions cannot enforce system-level file permissions. If the client lacks delegation support, the lead agent works alone and reports who performed the work and which independent checks were unavailable.
 
-## 02　评审与同步机制
+## 02　Review and synchronization
 
-### 2.1　索引如何选择材料
+### 2.1　How the index selects documents
 
-先从 `Stage`、`Track` 取得本阶段的主要资料，再合并继承记录、`Also` 及模式触发项。第 01 至 03 阶段的目标取 `Revision`，其余取 `Version`。下表中的编号可替换，直接资料的 `Basis` 或 T 的 `Version` 必须匹配当前目标。技术基线以索引中的文字核对。
+Start with `Stage` and `Track` to identify primary documents. Add inherited records, `Also` references and anything required by the mode. Stages 01–03 target `Revision`, later stages target `Version`. Substitute actual IDs in the table. A primary document's `Basis` or a T's `Version` must match the current target. Check the technical baseline against the text in the index.
 
-| 阶段 | 轻量直接资料 | 标准直接资料 | 共同或附加条件 |
+| Stage | Minimal track primary documents | Standard track primary documents | Shared or additional conditions |
 |---|---|---|---|
-| 01 | gdd | gdd | Review 为 -，模式允许待定 |
-| 02 | gdd | map | Review 为 -，确认实际模式 |
-| 03 | baseline | arch | Review 为 -，记录可复现环境 |
-| 04 | T4、play/P1、slice/S1 三选一 | play/P1、slice/S1 二选一 | 标准另查 roadmap。多人切片或扩量另查 multi |
-| 05 | T5 | T5 | 多人另查 multi |
-| 06 | T6 或 polish/F1 | polish/F1 | 多人另查 multi 和目标规模结果 |
-| 07 | release/RC1 | release/RC1 | 多人同 06，实际交付单独确认 |
+| 01 | gdd | gdd | Review is -. Mode may be undecided |
+| 02 | gdd | map | Review is -. Confirm the actual mode |
+| 03 | baseline | arch | Review is -. Record a reproducible environment |
+| 04 | One of T4, play/P1 or slice/S1 | Either play/P1 or slice/S1 | Standard also checks roadmap. Multiplayer slices or scale-up also require multi |
+| 05 | T5 | T5 | Multiplayer also requires multi |
+| 06 | T6 or polish/F1 | polish/F1 | Multiplayer also requires multi and results at target player count |
+| 07 | release/RC1 | release/RC1 | Same multiplayer requirements as 06. Confirm actual delivery separately |
 
-从 02 复用 gdd，从 04 复用 Baseline。标准路径从 03、04、05 起依次追加 map、arch、roadmap。附加页会检查存在性、章节、日期和适用版本是否已填。其版本与当前工作的兼容性须由负责人复核。`Also` 收录专业页引用，例如 `system/scoring, art`。T 与 D 按各自的任务和决定机制关联。
+Reuse gdd from 02 and Baseline from 04. The standard track adds map from 03, arch from 04 and roadmap from 05. Checks cover the presence of additional documents, their sections, dates and applicable versions. The owner must check compatibility with the current work. `Also` holds specialist references such as `system/scoring, art`. T and D records link through their own task and decision mechanisms.
 
-`new` 与 `open` 会先登记 Writing。后四阶段的 Review 为空且类型合适时，工具可填入第一个匹配项。打开额外专业页，或轻量下使用 map、arch、roadmap，工具会相应加入 Also。切换对象须核对实际指向，尤其是从 T 改为独立试玩、由试玩转为切片时。工具不会自动替换已有 Review，也不会替人整理 Sources。
+`new` and `open` register Writing first. In the last four stages, if Review is empty and the type is suitable, the tool can fill in the first match. Opening an extra specialist document or using map, arch or roadmap on the minimal track adds it to Also as appropriate. Verify what Review points to whenever you switch targets, especially from a T to a standalone playtest or from a playtest to a slice. The tool leaves an existing Review and the organization of Sources to you.
 
-### 2.2　从开工到评审
+### 2.2　From starting work to review
 
-| 操作 | 自动核查 | 仍须人工或主 Agent 核查 |
+| Operation | Automatic checks | Checks for a person or the lead agent |
 |---|---|---|
-| `ready T1` | 任务活跃、开工字段、显式 D 依赖及部分前序条件 | 分支现场、授权余量、排他写入、设备和外部依赖 |
-| `finish` | 记录关联、决定链、索引与简报同步 | 原始事实、变更说明、风险和日期 |
-| `check` | 收尾是否完成，登记与派生内容是否一致 | 真实资产、测试是否确实运行、证据是否属于本版 |
-| `assess ready` | 重新计算本轮依据，仍有阻断时拒绝设为可送审 | 负责人先读原件，对照用例，处理未测和已知失败 |
-| `review` | 列出材料、缺口、限制与签收状态 | 评审体验、核对许可、决定范围 |
+| `ready T1` | Active task, starting fields, explicit D dependencies and some prerequisites | Branch state, remaining authorization, exclusive write access, devices and external dependencies |
+| `finish` | Record links, decision chains and synchronization of index and brief | Original facts, change descriptions, risks and dates |
+| `check` | Completion of the save cycle and agreement between registered and derived content | Actual assets, whether tests ran and whether evidence applies to this version |
+| `assess ready` | Recompute the current basis and reject readiness if blockers remain | First read the originals, compare against cases and address untested items and known failures |
+| `review` | List documents, gaps, restrictions and acceptance status | Evaluate the experience, check permissions and decide scope |
 
-`assess failed` 用于必要验证已经失败，`assess concerns` 用于尚存风险，`assess unassessed` 清除当前评估。工具先判失败，再判资料缺失、失效或未评估，再判风险，最后判可送审。待决定事项可以只限制受影响工作。请同时阅读限制与结论。
+Use `assess failed` when required verification has failed, `assess concerns` for remaining risks and `assess unassessed` to clear the current assessment. The tool checks first for failure, then missing, stale or unassessed material, then risk and finally readiness for review. Pending decisions may restrict only the affected work. Read the restrictions alongside the conclusion.
 
-**版本指纹**　计算输入包括阶段、路径档位、扩量引用、版本、修订、评审指向、附加引用、模式、多人记录、本轮查阅的材料正文或基线及决定的关键字段。决定参与项为 ID、State、Version、Choice、Impact、Evidence、Action、Supersedes。签收原文、简报叙述、任意未登记文件、Unity 工程差异及外部包没有整体纳入。资料修改后先保存，核对真实证据再重新评估。指纹相同仍可能需要实机复测。
+**Version fingerprint**　Inputs include stage, track, scale-up reference, version, revision, review target, additional references, mode, multiplayer records, the text of documents or baseline consulted in this review, and key decision fields. Decision fields include ID, State, Version, Choice, Impact, Evidence, Action and Supersedes. The fingerprint does not comprehensively cover original acceptance text, brief narratives, arbitrary unregistered files, Unity project changes or external packages. Save edited documents, check the actual evidence and reassess. Even an unchanged fingerprint may require another device test.
 
-### 2.3　状态回写和历史
+### 2.3　Status updates and history
 
-1. 任务按 `active → review → done` 管理，受阻设 `blocked`，解除后恢复实际状态。`Active` 包含所有未 done 的 T，`Pending` 汇总 proposed 的 D。`Latest` 只能用来定位近期任务。
-2. `finish` 先计算报告内容，再按 `brief/brief.json`、`brief/Brief.html`、`PROJECT.md` 的顺序写入并复查。成功时 Writing 回到 `-`。保存是多文件操作，中断时仍要检查工作区。
-3. 阶段历史按日期追加六列，阶段号为 1 到 7 的单个数字。列内避免竖线。每阶段以最后有效行为准。写入早期阶段记录后，更晚阶段的原签收留在历史中，当前视图需重新建立。轻量允许 02、03 没有独立记录。已有暂停或重开仍须处理。04 及以后的 limited 不能支撑进入后续阶段。
-4. 有限签收写清接受范围、剩余缺口、操作上限和停点。提出 D 后沿用原编号处理。完整替代时旧记录设 superseded，唯一生效后继用 Supersedes 指向旧号。链不能成环。扩量和撤销合计最多一个处于 accepted 的有效决定。
+1. Tasks follow `active → review → done`. Set a blocked task to `blocked` and restore its actual status when cleared. `Active` includes every T that is not done. `Pending` lists proposed D records. Use `Latest` only to find recent tasks.
+2. `finish` computes report content, writes `brief/brief.json`, `brief/Brief.html` and `PROJECT.md` in that order, then checks them again. On success, Writing returns to `-`. Saving spans multiple files, so inspect the workspace after an interruption.
+3. Append six columns to stage history in date order. Use one digit from 1 to 7 for the stage. Avoid vertical bars within columns. The last valid row for each stage takes precedence. Adding an entry for an earlier stage preserves later acceptances in history but requires rebuilding the current view. The minimal track allows 02 and 03 to lack separate records. Address any existing holds or reopenings. From 04 onward, limited acceptance cannot support advancement.
+4. For limited acceptance, specify the accepted scope, remaining gaps, operating limits and stopping point. Keep the same D number after proposing a decision. For a complete replacement, set the old record to superseded and point the single effective successor's Supersedes at its ID. Cycles are forbidden. At most one effective decision across scale-up and revocation can be accepted.
 
-### 2.4　简报输入与多人判定
+### 2.4　Brief inputs and multiplayer criteria
 
-`brief/brief.json` 维护可核实的中文叙述。`finish` 从索引产生 stage、version，从 D 产生 asks、history，从评估及阶段历史产生 reviews、workflow。以下均为字段示例，需合并到现有输入。不得将教学数据标记 `sample: true` 用于项目保存。
+Maintain a verifiable narrative in `brief/brief.json`. The original template uses Chinese by default. `finish` derives stage and version from the index, asks and history from D records, and reviews and workflow from the assessment and stage history. Merge the examples below into existing input. Never use the teaching flag `sample: true` for project saves.
 
 ```json
 {
-  "changes": ["旧请求不再改变新局分数。"],
-  "time": [{"name":"核验重开","when":"双端到场","min":5,"max":10}],
-  "wait": "第二台设备和搭档",
+  "changes": ["Old requests no longer change the score in a new round."],
+  "time": [{"name":"Check restart","when":"Both clients available","min":5,"max":10}],
+  "wait": "Second device and partner",
   "areas": [{
-    "area":"计分", "owner":"玩法程序", "state":"待验收",
-    "done":"同局重复提交只加一次", "next":"复查重开发送顺序",
-    "evidence":"T3 · V5 · 双端日志", "gap":"跨机未测"
+    "area":"Scoring", "owner":"Gameplay engineer", "state":"待验收",
+    "done":"Duplicate submissions score once per round", "next":"Check send order on restart",
+    "evidence":"T3 · V5 · logs from both clients", "gap":"Separate machines untested"
   }]
 }
 ```
 
-每项人工时间按非负整数分钟记录，等待另列。未知用 `null`，无需人工操作用 `[]`，有待决定却无时间条目时同步可将空数组改为未知。区域状态使用受阻、待验收、进行中、待开始、已验收。签收要有证据。
+Record human time in nonnegative whole minutes per item. List waiting separately. Use `null` for unknown time and `[]` when no human action is needed. If a decision is pending and no time entry exists, synchronization may change an empty array to unknown. Area states are 受阻 (blocked), 待验收 (awaiting acceptance), 进行中 (in progress), 待开始 (pending) and 已验收 (accepted). Acceptance requires evidence.
 
 ```json
 {
   "multi": {
     "minimum":2, "target":4, "people":1, "bots":1, "rounds":2,
-    "need":"两人分别操作不同角色，换位复测。",
-    "tech":{"version":"V5","result":"通过","id":"T3","note":"本机双进程一致。"},
-    "human":{"version":"V5","result":"未测","id":"","note":"只有一名真人。"},
-    "scale":{"version":"V5","result":"未测","id":"","note":"四人目标环境未测。"}
+    "need":"Two people control different roles, then switch roles and retest.",
+    "tech":{"version":"V5","result":"通过","id":"T3","note":"Two local processes agree."},
+    "human":{"version":"V5","result":"未测","id":"","note":"Only one human present."},
+    "scale":{"version":"V5","result":"未测","id":"","note":"Target environment with four players untested."}
   }
 }
 ```
 
-观察状态使用通过、失败、未测或待复核。通过需要版本一致、有定位编号和说明。minimum 至少为 2，target 不小于 minimum。以同一场有效组合的不同真人计数，记录需要的角色和正数局数。多人 04 的切片或扩量、05 起的评审要求技术和最小真人验证。06 起另需达到目标人数并通过目标环境验证。换版复核相关结果及计数，禁止不同场次相加。
+Observation states are 通过 (passed), 失败 (failed), 未测 (untested) and 待复核 (pending review). A pass requires a matching version, traceable ID and explanation. minimum must be at least 2 and target at least minimum. Count distinct humans in one valid session, recording required roles and a positive round count. Multiplayer slices or scale-up in 04 and reviews from 05 require technical verification and a test with the minimum number of humans. From 06, also reach the target player count and pass in the target environment. Recheck results and counts when changing versions. Never add participants from separate sessions.
 
-**两个规模字段**　`multi.scale` 记录目标人数实测。`PROJECT.md` 的 `Scale` 用于批量生产授权，通常为 `-`。后者须关联已接受且 Action 为 scale 的 D。04 绑定当次切片版本。05 起绑定当前有效的 04 accepted 版本。还须人工核实该版确为批准样件、尚余额度和返工边界。工具不会自动扣减数量或授予发行权限。
+**Two meanings of scale**　`multi.scale` records tests at target player count. `Scale` in `PROJECT.md` records batch production authorization and normally contains `-`. It must point to an accepted D with Action set to scale. In 04, link to the slice version under review. From 05, link to the currently valid accepted version from 04. Manually confirm that this was the approved sample, check remaining allowance and verify rework limits. The tool neither deducts quantities automatically nor grants release permission.
 
-## 03　文档规范速查
+## 03　Document specifications at a glance
 
-### 3.1　格式和维护责任
+### 3.1　Format and maintenance responsibilities
 
-**运行约定**　所有资料使用 UTF-8，文件名和键保持稳定。中文或英文正文均可，原始命令、错误信息、版本号与批准引文保留原文。主 Agent 是正式记录的唯一写入者。下列岗位指内容提供方。
+**Conventions**　Use UTF-8 for every document. Keep filenames and keys stable. Write prose in English or Chinese and preserve original commands, errors, version numbers and quoted approvals verbatim. Only the lead agent writes official records. Roles listed below supply the content.
 
-**专业页**　首页用唯一的 `Basis: 适用版本` 和 `Updated: YYYY-MM-DD`。保留模板生成的二级标题，每节写一句或一张小表即可。设计、系统索引、架构与路线图以 Revision 标识适用基线。实验、试玩、样件、打磨、候选按实际对象编号。未知项需写明缺口、影响和复测方式。未测事实不会因填满字段而通过。
+**Specialist documents**　Start with one `Basis: applicable-version` and one `Updated: YYYY-MM-DD`. Keep the generated level-two headings exactly as written. English translations below explain the Chinese headings. A sentence or small table per section is enough. Use Revision for the design, systems index, architecture and roadmap baseline. Identify experiments, playtests, samples, polish passes and candidates by actual ID. For unknowns, state the gap, impact and retest method. Filling in fields cannot establish a pass for an untested claim.
 
-**资料引用**　命令中的 `{id}` 由 Agent 替换为实际标识，例如 `play/P1`、`system/scoring`。专业页标识由 1 至 48 个 ASCII 字母、数字、短横线或下划线组成，以字母或数字开头，避开设备保留名。T、D 只使用大写字母加数字。编号在所有工作区唯一，不用数字大小推断阶段。同一实验的重试可追加，新版本的独立证据保留原件。
+**References**　The agent replaces `{id}` in commands with an actual ID, as in `play/P1` or `system/scoring`. Specialist IDs contain 1–48 ASCII letters, digits, hyphens or underscores and start with a letter or digit. Avoid reserved device names. T and D IDs use only the uppercase letter followed by digits. Keep IDs unique across workspaces and never infer the stage from the number. Append retries of the same experiment and keep originals when recording separate evidence for a new version.
 
-**索引与权限**　`Review` 指本次评审对象。`Also` 只列本轮需要核对的附加资料，用英文逗号分隔。没有引用用 `-`。首次建立后登记 Sources。当前稿在改动前用 `open`，正文写在原文件。正式授权需要原始来源，日期或确认边界不能从模型判断生成。模板只检查已登记的资料。
+**Index and permissions**　`Review` identifies the current target. `Also` lists only additional documents required for this review, separated by ASCII commas. Use `-` for no references. Register new documents in Sources. Use `open` before editing a draft and write in the original file. Formal authorization requires an original source. Never infer dates or approval boundaries from model judgment. The template checks only registered documents.
 
-**旧项目**　已有等效原件先保留。按节迁移到约定结构，或在 Sources 列出旧路径并人工核验。脚本只认规定路径和格式。未迁移项目应报告工具的未评估状态，禁止伪造空白副本绕过检查。
+**Existing projects**　Keep equivalent originals. Migrate section by section to the standard structure or list old paths in Sources and verify them manually. Scripts recognize only the prescribed paths and formats. Report unmigrated projects as unassessed by the tools. Never create empty duplicates to bypass checks.
 
-### 3.2　项目索引（index）
+### 3.2　Project index (index)
 
-**位置**　`PROJECT.md`　·　**内容提供**　主 Agent
+**Location**　`PROJECT.md`　·　**Contributor**　Lead agent
 
-**触发**　启动时已有。每次接手只读本页及命中的资料。　**先读**　实际工作区、适用规则、有效确认与最新证据。
+**When to use**　Present from the start. When resuming, read only this page and relevant documents.　**Read first**　Actual workspace, applicable rules, valid confirmations and latest evidence.
 
-**格式**　固定键与五段简述，正文以当前事实和资料路径为主。
+**Format**　Fixed keys and five short sections focused on current facts and document paths.
 
 ```bash
 node Studio/memory.cjs spec index
 ```
 
-| 字段或分段 | 必需内容与适用条件 |
+| Field or section | Required content and conditions |
 |---|---|
-| `Stage` | 阶段号 1 至 7，工作位置与签收状态分开。 |
-| `Revision` | 当前设计或架构基线 ID，例如 G1，未形成时为 -。 |
-| `Version` | 当前可重复实验或构建 ID，没有时填未构建。 |
-| `Review` | 01–03 填 -。04 用 play/P1 或 slice/S1，轻量也可用 T4。05 用 T5。06 用 polish/F1，轻量也可用 T6。07 用 release/RC1。编号仅为示例。 |
-| `Also` | 本轮还必须检查的条件资料引用，例如 art, system/score。没有则为 -。 |
-| `Assessment` | unassessed 或由 assess 写入的 failed、concerns、ready 和资料指纹。新一轮重置。 |
-| `Active` | 未完成的 T 列表。 |
-| `Pending` | 待决定的 D 列表。 |
-| `Latest` | 本次收尾的 Writing 列表中最后一个 T。没有 T 时保留原值。 |
-| `Writing` | 进行中的写入编号，含 T、D 与专业文档引用。 |
-| `Direction` | 已知方向和未证假设，链接 GDD。 |
-| `Current` | 当前结果、负责人、边界、证据、人工保留项、下一步与停止条件。 |
-| `Baseline` | 仓库根、Unity 根、版本环境、分支或快照及已验证的入口。 |
-| `Sources` | 当前规则、有效决定及资料路径。旧总表用路径、章节及原编号。 |
-| `Stage history` | 按日期追加阶段、版本、结论、来源与批准范围、缺口和停止条件。 |
-| `Track` | minimal 或 standard。默认 minimal，按跨系统依赖和交付风险选择。 |
-| `Scale` | 未申请批量时为 -。准备扩量时指向一个有效的 D 编号，实际批准与证据必须复核。 |
+| `Stage` | Stage number 1–7. Keep work position separate from acceptance status. |
+| `Revision` | Current design or architecture baseline ID, such as G1. Use - until established. |
+| `Version` | Current reproducible experiment or build ID. Use 未构建 (not built) if none exists. |
+| `Review` | Use - for 01–03. For 04 use play/P1 or slice/S1, or T4 on the minimal track. Use T5 for 05. For 06 use polish/F1, or T6 on the minimal track. For 07 use release/RC1. IDs are examples. |
+| `Also` | Additional required references for this review, such as art, system/score. Use - for none. |
+| `Assessment` | unassessed or a status of failed, concerns or ready with the document fingerprint written by assess. Reset for a new review. |
+| `Active` | List of unfinished T records. |
+| `Pending` | List of D records awaiting decisions. |
+| `Latest` | Last T in the Writing list at completion of this save cycle. Keep the previous value if there is no T. |
+| `Writing` | IDs of writes in progress, including T, D and specialist references. |
+| `Direction` | Known direction and unproven assumptions, with a link to the GDD. |
+| `Current` | Current result, owner, boundaries, evidence, items reserved for people, next step and stopping conditions. |
+| `Baseline` | Repository root, Unity root, environment versions, branch or snapshot and verified entry points. |
+| `Sources` | Current rules, effective decisions and document paths. For legacy master lists, include path, section and original ID. |
+| `Stage history` | Append by date with stage, version, outcome, source and approved scope, gaps and stopping conditions. |
+| `Track` | minimal or standard. Default to minimal. Choose based on cross-system dependencies and delivery risk. |
+| `Scale` | Use - until requesting batch production. To scale up, point to a valid D and verify the actual approval and evidence. |
 
-**更新**　目标、版本、范围、依赖、验收或交接变化时。
+**Updates**　Update when objectives, versions, scope, dependencies, acceptance or handoff change.
 
-**不应写入**　长日志、远期计划细节、原始素材、完整需求或全部决定。
+**Avoid**　Long logs, detailed long-term plans, raw assets, complete requirements or a full decision archive.
 
-**合格片段**　Stage 为 4，Version 为 P2，Review 为 play/P2。上一构建 P1 的结论仅作参照。
+**Example**　Stage is 4, Version is P2 and Review is play/P2. Results from the previous build P1 are for reference only.
 
-### 3.3　任务交接与生产批次（task）
+### 3.3　Task handoffs and production batches (task)
 
-**位置**　`Docs/Handoffs/{id}.md`　·　**内容提供**　主 Agent
+**Location**　`Docs/Handoffs/{id}.md`　·　**Contributor**　Lead agent
 
-**触发**　独立暂停、复验或分派的工作。轻量模式的原型、生产和打磨可各复用一张 T。　**先读**　PROJECT、相关规则与 D、实际基线和待接手变更。
+**When to use**　Work that can be paused, retested or delegated independently. On the minimal track, prototype, production and polish can each reuse a single T.　**Read first**　PROJECT, relevant rules and D records, actual baseline and changes to take over.
 
-**格式**　固定英文单行键加 Timeline。一次失败或回复沿用原 T。
+**Format**　Fixed single-line English keys and a Timeline. Keep the same T after a failure or reply.
 
 ```bash
 node Studio/memory.cjs spec task
 node Studio/memory.cjs open T4
 ```
 
-| 字段或分段 | 必需内容与适用条件 |
+| Field or section | Required content and conditions |
 |---|---|
-| `ID` | T 加数字，与文件名一致。 |
-| `State` | active、blocked、review 或 done。按真实进度填写。 |
-| `Updated` | 最近一次保存日期 YYYY-MM-DD。 |
-| `Version` | 被验证的构建或原型 ID，未生成时写未构建。 |
-| `Owner` | 集成负责人及必要协作者。 |
-| `Goal` | 一句可观察结果。 |
-| `Scope` | 范围、不做项、允许路径和人工保留路径。 |
-| `Criteria` | 预期、反例、依赖、停止条件。打磨阶段列保留项和删减边界。 |
-| `Baseline` | 提交或快照、最后成功版本与入口。 |
-| `Worktree` | 分支、目录、暂存、未提交和未跟踪状态。 |
-| `Changes` | 实际改动路径与影响，生产批次写明数量及单位成本。 |
-| `Checks` | 入口、环境、期望、实际、回归、未测、证据。打磨阶段逐项核对保留项和完整路径。 |
-| `Attempts` | 失败尝试及原因，无则明确写无。 |
-| `Risks` | 缺口、阻断、剩余投入与复查条件。 |
-| `Decisions` | 独立 D 文件编号，英文逗号分隔，无则填 -。 |
-| `Next` | 下一位接手者可重复的首个动作与下一次停点。 |
-| `Recovery` | 具体恢复点、撤回步骤和复查入口。 |
+| `ID` | T followed by digits, matching the filename. |
+| `State` | active, blocked, review or done, reflecting actual progress. |
+| `Updated` | Last save date in YYYY-MM-DD format. |
+| `Version` | Build or prototype under test. Use 未构建 (not built) until created. |
+| `Owner` | Integration lead and necessary collaborators. |
+| `Goal` | One observable outcome in one sentence. |
+| `Scope` | Scope, exclusions, permitted paths and paths reserved for people. |
+| `Criteria` | Expectations, counterexamples, dependencies and stopping conditions. During polish, list commitments to keep and limits on cuts. |
+| `Baseline` | Commit or snapshot, last successful version and entry point. |
+| `Worktree` | Branch, directory, staging status, uncommitted changes and untracked files. |
+| `Changes` | Actual paths changed and impact. Include quantity and unit cost for production batches. |
+| `Checks` | Entry point, environment, expectations, results, regressions, untested cases and evidence. During polish, check each commitment and the entire flow. |
+| `Attempts` | Failed attempts and reasons. Explicitly state when none occurred. |
+| `Risks` | Gaps, blockers, remaining effort and conditions for review. |
+| `Decisions` | Standalone D file IDs separated by ASCII commas. Use - for none. |
+| `Next` | First reproducible action for the next contributor and the next stopping point. |
+| `Recovery` | Specific restore point, rollback steps and verification entry point. |
 
-**更新**　中断、失败、交接、证据变化、合并、受阻和交付时。完成后保留文件。
+**Updates**　Update after interruptions, failures, handoffs, evidence changes, merges, blockers and deliveries. Keep completed files.
 
-**不应写入**　聊天记录、全部日志、未验证的完成声明、重复 GDD、替制作人授权。
+**Avoid**　Chat transcripts, full logs, unverified completion claims, duplicate GDD content or granting permission on the producer's behalf.
 
-**合格片段**　T6 只增加一间房。完成标准是旧房和新房都能重开。实测旧房回归失败，保留阻断状态。
+**Example**　T6 adds just one room. Both old and new rooms must restart. The old room failed regression testing, so the task remains blocked.
 
-### 3.4　正式决定与专项授权（decision）
+### 3.4　Formal decisions and specific authorizations (decision)
 
-**位置**　`Docs/Decisions/{id}.md`　·　**内容提供**　主 Agent 记录，实际决定人确认
+**Location**　`Docs/Decisions/{id}.md`　·　**Contributor**　Lead agent records the decision, actual decision-maker confirms it
 
-**触发**　影响多个任务、代价大或需可追溯授权时。普通澄清直接更新规则。　**先读**　现行规则、最近明确答复、相邻决定及后续修订。
+**When to use**　A choice affects several tasks, carries high costs or needs traceable authorization. Update rules directly for ordinary clarifications.　**Read first**　Current rules, latest explicit response, related decisions and subsequent amendments.
 
-**格式**　固定单行键加 Timeline。提案沿用同一编号解决。
+**Format**　Fixed single-line keys and a Timeline. Resolve a proposal under its original ID.
 
 ```bash
 node Studio/memory.cjs spec decision
 node Studio/memory.cjs open D01
 ```
 
-| 字段或分段 | 必需内容与适用条件 |
+| Field or section | Required content and conditions |
 |---|---|
-| `ID` | D 加数字，与文件名一致。 |
-| `State` | proposed、accepted、rejected 或 superseded。 |
-| `Date` | 当前状态日期 YYYY-MM-DD。 |
-| `Version` | 适用设计修订或构建。扩量与对外交付绑定明确版本。 |
-| `Title` | 一个可独立反转的问题或授权。 |
-| `Options` | 可行选项、成本和维持现状的影响。 |
-| `Choice` | 提案写建议。已决写实际选择及边界。 |
-| `Reason` | 取舍依据和为什么不选另一项。 |
-| `Impact` | 受影响的内容、限制、风险、未决定的后果。 |
-| `Revisit` | 重新评估的信号或失效条件。 |
-| `Owner` | 实际决定人。专项授权写制作人。 |
-| `Evidence` | 原话或可定位的明确来源。待定如实写待确认。 |
-| `By` | 最晚安全决定节点，已决写当时节点。 |
-| `Action` | decision、scale、revoke 或 release，分别表示普通决定、扩量、撤销扩量、特定交付授权。 |
-| `Supersedes` | 完整替代的 D 编号，无则填 -。部分修改放入双方 Timeline。 |
+| `ID` | D followed by digits, matching the filename. |
+| `State` | proposed, accepted, rejected or superseded. |
+| `Date` | Date of the current state in YYYY-MM-DD format. |
+| `Version` | Applicable design revision or build. Tie scale-up and external delivery to a specific version. |
+| `Title` | One independently reversible question or authorization. |
+| `Options` | Viable options, costs and consequences of keeping the status quo. |
+| `Choice` | Recommendation for a proposal. Actual choice and limits for a resolved decision. |
+| `Reason` | Basis for the trade-off and why the alternative was declined. |
+| `Impact` | Affected content, restrictions, risks and consequences of leaving the decision open. |
+| `Revisit` | Signals for reassessment or conditions that invalidate the decision. |
+| `Owner` | Actual decision-maker. Name the producer for specific authorizations. |
+| `Evidence` | Exact words or a traceable explicit source. Mark pending confirmation honestly. |
+| `By` | Latest safe decision point. For a resolved decision, record the point at the time. |
+| `Action` | decision, scale, revoke or release for an ordinary decision, scale-up, withdrawal of scale-up or specific delivery authorization, respectively. |
+| `Supersedes` | ID of the D fully replaced, or - for none. Record partial changes in both Timelines. |
 
-**更新**　解决、否决、修订、撤回时保留原始依据，并复核受影响任务与测试。
+**Updates**　Preserve the original basis when resolving, rejecting, revising or withdrawing. Recheck affected tasks and tests.
 
-**不应写入**　每个问答单独立项、以沉默替代批准、用通用许可代替费用或外发授权。
+**Avoid**　A separate record for every exchange, taking silence as consent or treating general permission as authorization for spending or external transfer.
 
-**合格片段**　D02 只允许按 V5 样件新增两间房。单件返工超过既定上限应重新评审。
+**Example**　D02 permits only two more rooms based on sample V5. Review again if rework per room exceeds the agreed limit.
 
-### 3.5　制作人简报（brief）
+### 3.5　Producer brief (brief)
 
-**位置**　`brief/brief.json`　·　**内容提供**　主 Agent
+**Location**　`brief/brief.json`　·　**Contributor**　Lead agent
 
-**触发**　初始即有空白页。出现有效进展、决定、风险或验收时刷新。　**先读**　阶段历史、T、D、运行证据和下一步所需人工参与。
+**When to use**　A blank page exists initially. Refresh it for meaningful progress, decisions, risks or acceptance.　**Read first**　Stage history, T and D records, runtime evidence and human participation needed next.
 
-**格式**　UTF-8 JSON 输入，生成离线 Brief.html。字段约定见 brief/README.md。
+**Format**　UTF-8 JSON input generates the offline Brief.html. See brief/README.md for field conventions.
 
 ```bash
 node Studio/memory.cjs spec brief
 ```
 
-| 字段或分段 | 必需内容与适用条件 |
+| Field or section | Required content and conditions |
 |---|---|
-| `name` | 简短游戏名。 |
-| `mode` | 待定、单人、同机多人、实时联网、异步多人。 |
-| `date` | 事实核对日期，初始可写待更新。 |
-| `summary` | 一句成果和最重要的限制。 |
-| `goal` | 这次评审要观察什么。 |
-| `time` | 个人投入区间和触发条件，未知填 null。 |
-| `wait` | 可选。等待设备、参与者或外部回执的条件。 |
-| `areas` | 按区域列状态、成果、证据、缺口、负责人和下一步。 |
-| `changes` | 与上一版的关键差别。 |
-| `try` | 试玩入口和操作步骤，尚不可玩写清原因。 |
-| `next` | 下一步、需要的决定和停止条件。 |
-| `multi` | 仅多人模式。角色、真人、局数及技术、互动、规模证据。 |
-| `生成字段` | stage、version、asks、history、reviews、workflow 由 finish 同步，保留来源。 |
+| `name` | Short game title. |
+| `mode` | 待定 (undecided), 单人 (single-player), 同机多人 (local multiplayer), 实时联网 (real-time online) or 异步多人 (asynchronous multiplayer). |
+| `date` | Date the facts were checked. Initially, 待更新 (pending update) is allowed. |
+| `summary` | One sentence covering the result and most important limitation. |
+| `goal` | What to observe during this review. |
+| `time` | Personal time range and trigger conditions. Use null if unknown. |
+| `wait` | Optional. Conditions for waiting on equipment, participants or external receipts. |
+| `areas` | Status, outcome, evidence, gap, owner and next step by area. |
+| `changes` | Key differences from the previous version. |
+| `try` | Playtest entry point and instructions. Explain why if still unplayable. |
+| `next` | Next action, decisions needed and stopping conditions. |
+| `multi` | Multiplayer only. Roles, human players, rounds and evidence for technical behavior, interaction and target scale. |
+| Derived fields (`生成字段`) | finish synchronizes stage, version, asks, history, reviews and workflow. Keep their sources. |
 
-**更新**　转阶段、构建变更、阻断、签收、撤回、未测状态变化时。
+**Updates**　Update at stage transitions, build changes, blockers, acceptance, revocation and changes to untested status.
 
-**不应写入**　逐行日志、工作区隐私、未确认的百分比、日历、令牌、隐藏影响判断的风险。
+**Avoid**　Line-by-line logs, private workspace details, unconfirmed percentages, calendars, tokens or hiding risks that affect judgment.
 
-**合格片段**　交付可运行，真人配合仍未测。需要 15 至 25 分钟双人短测，搭档到场后进行。
+**Example**　The build runs. Human cooperation remains untested. Allow 15–25 minutes for a short two-player test once the partner arrives.
 
-### 3.6　一页游戏设计（gdd）
+### 3.6　One-page game design (gdd)
 
-**位置**　`Docs/Design/GDD.md`　·　**内容提供**　玩法设计
+**Location**　`Docs/Design/GDD.md`　·　**Contributor**　Game designer
 
-**触发**　第 01 阶段有一个可描述的循环后开始。方向未定可标草案。　**先读**　已确认限制、目标设备、关键决定。
+**When to use**　Start in Stage 01 when you can describe a loop. Mark it as a draft while direction remains open.　**Read first**　Confirmed constraints, target devices and key decisions.
 
-**格式**　一页，五个短段落，一项反例。
+**Format**　One page, five short sections and one counterexample.
 
 ```bash
 node Studio/memory.cjs spec gdd
 node Studio/memory.cjs new gdd
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 玩家与场景 | 谁在什么平台、以何种模式游玩，期待哪种体验。明确最小互动角色。 |
-| 一次选择 | 第一分钟看见什么、目标、动作 A 与 B、各自代价和即时反馈。 |
-| 循环与结局 | 下一次选择如何变化，何时成功、失败或结束，怎样重来，重玩动机是什么。 |
-| 范围与边界 | 区分已确认的保留项、明确避免的体验和本轮不做项。写出必要规则、未知问题与最短制作顺序。 |
-| 反例与实验 | 可观察的反证、最低成本验证、停止信号和需确认的投入。 |
+| Players and setting (玩家与场景) | Who plays, on what platform, in which mode and with what expectations? Specify the minimum roles required for interaction. |
+| One choice (一次选择) | What players see in the first minute, their goal, actions A and B, the cost of each and immediate feedback. |
+| Loop and ending (循环与结局) | How the next choice changes, when players succeed, fail or finish, how they restart and what motivates replay. |
+| Scope and boundaries (范围与边界) | Separate confirmed commitments, experiences to avoid and exclusions for this round. Include necessary rules, unknowns and the shortest production sequence. |
+| Counterexample and experiment (反例与实验) | An observable result that would disprove the idea, the cheapest test, stopping signals and commitments requiring confirmation. |
 
-**更新**　选择、玩家目标或核心反馈变化时修订。新规则影响旧实验时注明哪条结论失效。
+**Updates**　Revise when choices, player goals or core feedback change. Identify any earlier conclusions invalidated by new rules.
 
-**不应写入**　世界观长文、全部道具、数值全表、类图、聊天逐字稿、未经确认的承诺。
+**Avoid**　Long lore, complete item or balance tables, class diagrams, chat transcripts and unconfirmed commitments.
 
-**合格片段**　两人共用一扇门。若不看搭档也总能独自通行，协作假设不成立。
+**Example**　Two players share a door. If one can always pass alone without looking at the partner, the cooperation hypothesis fails.
 
-### 3.7　系统索引（map）
+### 3.7　Systems index (map)
 
-**位置**　`Docs/Design/Systems.md`　·　**内容提供**　系统设计
+**Location**　`Docs/Design/Systems.md`　·　**Contributor**　Systems designer
 
-**触发**　标准路径第 02 阶段，或规则开始共享状态时。　**先读**　一页设计、主要反例和未解决的玩法问题。
+**When to use**　Stage 02 on the standard track or when rules begin to share state.　**Read first**　One-page design, main counterexamples and unresolved gameplay questions.
 
-**格式**　一张系统表和一条调用链，详细规则链接到所属页。
+**Format**　One systems table and one call chain. Link detailed rules to their own pages.
 
 ```bash
 node Studio/memory.cjs spec map
 node Studio/memory.cjs new map
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 玩家路径 | 按一次操作写可见信息、输入、裁决和后果。 |
-| 系统与依赖 | 每行一个系统，写目的、输入、输出、依赖、状态所有者与规则入口。标出隐含的重开或失败路径。 |
-| 顺序与冲突 | 实现顺序、循环依赖、共享状态冲突、拆解或试验建议。 |
-| 关键反例 | 最重要边界、预期结果、推翻信号与复核入口。 |
+| Player flow (玩家路径) | For one action, describe visible information, input, resolution and consequences. |
+| Systems and dependencies (系统与依赖) | One row per system with purpose, inputs, outputs, dependencies, state owner and rule reference. Identify implicit restart or failure paths. |
+| Order and conflicts (顺序与冲突) | Implementation order, circular dependencies, shared state conflicts and suggested breakdowns or experiments. |
+| Key counterexample (关键反例) | Most important boundary, expected result, disconfirming signal and where to recheck. |
 
-**更新**　系统新增、合并、删减、顺序或所有权变更时更新，并核对依赖。
+**Updates**　Check dependencies whenever systems are added, combined, cut, reordered or assigned to a different owner.
 
-**不应写入**　所有类和接口、无实际关系的远期系统、重复的规则全文。
+**Avoid**　Every class and interface, unrelated future systems and duplicate copies of complete rules.
 
-**合格片段**　输入选择门，开闸影响通行，通行产生交付请求，计分只接收一次合法交付。
+**Example**　Input selects a door. Opening the gate changes passability. Passage creates a delivery request. Scoring accepts a valid delivery only once.
 
-### 3.8　技术架构（arch）
+### 3.8　Technical architecture (arch)
 
-**位置**　`Docs/Technical/Architecture.md`　·　**内容提供**　技术架构
+**Location**　`Docs/Technical/Architecture.md`　·　**Contributor**　Architect
 
-**触发**　标准路径第 03 阶段，或出现跨系统权属、联网、持久化或不可逆依赖。　**先读**　实验限制、原型、实际 Unity 版本和包锁、关键 D。
+**When to use**　Stage 03 on the standard track or when ownership spans systems, networking or persistence is needed, or dependencies become irreversible.　**Read first**　Experiment constraints, prototype, actual Unity version and package lock, and key D records.
 
-**格式**　一条完整数据流和一张边界表，附验证与回退入口。
+**Format**　One complete data flow and a table of boundaries with verification and rollback entry points.
 
 ```bash
 node Studio/memory.cjs spec arch
 node Studio/memory.cjs new arch
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 约束与取舍 | 目标平台、Unity 和包版本、性能边界、保留或丢弃的原型、依据及重大 D。 |
-| 一次数据流 | 从输入到校验、状态、表现、存储与重开，写明失败和异步顺序。 |
-| 边界与依赖 | 模块、唯一写入者、接口、允许的依赖方向、场景与 Prefab 所有者。 |
-| 验证与恢复 | 测试入口、构建或调试方法、兼容或迁移、回退点和重评条件。 |
+| Constraints and trade-offs (约束与取舍) | Target platforms, Unity and package versions, performance limits, prototypes kept or discarded, rationale and major D records. |
+| One data flow (一次数据流) | Trace input through validation, state, presentation, storage and restart. Include failure handling and asynchronous ordering. |
+| Boundaries and dependencies (边界与依赖) | Modules, sole writer, interfaces, allowed dependency directions and scene and prefab owners. |
+| Verification and recovery (验证与恢复) | Test entry point, build or debugging method, compatibility or migration, rollback point and reassessment conditions. |
 
-**更新**　依赖、状态写入权、事件时序或持久化格式改变时更新，标出受影响测试。
+**Updates**　Update when dependencies, state write authority, event timing or persistence formats change. Identify affected tests.
 
-**不应写入**　未经验证的框架清单、所有类的副本、远期平台假设、逐行实现、完整试验史。
+**Avoid**　Unverified framework lists, copies of every class, assumptions about distant platforms, line-by-line implementation and complete experiment histories.
 
-**合格片段**　输入发出交付意图，规则层判定唯一得分，UI 只显示结果。重开清空本局登记表。
+**Example**　Input signals a delivery attempt. The rules layer awards points once. The UI displays the result. Restart clears the round registry.
 
-### 3.9　原型与试玩记录（play）
+### 3.9　Prototype and playtest records (play)
 
-**位置**　`Docs/Development/Playtests/{id}.md`　·　**内容提供**　试玩研究
+**Location**　`Docs/Development/Playtests/{id}.md`　·　**Contributor**　Playtest researcher
 
-**触发**　第 04 阶段做独立试玩，或后续需要记录独立观察时。　**先读**　GDD 对应段落、上次实验、入口与设备、上次反例。
+**When to use**　A standalone playtest in Stage 04 or a later independent observation.　**Read first**　Relevant GDD passages, previous experiment, entry point and devices, and last counterexample.
 
-**格式**　一轮研究一页。计划在前，观察和解释分栏或分段。
+**Format**　One page per study round. Start with the plan and separate observations from interpretation in columns or sections.
 
 ```bash
 node Studio/memory.cjs spec play
 node Studio/memory.cjs new play/P1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 目标与入口 | 一个研究问题、观察指标、场景或构建路径、操作、结束与重开步骤。 |
-| 参与与方法 | 设备、角色、不同真人数、机器人、分控、局数和提示方式。没有真人应写实际替代方法。 |
-| 运行证据 | 功能结果、真实运行画面或录制定位、机位与 UI 可读性、导出测试分别记录，缺口明示。 |
-| 行为观察 | 按时点记录做了什么、可见后果和反例。可以只记匿名角色。 |
-| 解释与复测 | 可能解释及相反解释、不可推出的结论、下一次只改什么、观察什么。 |
+| Goal and entry point (目标与入口) | One research question, observable measures, scene or build path, controls, ending and restart steps. |
+| Participants and method (参与与方法) | Devices, roles, distinct human players, bots, split controls, rounds and prompts. If no humans participated, state the substitute method. |
+| Runtime evidence (运行证据) | Record functional results, locations of actual gameplay screenshots or recordings, camera and UI readability, and exported build tests separately. Identify gaps. |
+| Behavioral observations (行为观察) | Log actions, visible consequences and counterexamples by time. Anonymous roles are sufficient. |
+| Interpretation and retest (解释与复测) | Possible and competing explanations, conclusions the evidence cannot support, the single change to make next and what to observe. |
 
-**更新**　改玩法、输入、镜头或参与者组合后追加可比较轮次。换版本或研究目标另建。
+**Updates**　Append comparable rounds after changing gameplay, input, camera or participant mix. Create a new record for a different version or research goal.
 
-**不应写入**　只写好玩分数、引导式问题、把脚本当新人、原始个人信息、用设计图冒充运行画面。
+**Avoid**　Only a fun score, leading questions, treating scripts as new players, raw personal information or passing concept art off as gameplay.
 
-**合格片段**　第二次开门前，搬运者回头等待 6 秒。等待原因尚不确定，下一局只改开门提示。
+**Example**　Before the second door opened, the carrier turned back and waited six seconds. The reason remains unclear. Change only the door prompt next round.
 
-### 3.10　交付路线与近期任务（roadmap）
+### 3.10　Delivery roadmap and near-term tasks (roadmap)
 
-**位置**　`Docs/Development/Roadmap.md`　·　**内容提供**　主 Agent
+**Location**　`Docs/Development/Roadmap.md`　·　**Contributor**　Lead agent
 
-**触发**　标准路径第 04 阶段准备进入生产时。轻量项目在 GDD 排顺序。　**先读**　GDD 范围、架构、未结风险、制作人授权和样件成本。
+**When to use**　Preparing for production in Stage 04 on the standard track. Minimal projects record the sequence in the GDD.　**Read first**　GDD scope, architecture, outstanding risks, producer authorization and sample costs.
 
-**格式**　里程碑表和最多两张详卡。已启动的执行细节转 T，只留摘要和引用。
+**Format**　A milestone table and up to two detailed cards. Move execution details into a T once work starts, retaining a summary and reference.
 
 ```bash
 node Studio/memory.cjs spec roadmap
 node Studio/memory.cjs new roadmap
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 里程碑 | 依次列出可玩结果、先决条件、验证标准、失败时可删项和冻结条件，覆盖至交付。 |
-| 当前卡 | 一个玩家可见结果，范围与不做项、负责人、可写和保留路径、依赖、演示入口、验收与恢复。 |
-| 下一张卡 | 同上，另写触发条件。未授权时只列候选。末批写明为何没有下一张。 |
-| 风险与范围 | 剩余风险、需制作人决定的节点、授权界限和受影响的里程碑。 |
+| Milestones (里程碑) | List playable results in order through delivery, with prerequisites, verification criteria, possible cuts if a check fails and freeze conditions. |
+| Current card (当前卡) | One player-visible result, scope and exclusions, owner, writable and reserved paths, dependencies, demo entry point, acceptance and recovery. |
+| Next card (下一张卡) | Include the same details and a trigger. Until authorized, list only a candidate. Explain why there is no next card for a final batch. |
+| Risks and scope (风险与范围) | Remaining risks, points requiring producer decisions, authorization limits and affected milestones. |
 
-**更新**　交付、删减、阻塞、撤销或换负责人时滚动更新。已完成批次只留版本和结果链接。
+**Updates**　Update after delivery, cuts, blockers, withdrawal or ownership changes. Retain only versions and result links for completed batches.
 
-**不应写入**　逐日排期、无证据的百分比、无限任务树、逐文件拆单、伪造长期人日承诺。
+**Avoid**　Day-by-day schedules, unsupported percentages, endless task trees, one ticket per file or invented long-term person-day commitments.
 
-**合格片段**　先完成一个可重开的房间，确认可读性后再考虑第二个布局。两张卡不能同时改共享场景。
+**Example**　Finish one room with a working restart. Check readability before considering a second layout. The two cards cannot edit a shared scene concurrently.
 
-### 3.11　垂直切片评审（slice）
+### 3.11　Vertical slice review (slice)
 
-**位置**　`Docs/Development/Slices/{id}.md`　·　**内容提供**　主 Agent 与美术指导
+**Location**　`Docs/Development/Slices/{id}.md`　·　**Contributor**　Lead agent and art director
 
-**触发**　第 04 阶段需要证明质量可复制、管线可复用或申请扩量时。　**先读**　路线当前卡、系统与美术规范、试玩观察、性能预算。
+**When to use**　Stage 04 when demonstrating repeatable quality, proving a reusable pipeline or requesting scale-up.　**Read first**　Current roadmap card, system and art specifications, playtest observations and performance budget.
 
-**格式**　一个构建或代表性修订一页，质量对照表加成本表。
+**Format**　One page per build or representative revision, with a quality comparison and a cost table.
 
 ```bash
 node Studio/memory.cjs spec slice
 node Studio/memory.cjs new slice/S1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 样段与入口 | 为什么代表最难重复的部分，版本、平台、入口、操作、目标与排除项。 |
-| 品质对照 | 玩法与手感、画面与 UI、声音反馈、性能和恢复，对每项列目标、实测、证据和偏差。 |
-| 试玩与局限 | 首玩与重玩、目标参与者和真实观察。多人区分技术、互动和目标规模。 |
-| 单位成本 | 拆开一次性、单件、接入、返工、验证、等待与外部支出。注明样本和估算不确定性。 |
-| 处置与上限 | 返修或建议批量、数量上限、复查条件和对应记录。正式授权引用 D，未授权写明。 |
+| Sample and entry point (样段与入口) | Explain how it represents the hardest part to reproduce. Include version, platform, entry point, controls, goals and exclusions. |
+| Quality comparison (品质对照) | For gameplay and feel, visuals and UI, audio feedback, performance and recovery, give the target, measurement, evidence and deviation. |
+| Playtests and limits (试玩与局限) | First play and replay, target participants and actual observations. Separate technical, interaction and target-scale checks in multiplayer. |
+| Unit cost (单位成本) | Break out setup, per-item work, integration, rework, verification, waiting and external expenses. Note sample size and uncertainty. |
+| Disposition and limits (处置与上限) | Rework or proposed batch, quantity cap, recheck conditions and corresponding records. Cite a D for formal authorization or state that none exists. |
 
-**更新**　变更目标质量、核心反馈、机位、关键管线或实质成本后复审。新构建另起记录。
+**Updates**　Review again after changes to target quality, core feedback, camera, critical pipeline or material costs. Start a new record for a new build.
 
-**不应写入**　效果图代替实机、总耗时掩盖返工、仅技术通过即批准扩量、只记录满意度。
+**Avoid**　Concept images in place of device tests, hiding rework in total time, approving scale-up on technical success alone or recording only satisfaction.
 
-**合格片段**　试制 1 件用 45 分钟，接入 12 分钟，返工 18 分钟。最小真人组合未到场，保持单件。
+**Example**　One sample took 45 minutes to make, 12 to integrate and 18 to rework. The minimum group of human players was unavailable, so keep production at one item.
 
-### 3.12　收敛与打磨清单（polish）
+### 3.12　Scope reduction and polish checklist (polish)
 
-**位置**　`Docs/Development/Polish/{id}.md`　·　**内容提供**　主 Agent 与独立复核人
+**Location**　`Docs/Development/Polish/{id}.md`　·　**Contributor**　Lead agent and independent reviewer
 
-**触发**　标准路径第 06 阶段，或删减与打磨需要多项取舍时。　**先读**　承诺的保留项、实装、试玩、性能、授权边界和未结问题。
+**When to use**　Stage 06 on the standard track or when cuts and polish involve several trade-offs.　**Read first**　Commitments to keep, implementation, playtests, performance, authorization limits and open issues.
 
-**格式**　一份面向冻结版本的差距表和复测表。
+**Format**　A gap table and retest table for the version being frozen.
 
 ```bash
 node Studio/memory.cjs spec polish
 node Studio/memory.cjs new polish/F1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 保留与差距 | 逐项对照 GDD 与实装，标满足、缺失、损坏或未测，给出版本和证据。 |
-| 删减与冻结 | 建议删项、节省成本、对玩家的影响、确认来源与冻结边界。未确认不执行。 |
-| 阻断与打磨 | 严重度、责任人、修复顺序、性能、操作反馈、无障碍和目标语言的适用性。 |
-| 全程复测 | 启动、完整一局、重开、关键退化、目标设备与目标人数、复现入口、剩余风险和候选建议。 |
+| Commitments and gaps (保留与差距) | Compare the GDD against implementation item by item. Mark each as met, missing, broken or untested and provide version and evidence. |
+| Cuts and freeze (删减与冻结) | Proposed cuts, savings, player impact, confirmation source and freeze boundaries. Wait for confirmation before acting. |
+| Blockers and polish (阻断与打磨) | Severity, owner, fix order, performance, control feedback, accessibility and suitability for target languages. |
+| End-to-end retest (全程复测) | Launch, full round, restart, key regressions, target devices and player counts, reproduction steps, remaining risks and candidate recommendation. |
 
-**更新**　删减、冻结、修复或变更候选基线时重核影响并记录复测。
+**Updates**　Recheck impact and record retests after cuts, freezes, fixes or changes to the candidate baseline.
 
-**不应写入**　自动删除保留项、以完成百分比掩盖阻断、将新功能塞入修复、无实测的性能结论。
+**Avoid**　Automatically cutting commitments, hiding blockers behind percentages, adding features under the guise of fixes or drawing performance conclusions without measurements.
 
-**合格片段**　开门反馈必须保留。新增装饰主题只列删减建议，待制作人确认。低端机帧耗复测附报告。
+**Example**　Keep door-opening feedback. Cutting the new decorative theme is a proposal pending producer confirmation. Attach the low-end device frame-time retest report.
 
-### 3.13　候选与交付记录（release）
+### 3.13　Candidate and delivery records (release)
 
-**位置**　`Docs/Release/{id}.md`　·　**内容提供**　构建与发布
+**Location**　`Docs/Release/{id}.md`　·　**Contributor**　Build and release engineer
 
-**触发**　第 07 阶段每个不可变候选一份。交付、回滚或热修后保留原记录。　**先读**　冻结范围、构建配置、授权范围、兼容与恢复、开放缺陷和资源来源。
+**When to use**　One record per immutable candidate at Stage 07. Keep the original after delivery, rollback or hotfix.　**Read first**　Frozen scope, build configuration, authorization, compatibility and recovery, open defects and asset origins.
 
-**格式**　一份清单加证据索引。产物、凭证及原始报告分别存放。
+**Format**　A checklist and evidence index. Store artifacts, credentials and original reports separately.
 
 ```bash
 node Studio/memory.cjs spec release
 node Studio/memory.cjs new release/RC1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 候选身份 | 提交或可恢复快照、清洁状态、Unity 与包锁、配置、平台、构建号、不可变产物定位与校验值。 |
-| 验证矩阵 | 设备与实际包、干净安装、升级、完整循环、重开、存档兼容、性能、目标规模与回归证据。 |
-| 分发条件 | 冻结范围、发行说明、素材与字体来源、平台要求、适用隐私与评级检查、未决项。 |
-| 风险与回退 | 已知问题、影响、阻断与例外依据、负责人、回退触发器、恢复版本及演练结果。 |
-| 签收与授权 | 候选结论、实际决策人和来源。按内部交付、上传、商店提交、公开发布分别标已授权范围或未授权。 |
-| 交付与维护 | 内部归档或实际渠道、时间、回执、交付后冒烟、监测与支持人、热修路径。未执行时写清状态和计划。 |
+| Candidate identity (候选身份) | Commit or recoverable snapshot, working tree cleanliness, Unity and package lock, configuration, platform, build number, immutable artifact location and checksum. |
+| Verification matrix (验证矩阵) | Devices and actual packages, clean installation, upgrade, full loop, restart, save compatibility, performance, target scale and regression evidence. |
+| Distribution conditions (分发条件) | Frozen scope, release notes, asset and font sources, platform requirements, applicable privacy and rating checks, and open items. |
+| Risks and rollback (风险与回退) | Known issues, impact, blockers, basis for exceptions, owner, rollback triggers, recovery version and rehearsal results. |
+| Acceptance and authorization (签收与授权) | Candidate outcome, actual decision-maker and source. For internal delivery, upload, store submission and public release, separately state the authorized scope or lack of permission. |
+| Delivery and maintenance (交付与维护) | Internal archive or actual channel, time, receipt, post-delivery smoke test, monitoring and support owners, hotfix process. If pending, give status and plan. |
 
-**更新**　产物或依赖变化即新建候选，保留旧结果并说明重测范围。交付后追加实际回执与复查。
+**Updates**　Create a new candidate whenever the artifact or dependencies change. Keep old results and specify retest scope. Append actual receipts and checks after delivery.
 
-**不应写入**　密钥、令牌、签名文件、未授权资源、将构建成功视为已发布、覆盖旧候选。
+**Avoid**　Keys, tokens, signing files, unauthorized assets, equating a successful build with release or overwriting old candidates.
 
-**合格片段**　RC2 绑定提交和构建编号。内部归档已验收，商店提交未授权。升级失败可恢复至 RC1 的兼容副本。
+**Example**　RC2 is tied to a commit and build number. Internal archiving was accepted. Store submission remains unauthorized. If the upgrade fails, restore a compatible copy of RC1.
 
-### 3.14　风险实验（trial）
+### 3.14　Risk experiment (trial)
 
-**位置**　`Docs/Technical/Experiments/{id}.md`　·　**内容提供**　技术架构或系统设计
+**Location**　`Docs/Technical/Experiments/{id}.md`　·　**Contributor**　Architect or systems designer
 
-**触发**　风险足以改变方向时，先设失败阈值。纯纸面推演可直接记入 GDD。　**先读**　GDD 对应假设、可用环境、已知限制、相关 T。
+**When to use**　A risk could change direction. Define the failure threshold first. Record paper exercises directly in the GDD.　**Read first**　Relevant GDD hypothesis, available environment, known constraints and related T records.
 
-**格式**　每个独立假设一张实验单，复测在同页追加。
+**Format**　One experiment sheet per independent hypothesis. Append retests on the same page.
 
 ```bash
 node Studio/memory.cjs spec trial
 node Studio/memory.cjs new trial/X1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 问题与判据 | 单个待证风险、备选解释、事前阈值、最迟停止条件。 |
-| 方法与环境 | 材料或设备、版本、输入、对照、次数、复现路径和实际成本。 |
-| 结果与依据 | 预期、观测、失败样本、证据定位。未测项及原因单列。 |
-| 结论与边界 | 采用、再试或放弃，适用范围、失效条件、下一步和清理或保留方式。 |
+| Question and criteria (问题与判据) | One risk to test, alternative explanations, thresholds set in advance and the latest point at which to stop. |
+| Method and environment (方法与环境) | Materials or devices, version, input, control, repetitions, reproduction steps and actual cost. |
+| Results and evidence (结果与依据) | Expectations, observations, failure samples and evidence locations. List untested items and reasons separately. |
+| Conclusion and limits (结论与边界) | Adopt, retry or abandon. State applicability, invalidation conditions, next action and what to clean up or keep. |
 
-**更新**　换设备、包、协议、关键规则或对照变量时追加一轮并限定结论。新假设另起编号。
+**Updates**　Append a round and qualify conclusions when devices, packages, protocols, key rules or controlled variables change. Use a new ID for a new hypothesis.
 
-**不应写入**　事后改写成功阈值、完整架构、用模拟代替真人体验结论、删除失败结果。
+**Avoid**　Rewriting success thresholds afterward, full architecture, using simulations to draw conclusions about human experience or deleting failures.
 
-**合格片段**　同一交付请求连续发送两次。结算多于一次即失败。该实验不检查真人节奏。
+**Example**　Send the same delivery request twice in succession. More than one payout is a failure. This experiment does not test human pacing.
 
-### 3.15　系统规则（system）
+### 3.15　System rules (system)
 
-**位置**　`Docs/Design/Systems/{id}.md`　·　**内容提供**　系统设计
+**Location**　`Docs/Design/Systems/{id}.md`　·　**Contributor**　Systems designer
 
-**触发**　两个任务依赖同一稳定规则，或单项规则已关系胜负与公平。　**先读**　GDD、有效 D、相邻系统、现有测试。
+**When to use**　Two tasks depend on the same stable rule or a single rule already affects victory and fairness.　**Read first**　GDD, effective D records, neighboring systems and existing tests.
 
-**格式**　按系统一页。状态转移表或公式附输入输出例。
+**Format**　One page per system. Include a state transition table or formula with input and output examples.
 
 ```bash
 node Studio/memory.cjs spec system
 node Studio/memory.cjs new system/scoring
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 目标与边界 | 玩家意图、依赖和明确不管的行为。 |
-| 状态与规则 | 输入、条件、写入方、次序、结果、失败与重置。数字注明单位、精度、上下限、默认值。 |
-| 示例与反例 | 正常、边界、故障至少各一个可核对的输入输出。 |
-| 依据与复查 | 验证入口、指标、关联 D、试值和复议条件。 |
+| Goals and boundaries (目标与边界) | Player intent, dependencies and behavior explicitly out of scope. |
+| State and rules (状态与规则) | Inputs, conditions, writer, order, result, failure and reset. Give units, precision, limits and defaults for numbers. |
+| Examples and counterexamples (示例与反例) | At least one verifiable input and output pair each for normal, boundary and failure cases. |
+| Evidence and review (依据与复查) | Verification entry point, metrics, related D records, trial values and conditions for reconsideration. |
 
-**更新**　结算、公式、身份或顺序变化时更新对应例子与用例。
+**Updates**　Update examples and test cases when scoring, formulas, identity or order change.
 
-**不应写入**　全局重复说明、完整实现、未经验证的平衡定论。
+**Avoid**　Repeated global explanations, complete implementations or unverified claims about balance.
 
-**合格片段**　同一局同一物品仅计一次。重发期望 0，新局首次期望 1。
+**Example**　Count each item once per round. A retry should score 0. The first submission in a new round should score 1.
 
-### 3.16　多人交互与状态（multi）
+### 3.16　Multiplayer interaction and state (multi)
 
-**位置**　`Docs/Technical/Multiplayer.md`　·　**内容提供**　联网工程与试玩研究
+**Location**　`Docs/Technical/Multiplayer.md`　·　**Contributor**　Network engineer and playtest researcher
 
-**触发**　第 01 阶段只在 GDD 与简报记角色。技术依赖出现后创建，最迟于多人正式生产前补齐。　**先读**　互动假设、控制方式、技术实验与版本限制。
+**When to use**　In Stage 01, record roles only in the GDD and brief. Create this document when technical dependencies appear and complete it before formal multiplayer production.　**Read first**　Interaction hypothesis, controls, technical experiments and version constraints.
 
-**格式**　角色与权属表、关键事件时序、分层验证表。
+**Format**　Roles and authority table, critical event sequence and verification table by layer.
 
 ```bash
 node Studio/memory.cjs spec multi
 node Studio/memory.cjs new multi
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 互动假设 | 最少真人组合、各自信息、彼此如何改变决定、目标规模与失败信号。 |
-| 身份与权属 | 输入归属、可见信息、唯一裁决者、合法事件顺序、同步或交接方式。 |
-| 故障矩阵 | 按模式列冲突、同机设备切换、延迟、退出、重连、超时、重复与恢复。 |
-| 分层验证 | 规则、技术、最小真人互动、目标规模分别列条件、版本、证据和仍不能下的结论。 |
+| Interaction hypothesis (互动假设) | Minimum group of humans, information available to each, how they influence one another's choices, target scale and failure signals. |
+| Identity and authority (身份与权属) | Input ownership, visible information, sole authority, legal event order and synchronization or handoff method. |
+| Failure matrix (故障矩阵) | By mode, cover conflicts, local device switching, latency, disconnection, reconnection, timeout, duplicates and recovery. |
+| Verification by layer (分层验证) | For rules, technical behavior, minimum human interaction and target scale, list conditions, version, evidence and conclusions still unsupported. |
 
-**更新**　人数、身份、协议、时间窗或裁决权变化时复测受影响层。
+**Updates**　Retest affected layers after changes to player count, identity, protocol, timing windows or authority.
 
-**不应写入**　假定所有模式都需要服务器、把多实例当多人、机器人推断社交意愿。
+**Avoid**　Assuming every mode needs a server, counting multiple instances as multiple people or using bots to infer willingness to socialize.
 
-**合格片段**　同机需要两套可区分输入。实时联机要验证重连。异步回合要验证重复和超时提交。
+**Example**　Local play requires two distinguishable input sources. Real-time online play requires reconnection testing. Asynchronous turns require tests for duplicate and late submissions.
 
-### 3.17　美术与样件标准（art）
+### 3.17　Art and sample standards (art)
 
-**位置**　`Docs/Art/ArtBible.md`　·　**内容提供**　美术指导
+**Location**　`Docs/Art/ArtBible.md`　·　**Contributor**　Art director
 
-**触发**　首次打样、跨工作区委托或视觉直接影响选择时。　**先读**　目标机位、角色识别任务、设备预算、授权素材。
+**When to use**　First sample, commission across workspaces or visuals that directly affect choices.　**Read first**　Target camera, character recognition tasks, device budget and licensed materials.
 
-**格式**　一张标杆卡和实际机位对照图路径。
+**Format**　One benchmark card and paths to comparison images from the actual camera.
 
 ```bash
 node Studio/memory.cjs spec art
 node Studio/memory.cjs new art
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 视觉目标 | 识别距离、实际机位、交互层级、风格正反例及来源。 |
-| 制作规格 | 2D 像素比例或 3D 米制、轴向、枢轴、材质、纹理、动作、性能预算。 |
-| 交付接口 | 样件 ID、源稿与候选位置、命名、导入参数、碰撞、占位与替换方式。 |
-| 验样方法 | 运行场景、对照截图、可读性和性能、偏差、复检条件、签收引用。 |
+| Visual targets (视觉目标) | Recognition distance, actual camera, interaction hierarchy, positive and negative style examples and sources. |
+| Production specifications (制作规格) | 2D pixel scale or 3D metric units, axes, pivot, materials, textures, animations and performance budget. |
+| Delivery interface (交付接口) | Sample ID, source and candidate locations, naming, import settings, collisions, placeholders and replacement method. |
+| Sample review (验样方法) | Runtime scene, comparison screenshots, readability and performance, deviations, retest conditions and acceptance reference. |
 
-**更新**　画面、比例、渲染管线、机位、灯光或预算变化时重新验样。
+**Updates**　Review the sample again after changes to visuals, scale, render pipeline, camera, lighting or budget.
 
-**不应写入**　只列风格词、大量参考图、默认上传许可、用离线渲染代替游戏画面。
+**Avoid**　Style keywords alone, large collections of references, assumed upload permission or offline renders in place of gameplay images.
 
-**合格片段**　同一距离和光照下比较轮廓与交互按钮。第一件可读后再核定数量。
+**Example**　Compare silhouettes and interaction buttons at the same distance under the same lighting. Confirm quantity once the first item is readable.
 
-### 3.18　资源台账（assets）
+### 3.18　Asset ledger (assets)
 
-**位置**　`Docs/Art/Assets.md`　·　**内容提供**　资源管理
+**Location**　`Docs/Art/Assets.md`　·　**Contributor**　Asset manager
 
-**触发**　首件拟留用的自制、生成或外部资源进入工程前。音频、字体和插件同样适用。　**先读**　样件规范、来源条款、许可证明、导入实况。
+**When to use**　Before the first in-house, generated or external asset intended for retention enters the project. Include audio, fonts and plugins.　**Read first**　Sample specifications, source terms, license evidence and actual import state.
 
-**格式**　每个来源或同版同权利的一组资源一行。外部证据只记受控位置。
+**Format**　One row per source or group of assets with the same version and rights. Record only controlled locations for external evidence.
 
 ```bash
 node Studio/memory.cjs spec assets
 node Studio/memory.cjs new assets
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 清单与来源 | ID、类型、作者或工具、来源位置、源版本、修改内容和责任人。 |
-| 使用范围 | 权利依据位置、适用渠道、署名、限制、支出及未决项。 |
-| 接入与替换 | 源稿、导出、工程路径与 GUID、场景引用、预算和替换回退。 |
-| 核验状态 | 候选、已接入、已验收或隔离，附构建、复检方法与证据。 |
+| Inventory and source (清单与来源) | ID, type, author or tool, source location, source version, changes and owner. |
+| Permitted use (使用范围) | Location of rights evidence, applicable channels, attribution, restrictions, expenses and open questions. |
+| Integration and replacement (接入与替换) | Source, export, project path and GUID, scene references, budget and rollback after replacement. |
+| Verification status (核验状态) | Candidate, integrated, accepted or quarantined, with build, recheck method and evidence. |
 
-**更新**　换来源、授权、批次、GUID、渠道或版本时重核。未知权利时隔离候选。
+**Updates**　Recheck when source, license, batch, GUID, channel or version changes. Quarantine candidates with uncertain rights.
 
-**不应写入**　访问令牌、购买凭证全文、大文件、未确认的可商用结论。
+**Avoid**　Access tokens, complete purchase receipts, large files or unconfirmed commercial-use claims.
 
-**合格片段**　A3 的导出文件可替换，原 GUID 留在工程中。授权范围未核实时仅存候选区。
+**Example**　The export for A3 can be replaced while retaining its original GUID in the project. Keep it in the candidate area until permission is verified.
 
-### 3.19　界面与操作（ux）
+### 3.19　Interface and controls (ux)
 
-**位置**　`Docs/Design/Interaction.md`　·　**内容提供**　界面与关卡设计
+**Location**　`Docs/Design/Interaction.md`　·　**Contributor**　UI and level designers
 
-**触发**　出现多种输入、复杂界面状态、强引导、可访问性或本地化风险。　**先读**　玩家任务、目标屏幕与设备、系统状态、无提示试玩。
+**When to use**　Multiple inputs, complex interface states, extensive guidance, accessibility issues or localization risks arise.　**Read first**　Player tasks, target screens and devices, system state and unguided playtests.
 
-**格式**　关键路径状态表，附线框或实机截图定位。
+**Format**　Critical path state table with links to wireframes or screenshots from actual devices.
 
 ```bash
 node Studio/memory.cjs spec ux
 node Studio/memory.cjs new ux
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 入口与任务 | 起点、成功行为、退出路径、用户角色和设备。 |
-| 状态与反馈 | 正常、空、等待、失败与恢复，各自输入、焦点、反馈和取消路径。 |
-| 约束与实测 | 尺寸、安全区、对比、替代提示、语言与输入方式，附版本、运行证据、遗漏。 |
+| Entry and task (入口与任务) | Starting point, successful action, exit path, user role and device. |
+| States and feedback (状态与反馈) | Input, focus, feedback and cancellation path for normal, empty, waiting, failure and recovery states. |
+| Constraints and tests (约束与实测) | Dimensions, safe areas, contrast, alternative cues, languages and input methods. Include version, runtime evidence and gaps. |
 
-**更新**　交互、语言、分辨率或输入方式改变时回归。
+**Updates**　Run regression tests after changes to interaction, language, resolution or input method.
 
-**不应写入**　静态效果图代替流程、把颜色作为唯一提示、未跑过的操作结论。
+**Avoid**　Static mockups instead of flows, color as the only cue or conclusions about untested controls.
 
-**合格片段**　断开手柄后焦点落到重新连接，取消返回暂停页。小屏和长文本另测。
+**Example**　When a controller disconnects, focus moves to Reconnect. Cancel returns to the pause screen. Test small screens and long text separately.
 
-### 3.20　持久化与兼容（save）
+### 3.20　Persistence and compatibility (save)
 
-**位置**　`Docs/Technical/Save.md`　·　**内容提供**　技术架构
+**Location**　`Docs/Technical/Save.md`　·　**Contributor**　Architect
 
-**触发**　首次保存长期进度或引入不可逆的数据格式前。　**先读**　架构、历史样本、目标端限制、关键决定。
+**When to use**　Before first saving long-term progress or introducing an irreversible data format.　**Read first**　Architecture, historical samples, target platform restrictions and key decisions.
 
-**格式**　版本表、旧样本和恢复步骤。
+**Format**　Version table, legacy samples and recovery steps.
 
 ```bash
 node Studio/memory.cjs spec save
 node Studio/memory.cjs new save
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 边界与格式 | 字段和版本、唯一写入者、存储时点、槽位、敏感信息最小化。 |
-| 迁移与失败 | 兼容范围、冲突规则、中断、损坏、备份、恢复和降级限制。 |
-| 验证样本 | 匿名旧档、空档、异常中断、预期与实测、版本和证据。 |
+| Boundaries and format (边界与格式) | Fields and versions, sole writer, save timing, slots and minimization of sensitive data. |
+| Migration and failure (迁移与失败) | Compatibility range, conflict rules, interruptions, corruption, backup, recovery and downgrade limits. |
+| Verification samples (验证样本) | Anonymized legacy saves, empty saves, abnormal interruptions, expected and actual results, version and evidence. |
 
-**更新**　字段、存储位置、冲突规则或版本迁移改变后重测。
+**Updates**　Retest after changes to fields, storage location, conflict rules or version migration.
 
-**不应写入**　真实玩家数据、凭据、无恢复手段的迁移承诺。
+**Avoid**　Actual player data, credentials or promises of migration without a recovery method.
 
-**合格片段**　v1 缺少音量字段时用默认值，损坏样本保留备份并提示恢复。
+**Example**　Use the default volume if v1 lacks that field. Keep a backup of corrupt samples and offer recovery.
 
-### 3.21　内容与关卡规格（content）
+### 3.21　Content and level specifications (content)
 
-**位置**　`Docs/Design/Content/{id}.md`　·　**内容提供**　关卡或系统设计
+**Location**　`Docs/Design/Content/{id}.md`　·　**Contributor**　Level or systems designer
 
-**触发**　同类关卡、任务、对话或数值内容即将重复生产。　**先读**　已验收样件、规则、文本与资源预算。
+**When to use**　Before repeating production of similar levels, quests, dialogue or numerical content.　**Read first**　Accepted sample, rules, text and asset budgets.
 
-**格式**　一条可复制合格样本、约束表和反例。
+**Format**　One reproducible passing sample, a constraints table and a counterexample.
 
 ```bash
 node Studio/memory.cjs spec content
 node Studio/memory.cjs new content/room
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 样本与目的 | 合格样本、玩家行为、难度或叙事功能、约束。 |
-| 数据与依赖 | 字段、单位、范围、前后置、标识、引用、文本键和版本。 |
-| 验收与抽查 | 正例、反例、覆盖、实际成本、批次上限和失败处置。 |
+| Sample and purpose (样本与目的) | Passing sample, player behavior, difficulty or narrative function and constraints. |
+| Data and dependencies (数据与依赖) | Fields, units, ranges, prerequisites, downstream dependencies, identifiers, references, text keys and version. |
+| Acceptance and spot checks (验收与抽查) | Positive and negative cases, coverage, actual cost, batch limit and failure handling. |
 
-**更新**　节奏、格式、预算或标杆变化后更新并抽检早期内容。
+**Updates**　Update after changes to pacing, format, budget or benchmark and spot-check earlier content.
 
-**不应写入**　关卡全集、长篇剧情草稿、逐件拆决定、未批准的批量指标。
+**Avoid**　Complete level sets, lengthy story drafts, one decision per item or unapproved production targets.
 
-**合格片段**　教学房只引入一个新动词。已有房间要复测重开和低分辨率提示。
+**Example**　Introduce only one new action in a tutorial room. Retest restart and low-resolution prompts in existing rooms.
 
-### 3.22　缺陷与遗留风险（issues）
+### 3.22　Defects and residual risks (issues)
 
-**位置**　`Docs/Development/KnownIssues.md`　·　**内容提供**　测试与主 Agent
+**Location**　`Docs/Development/KnownIssues.md`　·　**Contributor**　Tester and lead agent
 
-**触发**　可复现缺陷跨任务未解决，或风险会影响下一次评审。已有跟踪系统可作为来源。　**先读**　失败证据、重现场景和受影响任务。
+**When to use**　A reproducible defect persists across tasks or a risk could affect the next review. An existing tracker can serve as the source.　**Read first**　Failure evidence, reproduction scenario and affected tasks.
 
-**格式**　每项一行或一小节。按阻断程度与复测状态排列。
+**Format**　One row or short section per item, ordered by blocking impact and retest status.
 
 ```bash
 node Studio/memory.cjs spec issues
 node Studio/memory.cjs new issues
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 开放项 | ID、类型、影响、严重度、版本、责任人和阻断范围。 |
-| 复现与证据 | 最小步骤、频率、预期与实际、日志定位、临时处置。风险写触发条件。 |
-| 处理与复查 | 状态、修复引用或接受依据、复测版本、结果和重开条件。 |
+| Open items (开放项) | ID, type, impact, severity, version, owner and scope blocked. |
+| Reproduction and evidence (复现与证据) | Minimal steps, frequency, expected and actual results, log location and workaround. For risks, state the trigger. |
+| Resolution and review (处理与复查) | Status, fix reference or basis for acceptance, retest version, result and reopening conditions. |
 
-**更新**　复现、指派、修复、复测或接受剩余风险时更新原条目。
+**Updates**　Update the original item on reproduction, assignment, fix, retest or acceptance of residual risk.
 
-**不应写入**　详尽日志复制、待讨论创意、未经复测即关闭、静默删除。
+**Avoid**　Copying full logs, ideas awaiting discussion, closing without a retest or silently deleting entries.
 
-**合格片段**　I4 在重开时重复触发。修复提交可查，目标设备未复测，状态为待验证。
+**Example**　I4 triggers twice on restart. The fix commit is available, but the target device has not been retested. Status remains pending verification.
 
-### 3.23　验证矩阵（qa）
+### 3.23　Verification matrix (qa)
 
-**位置**　`Docs/Development/Verification/{id}.md`　·　**内容提供**　测试设计
+**Location**　`Docs/Development/Verification/{id}.md`　·　**Contributor**　Test designer
 
-**触发**　涉及多个目标平台、版本、多人组合或反复执行的高风险回归，单张 T 无法说明覆盖。　**先读**　系统不变量、用户路径、退化史与平台约束。
+**When to use**　Multiple platforms, versions, multiplayer combinations or repeated high-risk regressions make coverage difficult to explain in one T.　**Read first**　System invariants, user flows, past regressions and platform constraints.
 
-**格式**　按风险一行，复用脚本和报告地址。
+**Format**　One row per risk. Reuse script and report locations.
 
 ```bash
 node Studio/memory.cjs spec qa
 node Studio/memory.cjs new qa/Q1
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 范围与门槛 | 高风险行为、优先级、样本与环境、进入和退出条件。 |
-| 用例与实测 | ID、输入、期望、实际、设备、次数、耗时、通过失败跳过数、证据路径。 |
-| 缺口与回归 | 未执行原因、阻断影响、复测范围和责任人，链接缺陷及对应 T。 |
+| Scope and thresholds (范围与门槛) | High-risk behaviors, priority, samples and environments, entry and exit criteria. |
+| Cases and results (用例与实测) | ID, input, expected and actual results, device, repetitions, duration, counts of passed, failed and skipped tests, and evidence path. |
+| Gaps and regression (缺口与回归) | Reasons for skipped tests, blocking impact, retest scope and owner. Link defects and the corresponding T. |
 
-**更新**　变更风险、设备或版本时失效相关行，保留原始结果。
+**Updates**　Invalidate affected rows when risk, devices or versions change. Preserve original results.
 
-**不应写入**　只列通过率、混淆未执行和成功、把模拟器当真机。
+**Avoid**　Reporting only a pass rate, counting unrun tests as successes or treating emulators as physical devices.
 
-**合格片段**　Q4 版本 V7，编辑器通过，目标机缺席，判为未评估。
+**Example**　Q4 on V7 passed in the editor. The target device was unavailable, so the assessment remains open.
 
-### 3.24　平台与运营要求（delivery）
+### 3.24　Platform and operational requirements (delivery)
 
-**位置**　`Docs/Release/Distribution.md`　·　**内容提供**　构建与发布
+**Location**　`Docs/Release/Distribution.md`　·　**Contributor**　Build and release engineer
 
-**触发**　出现平台限定、商店、账号服务、外部数据、订阅或长期运营需求时前置。　**先读**　实际渠道规则、服务边界、数据流和预算。
+**When to use**　Address this early when platform restrictions, stores, account services, external data, subscriptions or ongoing operations enter scope.　**Read first**　Actual channel rules, service boundaries, data flows and budget.
 
-**格式**　按平台逐项列依据、责任、验证及版本。
+**Format**　List the basis, owner, verification and version for each requirement by platform.
 
 ```bash
 node Studio/memory.cjs spec delivery
 node Studio/memory.cjs new delivery
 ```
 
-| 二级标题 | 必需内容与适用条件 |
+| Level-two heading | Required content and conditions |
 |---|---|
-| 平台条件 | 设备、系统、输入、渠道、功能要求、来源与复核日期。 |
-| 服务与资料 | 外部依赖、费用、数据最小化、退出与支持、商店资料与适用审查项。 |
-| 交付与恢复 | 权限与审批边界、可复现构建路径、实际检查、监测、撤回限制和替代方案。 |
+| Platform conditions (平台条件) | Devices, operating systems, input, channels, feature requirements, sources and review dates. |
+| Services and data (服务与资料) | External dependencies, fees, data minimization, opt-out and support, store materials and applicable reviews. |
+| Delivery and recovery (交付与恢复) | Permission and approval limits, reproducible build path, actual checks, monitoring, withdrawal restrictions and alternatives. |
 
-**更新**　依赖条款、地区、数据处理、定价或渠道变化后复核。
+**Updates**　Review changes to dependency terms, regions, data processing, pricing or channels.
 
-**不应写入**　泛化合规保证、账号密码、实际签名材料、自动发布指令。
+**Avoid**　Blanket compliance assurances, passwords, actual signing materials or automatic publishing instructions.
 
-**合格片段**　仅计划桌面离线分发。若新增在线统计，先复核数据处理与退出选项。
+**Example**　Only offline desktop distribution is planned. Before adding online analytics, review data processing and opt-out options.
 
-## 04　维护、故障与升级
+## 04　Maintenance, troubleshooting and upgrades
 
-### 4.1　最短诊断路径
+### 4.1　Quick diagnosis
 
-| 现象 | 核对顺序 | 恢复后要确认 |
+| Symptom | What to check, in order | After recovery |
 |---|---|---|
-| 角色或钩子未生效 | 工作根、客户端支持、信任、模型可用性、当前权限 | 用只读接手验证，缺失项由主 Agent 按相同清单处理 |
-| 找不到 Node 或项目入口 | 从仓库根检查 Node 版本和 Studio 路径 | 使用受维护的 LTS 版本。恢复前保持源记录，标注简报失效范围 |
-| Writing 未关闭或提示索引变化 | 查实际路径、分支、暂存、未跟踪文件及其他会话 | 由本次写入者核对差异，保存真实状态，重新检查 |
-| Review 与阶段不符 | 对照 2.1 的档位、类型、编号、目标版本 | 核对 Also 和继承项，不能用换档掩盖旧失败 |
-| 指纹失效 | 比对资料、版本、模式、多人观察和决定 | 核查证据，重测受影响部分，重新 assess |
-| 简报不同步 | 保留原件，核对 JSON、D、历史、源页归属和上次写入 | 经授权执行 finish、check、review，刷新浏览器 |
-| 回退后签收缺失 | 查最新时间顺序与更早阶段的 reopen 或补录 | 复核后重新取得实际确认，保留原历史 |
-| 验证通过但不能继续 | 查看限制、待决 D、样件版本、数量、设备、实际授权 | 查验收与下一项许可。只推进不受影响的获准范围 |
+| Roles or hooks are inactive | Working root, client support, trust, model availability, current permissions | Test a read-only handoff. The lead agent uses the same checklist for any missing roles |
+| Node or the project entry point is missing | Check the Node version and Studio path from the repository root | Use a supported LTS version. Preserve source records until recovery and identify stale parts of the brief |
+| Writing remains open or the index changed | Check actual paths, branch, staging area, untracked files and other sessions | Have the current writer review differences, save the actual state and check again |
+| Review conflicts with the stage | Compare track, type, ID and target version against Section 2.1 | Check Also and inherited items. Never switch tracks to hide a previous failure |
+| Fingerprint is stale | Compare documents, versions, mode, multiplayer observations and decisions | Verify evidence, retest affected parts and run assess again |
+| Brief is out of sync | Keep originals and check JSON, D records, history, source document ownership and the last write | With authorization, run finish, check and review, then refresh the browser |
+| Acceptance disappears after returning to an earlier stage | Check the latest chronological sequence and any reopen or backfilled entries for earlier stages | Reassess and obtain actual confirmation again. Preserve the original history |
+| Verification passes but work cannot proceed | Check restrictions, pending D records, sample version, quantity, devices and actual authorization | Check acceptance and permission for the next item. Advance only unaffected, authorized work |
 
-### 4.2　模板维护与回归
+### 4.2　Template maintenance and regression testing
 
-仅在干净副本执行试写。先记录模板版本和变更范围，再做只读检查。命令均在根目录运行。
+Test writes only in a clean copy. Record the template version and scope of changes, then run read-only checks. Run all commands from the root.
 
 ```bash
 node --version
@@ -862,32 +864,32 @@ node --test Studio/workflow.test.cjs
 node Studio/memory.cjs review
 ```
 
-新模板的最后一条预期退出码为 2，原因是方向和评估尚未形成。若已有项目，按实际缺口解释。工作流测试使用隔离副本。测试通过仅证明所覆盖的工具行为，Unity 编译、试玩、角色加载和外部平台仍需各自验证。
+On a fresh template, the last command should exit with code 2 because direction and assessment remain open. In an existing project, interpret the result against actual gaps. Workflow tests use isolated copies. Passing tests establish only the tool behavior covered. Verify Unity compilation, playtests, role loading and external platforms separately.
 
-| 修改内容 | 联动维护 | 回归重点 |
+| Change | Keep in sync | Regression priorities |
 |---|---|---|
-| 工作规则或岗位 | AGENTS、技能、Team、对应 TOML、第二册清单 | 只读场景、保留路径、冲突和角色不可用时的接手 |
-| 资料规格或路径 | catalog、读写工具、规则、文档字典、迁移办法 | 新建与继续、缺失引用、未评估、旧记录重读 |
-| 评审规则 | workflow、简报呈现、案例、测试 | 两种档位、多人证据、退回、撤销、过期和恢复 |
-| 简报界面 | 输入约定与渲染器、已跟踪快照 | 空白、阻断、已签收、长文、小屏和离线重开 |
-| 手册或仓库清单 | Markdown、对应离线 HTML、导航、压缩包 | 文件数量、引用、章节、命令样例、包内隐藏目录 |
+| Operating rules or roles | AGENTS, skill, Team, corresponding TOML and Volume II list | Read-only tasks, reserved paths, conflicts and handoff when roles are unavailable |
+| Document specifications or paths | catalog, reading and writing tools, rules, document dictionary and migration procedure | Creating and resuming, missing references, unassessed state and rereading old records |
+| Review rules | workflow, brief presentation, examples and tests | Both tracks, multiplayer evidence, returning to earlier stages, revocation, expiry and recovery |
+| Brief interface | Input contract, renderer and tracked snapshots | Empty, blocked and accepted states, long text, small screens and reopening offline |
+| Manuals or repository inventory | Markdown, matching offline HTML, navigation and archives | File counts, references, sections, command examples and hidden directories in the archive |
 
-### 4.3　既有游戏的差异升级
+### 4.3　Upgrading an existing game by comparing changes
 
-先保存原分支、真实游戏文件和未提交工作，在独立分支或副本比较。V1.2 是模板的正式发布标识。`Studio/catalog.json` 中的 `version` 是独立的内部格式编号。示例中的 V5、V0.5 和 RC1 表示虚构游戏的版本。不要用空白模板覆盖 `PROJECT.md`、`Docs/`、`brief/brief.json` 或真实工程。仅合并需要的通用变更。已生成的游戏仓库不会随模板更新自动改动。
+Preserve the original branch, actual game files and uncommitted work first. Compare in a separate branch or copy. V1.2 identifies the template release. The `version` in `Studio/catalog.json` is an independent internal format number. V5, V0.5 and RC1 in examples refer to fictional game versions. Never overwrite `PROJECT.md`, `Docs/`, `brief/brief.json` or the actual project with a blank template. Merge only the shared changes you need. Existing game repositories do not automatically inherit template updates.
 
-从更早结构升级，依据真实交付物重新判断阶段。原型与切片归属 04，正式生产归属 05，06 单独收敛和打磨。补核 T 的 Version、Criteria，保留历史决定编号。手填历史先按原始来源迁入 Stage history，核对编号冲突、制作用量及既有授权后再首次同步。来源缺失的内容保留待复核状态。
+When migrating older structures, reassess the stage against actual deliverables. Prototypes and slices belong in 04, production in 05 and scope reduction and polish in 06. Check Version and Criteria in T records and retain historical decision IDs. Migrate handwritten history to Stage history using original sources. Before the first synchronization, check for ID conflicts, production allowance already used and existing authorizations. Leave entries without sources pending review.
 
-### 4.4　Unity 目录检查与迁移
+### 4.4　Unity directory checks and migration
 
-在游戏仓库根运行 `node Studio/layout.cjs Game`。已有工程位于仓库根时传 `.`，其他位置传仓库内相对路径。检查不会打开 Unity、初始化 Git、改动文件或迁移工程。仅在工程存在时使用。
+Run `node Studio/layout.cjs Game` from the game repository root. Pass `.` for an existing project at the root or a repository-relative path for another location. The check leaves files untouched and does not open Unity, initialize Git or migrate the project. Use it only when a project exists.
 
-| 结果 | 含义与下一步 |
+| Result | Meaning and next step |
 |---|---|
-| 0 · checked | 工程的三类目录、版本文件和清单存在，检查的缓存样例符合 Git 排除规则，未发现这些缓存受跟踪。没有 `_Project/` 仅提示。还需打开工程、核对实际版本、程序集和运行。 |
-| 1 · 参数或路径异常 | 查找真实工程根，避免绝对路径、父级跳转、联接点和符号链接。仅有设计时跳过。 |
-| 2 · partial | 缺 Git 或仓库根不符。手动核对并记录未测项。不要为了消除提示擅自初始化仓库。 |
-| 2 · blocked | 缺少工程结构或 Git 范围不符。先查具体失败路径。改动忽略规则后仍需确认已跟踪项。 |
+| 0 · checked | The three required directories, version file and manifest exist. Sample cache paths match Git exclusions, and none of those caches appear tracked. A missing `_Project/` produces only a notice. Open the project and verify actual versions, assemblies and runtime behavior |
+| 1 · Argument or path error | Find the actual project root. Avoid absolute paths, parent traversal, junctions and symbolic links. Skip if the project is still in design |
+| 2 · partial | Git is unavailable or the repository root differs. Check manually and record untested items. Never initialize a repository without permission just to remove the notice |
+| 2 · blocked | The project structure is incomplete or Git scope is incorrect. Inspect the failing paths first. After changing ignore rules, check for tracked files again |
 
 ```bash
 node Studio/layout.cjs Game
@@ -896,100 +898,100 @@ git ls-files -- Game/Library Game/UserSettings
 git status --short
 ```
 
-第一条 Git 命令应显示来自项目 `.gitignore` 的排除规则。第二条不应列出缓存。对其他根目录替换为实际相对路径。在自定义根内，可用该目录专属的 `.gitignore`，列出 `/Library/`、`/Temp/`、`/Logs/`、`/Obj/`、`/UserSettings/`、`/Build/`、`/Builds/`、`/MemoryCaptures/` 和 `/Recordings/`。不要泛化到所有同名资产文件夹。已跟踪时先审阅具体文件并取得清理许可。检查也不负责扫描密钥、凭据、所有二进制或 Git 历史。
+The first Git command should show exclusions from the project's `.gitignore`. The second should list no caches. Substitute actual relative paths for other roots. A custom root can have its own `.gitignore` containing `/Library/`, `/Temp/`, `/Logs/`, `/Obj/`, `/UserSettings/`, `/Build/`, `/Builds/`, `/MemoryCaptures/` and `/Recordings/`. Avoid matching every asset directory with these names. Review tracked files individually and obtain permission before cleanup. This check does not scan for keys, credentials, all binary files or Git history.
 
-**第一方边界**　新项目的功能实现放 `Game/Assets/_Project/Runtime/Features/<Feature>/`。测试创建对应测试程序集，指定目标平台、程序集引用和测试类型。确认测试能被发现且数量大于零。编辑器程序集限制于 Editor 平台，验证 Player 构建。包与插件保持其固定目录。保留原始 `.meta` 和 GUID，迁移后检查场景、预制体与地址引用。参阅 [Unity 保留目录](https://docs.unity.com/en-us/engine/6000.0/manual/get-started/project-configuration/special-folders)、[创建测试程序集](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/getting-started/workflow-create-test-assembly) 和 [程序集定义](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/assembly-definition-files/assembly-definitions-creating)。
+**First-party code**　In new projects, place features in `Game/Assets/_Project/Runtime/Features/<Feature>/`. Create corresponding test assemblies and specify target platforms, assembly references and test types. Confirm that test discovery finds more than zero tests. Restrict editor assemblies to the Editor platform and verify a Player build. Keep packages and plugins in their required directories. Preserve original `.meta` files and GUIDs. After migration, check scene, prefab and address references. See [Unity special folders](https://docs.unity.com/en-us/engine/6000.0/manual/get-started/project-configuration/special-folders), [Creating a test assembly](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/getting-started/workflow-create-test-assembly) and [Assembly definitions](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/assembly-definition-files/assembly-definitions-creating).
 
-**从 V1.1 升级**　合并 `AGENTS.md`、局部技能、`Studio/catalog.json`、`Studio/layout.cjs`、测试与 Git 规则，保留当前 `PROJECT.md`、游戏署名和实际决策。将适用于模板的许可和第三方说明与项目自身许可分开存放，避免覆盖现有许可文件。确认主会话、岗位约束、入口场景与工作区实际匹配。新版本号只标识模板发行。
+**Upgrading from V1.1**　Merge `AGENTS.md`, local skills, `Studio/catalog.json`, `Studio/layout.cjs`, tests and Git rules. Preserve the current `PROJECT.md`, game credits and actual decisions. Keep template licensing and third-party notices separate from the project's own license to avoid overwriting existing license files. Confirm that the main session, role constraints and entry scene match the actual workspace. The new version number identifies only the template release.
 
-## 05　可选 Art Studio 接驳
+## 05　Optional Art Studio integration
 
-### 5.1　运行条件与作用域
+### 5.1　Requirements and scope
 
-游戏记录工具与接驳工具分开运行。`node Studio/memory.cjs`、常规钩子及简报页面不读取工作室。接驳使用 Python 3.11 或以上的标准库。Windows 可用 `.\Studio\art.ps1`，其顺序为 `PROP_PYTHON`、随本机 Node 环境找到的配套解释器、`python.exe`。直接运行 `python -B -X utf8 Studio/art_bridge.py` 可使用同一组子命令。解释器、工作室脚本和资产来源分别核实可信性。
+Game record tools and the bridge run separately. `node Studio/memory.cjs`, regular hooks and the brief page do not read Art Studio. The bridge uses the Python 3.11+ standard library. On Windows, `.\Studio\art.ps1` tries `PROP_PYTHON`, then the companion interpreter found through the local Node environment, then `python.exe`. Run `python -B -X utf8 Studio/art_bridge.py` directly for the same subcommands. Verify the interpreter, Art Studio scripts and asset sources independently.
 
-| 范围 | 要求 |
+| Scope | Requirements |
 |---|---|
-| 游戏根 | 游戏仓库根包含 `AGENTS.md`、`PROJECT.md` 与 `Studio/art_bridge.py`。只绑定日常集成副本，不绑定原模板、样例或第二个工作树 |
-| 工作室根 | 兼容 Art Studio V1.2。包含 `Tools/art_studio.py`、`Tools/game_assets.py`、`Config/catalog.json` 的 `schema_version = 2`、`Library/` 与 `Projects/`。工具检查结构，操作者核对实现和来源 |
-| 路径 | 优先采用当前进程明确设置的 `ART_STUDIO_ROOT`，值为可信绝对路径。否则读取用户目录下的 `.config/unity-codex-studio/root.json`，由工作室 `flow register` 创建。两者都没有时独立运行。两个根目录互不包含，避免符号链接、目录联接和上跳路径 |
-| 本地权限 | `status` 只读。连接与断开需能写工作室本机绑定。处理交付需能运行受信任的工作室脚本。游戏写权限和工作室写权限分别核对 |
-| 项目标识 | 首字符为英文字母，其后允许英文字母、数字、短横线和下划线。代号最多 62 字符，单号最多 64 字符，格式为 `<代号>-<非空后缀>`，保留足够后缀空间。避开 Windows 设备名与项目代号 Library |
-| 本机保管 | 绑定在工作室 `Production/Sources/<代号>.json`，保存代号和游戏本机路径。不能写入游戏仓库。不要通过订单或下载内容设置可执行程序位置 |
+| Game root | The game repository root contains `AGENTS.md`, `PROJECT.md` and `Studio/art_bridge.py`. Connect only the regular integration checkout. Leave the original template, samples and second worktrees unbound |
+| Art Studio root | A compatible Art Studio V1.2 installation with `Tools/art_studio.py`, `Tools/game_assets.py`, `Config/catalog.json` containing `schema_version = 2`, `Library/` and `Projects/`. Tools check structure. The operator verifies implementation and origin |
+| Paths | Prefer `ART_STUDIO_ROOT` explicitly set to a trusted absolute path in the current process. Otherwise read `.config/unity-codex-studio/root.json` under the user's home directory, created by Art Studio's `flow register`. Run independently if neither exists. Keep the roots outside each other. Avoid symlinks, junctions and parent traversal |
+| Local permissions | `status` is read-only. Connecting or disconnecting requires write access to local Art Studio bindings. Delivery processing requires permission to run trusted Art Studio scripts. Check game and Art Studio write access separately |
+| Project identifiers | Begin with an ASCII letter. Subsequent characters can be ASCII letters, digits, hyphens or underscores. Project codes allow up to 62 characters and order IDs up to 64. Leave room for a suffix in `<project>-<nonempty-suffix>`. Avoid Windows device names and the project code Library |
+| Local storage | Art Studio stores the project code and local game path in `Production/Sources/<project>.json`. Keep this binding out of the game repository. Never set executable locations from orders or downloaded content |
 
-**本机定位与游戏绑定**　首次在可信工作室根运行 `python -B Tools/workflow.py register`，查询用 `location`。如要解除某一游戏，在其原副本运行 `python -B Studio/art_bridge.py disconnect Forest` 并验证。V1.2 的 `unregister` 只在绑定为零时取消机器定位，仍有绑定则返回 2，保留登记。环境变量 `ART_STUDIO_ROOT` 单独生效。旧版本没有这一保护。
+**Local registration and game bindings**　First run `python -B Tools/workflow.py register` from the trusted Art Studio root. Query it with `location`. To disconnect one game, run `python -B Studio/art_bridge.py disconnect Forest` in its original checkout and verify. In V1.2, `unregister` removes machine registration only when no bindings remain. Otherwise it returns 2 and keeps the registration. The `ART_STUDIO_ROOT` environment variable works independently. Older versions lack this safeguard.
 
-### 5.2　游戏端命令
+### 5.2　Game-side commands
 
-以下各行示范不同时间点。请勿整段执行。`Forest` 与 `Forest-A001` 是虚构代号，写操作必须换成当前项目的真实标识和授权范围。
+These examples apply at different times. Do not run the entire sequence. `Forest` and `Forest-A001` are fictional identifiers. For writes, substitute the actual project identifiers and authorized scope.
 
 ```powershell
 .\Studio\art.ps1 status
 ```
 
-| 命令及参数 | 行为与检查边界 |
+| Command and arguments | Behavior and limits |
 |---|---|
-| `status [ID]` | 返回 `state`、`project` 和本地需求对应的 `orders`。恢复单个任务用 `status Forest-A001`，只返回该单，避免把整个历史带入会话。尚未绑定时，项目名只是建议，可为空。只读，不调用生产程序 |
-| `connect [PROJECT]` | 无参数时复用已有项目或可用的目录名。中文目录等无法推导时指定英文代号。先检查已有单据及绑定再调用工作室注册。复查同一绑定不重复发单 |
-| `disconnect PROJECT` | 仅归档本游戏和指定代号完全匹配的绑定到工作室 `Production/Disconnected/`。共用工作室写锁。其他项目、订单及交付均保留 |
-| `request ID PROJECT TITLE GOAL TARGET ACCEPTANCE BUDGET STOP` | 保存本地原单，未绑定时可用于单次交接。相同内容可重复检查，拒绝同号覆盖 |
-| `adopt ID PROJECT` | 从受信任工作室的既有工单取得相同原单。先核实范围和归属，避免重复派单 |
-| `inspect ID` | 调用工作室校验已交付或已登记接入的版本，匹配本地原单、审批、来源、许可记录与交付指纹。还需人或 Agent 判断真实授权范围及内容安全 |
-| `receipt ID BUILD OWNER CHECK --passed --asset PATH` | 重新核对交付、实际文件和相邻 `.meta`，写入回执。每个文件一个 `--asset`。工具不能判断测试是否真实执行 |
+| `status [ID]` | Returns `state`, `project` and `orders` matching local requests. To resume a single task, use `status Forest-A001` to return just that order and keep unrelated history out of the session. Before binding, the suggested project name may be empty. Read-only, with no production tools invoked |
+| `connect [PROJECT]` | With no argument, reuse the existing project or a suitable directory name. Supply an English code if the directory name cannot yield one, for example when it uses Chinese characters. Check existing records and bindings before asking Art Studio to register. Rechecking the same binding creates no duplicate order |
+| `disconnect PROJECT` | Archive only an exact match for the current game and specified code in Art Studio's `Production/Disconnected/`. Uses the shared Art Studio write lock. Keep other projects, orders and deliveries |
+| `request ID PROJECT TITLE GOAL TARGET ACCEPTANCE BUDGET STOP` | Save the original request locally. It can support a one-time handoff without a binding. Identical content can be checked again. Overwriting an existing ID is refused |
+| `adopt ID PROJECT` | Retrieve the matching original request from an existing job in a trusted Art Studio. Verify scope and ownership first to avoid duplicate orders |
+| `inspect ID` | Ask Art Studio to validate a delivered or recorded integrated version against the local request, approvals, origins, licensing records and delivery fingerprint. A person or agent must still assess actual permission scope and content safety |
+| `receipt ID BUILD OWNER CHECK --passed --asset PATH` | Recheck the delivery, actual file and adjacent `.meta` before writing a receipt. Supply one `--asset` per file. The tool cannot determine whether tests actually ran |
 
-**发单样例**　单号和代号之后依次为标题、玩家目标、目标环境、验收依据、预算、停止条件。仅在确认本单范围后执行。
+**Example request**　After the order ID and project code, supply title, player goal, target environment, acceptance criteria, budget and stopping conditions, in that order. Run only after confirming the scope of this order.
 
 ```powershell
-.\Studio\art.ps1 request Forest-A001 Forest '道具箱' '从斜俯视辨认开合' 'Windows URP，96 px' '轮廓可辨，底部中心枢轴' '一件，本地，不付费' '先评估，等待确认'
+.\Studio\art.ps1 request Forest-A001 Forest 'Prop chest' 'Recognize open and closed states from an angled overhead view' 'Windows URP, 96 px' 'Readable silhouette, bottom-center pivot' 'One item, local, no fees' 'Assess first and await confirmation'
 ```
 
-**接入路径**　仅使用仓库相对路径和正斜线。可用 `Game/Assets/_Project/Art/Box.fbx` 或已有根工程的 `Assets/Art/Box.fbx`。不要把 `.meta` 作为资源提交给回执命令。若导入后字节变化，须加 `--derived-from` 指向交付清单内的源文件，并以 `--conversion` 说明实际转换、映射和验证证据。一次回执只支持一个转换来源，多个不同转换来源应提前拆单。
+**Import paths**　Use only repository-relative paths with forward slashes, such as `Game/Assets/_Project/Art/Box.fbx` or `Assets/Art/Box.fbx` for an existing root project. Never pass a `.meta` file as an asset to the receipt command. If importing changes file bytes, add `--derived-from` pointing to the source in the delivery manifest and use `--conversion` to explain the actual conversion, mapping and verification evidence. Each receipt supports one conversion source. Split orders in advance for multiple distinct conversion sources.
 
-### 5.3　单据格式与版本关系
+### 5.3　Record formats and version relationships
 
-| 文件 | 字段与约束 |
+| File | Fields and constraints |
 |---|---|
-| `Docs/Art/Requests/<ID>.json` | UTF-8 对象。`id` 和 `project` 精确匹配单号与代号。`title`、`goal`、`target`、`acceptance`、`budget`、`stop` 均为非空事实文字，去空白后每项最多 6000 字符，拒绝占位词 |
-| `Docs/Art/Receipts/<ID>.json` | `schema` 为 1。`id`、`project`、`asset`、`deliveryHash` 绑定该次交付。`build`、`owner`、`check` 记录实测依据。`passed` 必须为真，`imports` 非空 |
-| `imports` 中每一项 | `path` 为实际游戏文件，`guid` 为相邻元数据的 32 个十六进制字符，`hash` 为文件 SHA-256，`source` 为交付清单内来源。直接匹配时 `conversion` 为空，转换后须保留证据 |
-| 工作室侧 | `Production/Jobs/<ID>.json` 保存阶段和原单，`Production/Deliveries/<ID>.json` 保存交付快照。工作室在核对接入后将回执保存到工单 |
+| `Docs/Art/Requests/<ID>.json` | UTF-8 object. `id` and `project` must match the order ID and project code exactly. `title`, `goal`, `target`, `acceptance`, `budget` and `stop` must contain factual, nonempty text. Each allows up to 6,000 characters after trimming. Placeholders are rejected |
+| `Docs/Art/Receipts/<ID>.json` | `schema` is 1. `id`, `project`, `asset` and `deliveryHash` identify the delivery. `build`, `owner` and `check` record test evidence. `passed` must be true and `imports` nonempty |
+| Each item in `imports` | `path` is the actual game file. `guid` is the 32-character hexadecimal ID in adjacent metadata. `hash` is the file's SHA-256 and `source` is its origin in the delivery manifest. Leave `conversion` empty for a direct match and keep evidence for converted files |
+| Art Studio | `Production/Jobs/<ID>.json` stores the stage and original request. `Production/Deliveries/<ID>.json` stores the delivery snapshot. Art Studio saves the receipt in the job after verifying integration |
 
-两类游戏附件按单号留存。不要修改已出具的原单或回执来适配另一版本。重做或换源时在 T 说明原单、变更原因、新单和回退关系。若旧单尚未接收，先通知工作室处理其状态，避免后续全量同步把旧要求当成新任务。
+Keep both game-side attachments by order ID. Never edit an issued request or receipt to fit a different version. For rework or a source change, document the original order, reason, new order and rollback relationship in the T. If the previous order has not been received, notify Art Studio to handle its status first so a later full sync cannot mistake old requirements for a new task.
 
-`art` 和 `assets` 依照第 3 章按需进入 `Also`。附件以单号和相对路径链接到 T 与资产台账。`finish` 和 `check` 检查游戏工作流，不能证明附件、版权、实测或工作室当前状态。简报由主 Agent 按最后一次核查的事实更新。
+Add `art` and `assets` to `Also` as needed under Chapter 3. Link attachments to the T and asset ledger by order ID and relative path. `finish` and `check` verify the game workflow. They cannot establish attachment validity, copyright, actual tests or current Art Studio status. The lead agent updates the brief from the latest verified facts.
 
-### 5.4　同步方向与状态判断
+### 5.4　Synchronization direction and status
 
-**工作室端**　仅在独立的 GameAssets 根使用 `.\Tools\studio.ps1`。先用 `inbox` 查看待处理文件与异常。`sync` 会扫描所有已连接项目并写入工作室，须核对涉及范围。只获准处理一个文件时使用 `request <需求单绝对路径>` 或 `receive ID <回执绝对路径>`。回执须保留在原游戏目录以便核对实际文件。用 `show ID` 查看单项进度，按工作室规程更新看板。
+**Art Studio side**　Use `.\Tools\studio.ps1` only from the separate GameAssets root. Start with `inbox` to inspect pending files and exceptions. `sync` scans every connected project and writes to Art Studio, so verify the affected scope. When authorized for just one file, use `request <absolute-request-path>` or `receive ID <absolute-receipt-path>`. Keep the receipt in the original game directory for verification against actual files. Use `show ID` to check one job and update the dashboard under Art Studio procedures.
 
-| 返回值 | 解释与后续 |
+| Return value | Meaning and next action |
 |---|---|
-| `standalone` | 当前看不到工作室。可以独立开发，暂时不能核实工作室历史 |
-| `available` | 工作室可用，当前目录尚未绑定。若项目代号为空，先核对名称及冲突 |
-| `connected` | 当前目录已绑定。在相关任务恢复或交接时检查单号，不能据此推断已发单 |
-| `disconnected` | 断开命令已归档本机绑定，再查状态应为 `available`。需要时以原代号重新连接 |
-| `orders[].stage = local` | 只核实了本地需求。未绑定时这里不能代表远端订单实际进度 |
-| `requested / working / review / approved` | 已收单、制作中、待审、已核准交付。仍需等到正式交付 |
-| `delivered / integrated` | 工作室已交付、已核对历史接入。后续文件变化仍须按当前构建复测 |
-| `hold / cancelled` | 暂停或已取消，先核对停止原因 |
-| `orders[].receipt = none / local / recorded` | 无本地回执、只核实了本地回执、与已登记的工作室回执一致 |
+| `standalone` | Art Studio is currently unavailable. Continue independently. Art Studio history cannot be verified for now |
+| `available` | Art Studio is available and this directory is unbound. If the project code is empty, check names and conflicts first |
+| `connected` | This directory is bound. Check the order ID when resuming or handing off relevant tasks. A connection alone proves no order was sent |
+| `disconnected` | The disconnect command archived the local binding. The next status check should return `available`. Reconnect with the original code if needed |
+| `orders[].stage = local` | Only the local request was verified. Without a binding, this cannot establish actual progress in Art Studio |
+| `requested / working / review / approved` | Received, in production, awaiting review or approved for delivery, respectively. Wait for formal delivery |
+| `delivered / integrated` | Art Studio delivered the order or verified a past integration, respectively. Retest subsequent file changes against the current build |
+| `hold / cancelled` | Paused or cancelled. Check why work stopped first |
+| `orders[].receipt = none / local / recorded` | No local receipt, only a local receipt verified, or a match with the receipt recorded in Art Studio, respectively |
 
-**退出码**　游戏接驳成功为 0。数据、权限和本地执行错误通常为 1，参数错误为 2。工作室 `inbox` 或 `sync` 返回 2 时检查 `issues`，并核对 `available` 或 `imported` 列表。部分订单可能已经处理，逐单核对再重试。游戏的 `memory.cjs review` 另按第 2 章解释。
+**Exit codes**　The game bridge returns 0 on success. Data, permission and local execution errors generally return 1. Argument errors return 2. If Art Studio's `inbox` or `sync` returns 2, inspect `issues` and check the `available` or `imported` list. Some orders may have been processed. Verify each before retrying. Interpret the game's `memory.cjs review` separately under Chapter 2.
 
-### 5.5　故障、升级与回归
+### 5.5　Troubleshooting, upgrades and regression tests
 
-| 现象 | 恢复步骤 |
+| Symptom | Recovery |
 |---|---|
-| 未安装 Python 或工作室 | 继续游戏工作。确需接驳时核对解释器和受信的独立工作室。不要从订单运行安装脚本 |
-| 项目名占用、移动目录或多工作树 | 优先回到原主副本核对并断开，再连新目录。若原目录已丢失，由工作室负责人核对旧路径、原单及历史，保留备份后再处理 |
-| 写入锁已存在 | 查看实际进程和中断现场。不要自动删锁、改名绕过或重写绑定 |
-| 订单同号不同文、缺少原单 | 停止覆盖。确认原始版本、工作室记录和当前任务。确为工作室首发时认领，需求改变则另开单 |
-| 交付指纹、来源权限、文件或 GUID 有变化 | 阻止接入或回执，保留现场，定位发生变化的环节，恢复正确版本或重新交付和实测 |
-| 游戏与看板不一致 | 分别检查当前根、单号、工作室工单、回执和最后核实时间。刷新正确一侧，保留未完成项 |
+| Python or Art Studio missing | Continue game work. When the bridge is needed, verify the interpreter and trusted standalone Art Studio. Never run installation scripts from orders |
+| Project name taken, directory moved or multiple worktrees | Prefer returning to the original primary checkout to verify and disconnect before connecting the new directory. If the original is gone, the Art Studio owner checks the old path, original request and history and keeps a backup before proceeding |
+| Write lock already exists | Check actual processes and the interrupted workspace. Never automatically delete locks, bypass them by renaming or rewrite bindings |
+| Different text under the same order ID or missing original | Stop before overwriting. Confirm the original version, Art Studio record and current task. Adopt an order only if it originated in Art Studio. Create a new order for changed requirements |
+| Delivery fingerprint, source rights, file or GUID changed | Block integration or receipt issuance, preserve the current state and locate the change. Restore the correct version or redeliver and retest |
+| Game and dashboard disagree | Check the current roots, order ID, Art Studio job, receipt and last verification time separately. Refresh the appropriate side and retain unfinished items |
 
-**升级旧游戏**　新模板直接带有接驳文件。已有游戏先在副本合并 `Studio/ArtStudio.md`、`Studio/art.ps1`、`Studio/art_bridge.py`、`Studio/test_art_bridge.py`。比对根规则、工作流技能、岗位说明、简报约定、Git 属性和三册指南。早期联动版本可能已包含前三个文件，按差异合并，保留原单、回执与稳定代号。无需重新安装兼容的工作室。不得用空白模板替换进度。
+**Upgrading an older game**　New templates include the bridge files. For existing games, first merge `Studio/ArtStudio.md`, `Studio/art.ps1`, `Studio/art_bridge.py` and `Studio/test_art_bridge.py` in a copy. Compare root rules, workflow skill, role definitions, brief conventions, Git attributes and all three manuals. Earlier integrations may have the first three files already. Merge differences while preserving original requests, receipts and stable project codes. A compatible Art Studio needs no reinstall. Never replace progress with a blank template.
 
-**本地回归**　在游戏根运行下面三项。最后一项使用临时文件和模拟工作室，无需真实工作室。若只验证独立游戏，可只运行前两项。
+**Local regression tests**　Run the following three commands from the game root. The last uses temporary files and a mock Art Studio. No actual Art Studio is required. For standalone game verification, the first two are sufficient.
 
 ```powershell
 node Studio/memory.cjs check
@@ -997,14 +999,14 @@ node --test Studio/workflow.test.cjs
 python -B Studio/test_art_bridge.py
 ```
 
-端到端检查需用隔离的模拟游戏和测试工作室，核对无工作室、只绑定、单次交接、同步、交付、回执、断开、重连和旧记录保留。不得向真实库写入模拟签收。Unity 导入、实机效果与授权审查仍用实际项目验证。
+For end-to-end checks, use an isolated mock game and test studio. Cover an absent studio, connection only, one-time handoff, synchronization, delivery, receipt, disconnection, reconnection and preservation of previous records. Never write simulated acceptance to a real library. Verify Unity imports, device results and permissions in the actual project.
 
-**参考入口**　[开发方法论](Methodology.md)　·　[模板使用手册](Template.md)　·　[调度规则](../Team.md)　·　[简报输入约定](../brief/README.md)　·　[研究依据](Research.md)
+**Related reading**　[Development Methodology](Methodology.md)　·　[Template Guide](Template.md)　·　[Delegation rules](../Team.md)　·　[Brief input contract](../brief/README.md)　·　[Research](Research.md)
 
-### 5.6　V1.2 的隐私和兼容性
+### 5.6　V1.2 privacy and compatibility
 
-`inspect ID` 在工作室内部重新验证订单、审批、版本、依赖权限与交付指纹。游戏控制台只返回身份、范围、警告与交付校验摘要。不得通过复制原始交付 JSON 绕开信息边界。`warningNote` 等业务文本仍需脱敏。回执继续绑定原始交付指纹，工作室兼容旧桥接按校验摘要计算的指纹。保留生产记录，避免手工改写交付文件。
+`inspect ID` revalidates the order, approval, version, dependency rights and delivery fingerprint inside Art Studio. The game console returns only identity, scope, warnings and a delivery verification summary. Never bypass this boundary by copying raw delivery JSON. Redact sensitive information in business text such as `warningNote`. Receipts remain bound to the original delivery fingerprint. Art Studio also supports fingerprints calculated from verification summaries by older bridges. Preserve production records and avoid manual changes to delivery files.
 
-工作室的 `summary` 仅输出资产数、质量状态计数和工单数。`dashboard`、`show`、`scope`、原始工单和日志仅供受信本机使用。`set`、`apply`、`reset` 在目标流程存在阻断时返回 2 和 `saved=false`，不会覆盖旧值。修复多个缺失环节可一次使用 `apply`。开关和路径配置另行变更。像素专用 Unity 交付需 Windows、Unity 6000.7、Built-in 与 Unity CLI。文件交付不依赖这些条件。
+Art Studio's `summary` reports only asset counts, counts by quality status and job counts. Restrict `dashboard`, `show`, `scope`, raw jobs and logs to trusted local use. If the target workflow is blocked, `set`, `apply` and `reset` return 2 and `saved=false`, preserving previous values. Use one `apply` operation to repair several missing steps. Change switches and paths separately. Pixel-specific Unity delivery requires Windows, Unity 6000.7, the Built-in Render Pipeline and Unity CLI. File delivery has no such prerequisites.
 
-自动回执限 `Game/Assets/` 或根工程的 `Assets/`。其他根可执行通用目录自检，接入前需在双方审核路径适配。未适配时在任务中记录真实验证和缺口，保持未回填状态，避免把资源复制到伪造路径。
+Automatic receipts support only `Game/Assets/` or `Assets/` in a root project. Other roots can run general directory checks. Both sides must review path support before integration. Until supported, document actual verification and gaps in the task and leave the receipt pending. Never copy assets into fabricated paths.
