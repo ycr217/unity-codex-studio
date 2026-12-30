@@ -2,7 +2,7 @@
 
 [English](Reference.md) · **简体中文**
 
-第三册　配置、命令与记录规范　·　V1.3　·　[模板使用手册](Template.zh-CN.md)　·　[开发方法论](Methodology.zh-CN.md)　·　[手册总览](Handbook.zh-CN.md)
+第三册　配置、命令与记录规范　·　V1.4　·　[模板使用手册](Template.zh-CN.md)　·　[开发方法论](Methodology.zh-CN.md)　·　[手册总览](Handbook.zh-CN.md)
 
 **使用范围**　技术负责人、主 Agent 及模板维护者按需查阅。日常评审可直接使用第二册。命令均以仓库根为工作目录，写入操作仅在已授权的实际项目或独立测试副本执行。
 
@@ -13,6 +13,8 @@
 | 索引、T、D、简报或任一种专业资料如何填写 | 第 3 章，按名称或文件名查找 |
 | 如何排错、验证与维护模板 | 第 4 章 |
 | 如何连接 Art Studio、核对单据、排查接入与解绑 | 第 5 章 |
+
+**[V1.4 快速上手](QuickStart.zh-CN.md)**　本机初始化。运行 `node Studio/first-run.cjs` 只读检查。加 `--apply` 后写入 Git 忽略的 `.studio-local/first-run.json`。用 `--unity MyGame` 指定仓库中的相对工程根，用 `--hub <目录>` 指定包含版本子目录的编辑器安装位置。`--details` 的输出只留在本机。机器、位置或检查结果变化时重新检查。状态文件异常时保留原件排查。测试命令为 `node --test Studio/first-run.test.cjs`。不会安装软件、启动编辑器、创建工程或绑定工作室。
 
 ## 01　Codex 项目指令与工具
 
@@ -876,7 +878,7 @@ node Studio/memory.cjs review
 
 ### 4.3　既有游戏的差异升级
 
-先保存原分支、真实游戏文件和未提交工作，在独立分支或副本比较。V1.3 是模板的正式发布标识。`Studio/catalog.json` 中的 `version` 是独立的内部格式编号。示例中的 V5、V0.5 和 RC1 表示虚构游戏的版本。不要用空白模板覆盖 `PROJECT.md`、`Docs/`、`brief/brief.json` 或真实工程。仅合并需要的通用变更。已生成的游戏仓库不会随模板更新自动改动。
+先保存原分支、真实游戏文件和未提交工作，在独立分支或副本比较。V1.4 是模板的正式发布标识。`Studio/catalog.json` 中的 `version` 是独立的内部格式编号。示例中的 V5、V0.5 和 RC1 表示虚构游戏的版本。不要用空白模板覆盖 `PROJECT.md`、`Docs/`、`brief/brief.json` 或真实工程。仅合并需要的通用变更。已生成的游戏仓库不会随模板更新自动改动。
 
 从更早结构升级，依据真实交付物重新判断阶段。原型与切片归属 04，正式生产归属 05，06 单独收敛和打磨。补核 T 的 Version、Criteria，保留历史决定编号。手填历史先按原始来源迁入 Stage history，核对编号冲突、制作用量及既有授权后再首次同步。来源缺失的内容保留待复核状态。
 
@@ -913,13 +915,13 @@ git status --short
 | 范围 | 要求 |
 |---|---|
 | 游戏根 | 游戏仓库根包含 `AGENTS.md`、`PROJECT.md` 与 `Studio/art_bridge.py`。只绑定日常集成副本，不绑定原模板、样例或第二个工作树 |
-| 工作室根 | 兼容 Art Studio V1.3。包含 `Tools/art_studio.py`、`Tools/game_assets.py`、`Config/catalog.json` 的 `schema_version = 2`、`Library/` 与 `Projects/`。工具检查结构，操作者核对实现和来源 |
+| 工作室根 | 兼容 Art Studio V1.4。包含 `Tools/art_studio.py`、`Tools/game_assets.py`、`Config/catalog.json` 的 `schema_version = 2`、`Library/` 与 `Projects/`。工具检查结构，操作者核对实现和来源 |
 | 路径 | 优先采用当前进程明确设置的 `ART_STUDIO_ROOT`，值为可信绝对路径。否则读取用户目录下的 `.config/unity-codex-studio/root.json`，由工作室 `flow register` 创建。两者都没有时独立运行。两个根目录互不包含，避免符号链接、目录联接和上跳路径 |
 | 本地权限 | `status` 只读。连接与断开需能写工作室本机绑定。处理交付需能运行受信任的工作室脚本。游戏写权限和工作室写权限分别核对 |
 | 项目标识 | 首字符为英文字母，其后允许英文字母、数字、短横线和下划线。代号最多 62 字符，单号最多 64 字符，格式为 `<代号>-<非空后缀>`，保留足够后缀空间。避开 Windows 设备名与项目代号 Library |
 | 本机保管 | 绑定在工作室 `Production/Sources/<代号>.json`，保存代号和游戏本机路径。不能写入游戏仓库。不要通过订单或下载内容设置可执行程序位置 |
 
-**本机定位与游戏绑定**　首次在可信工作室根运行 `python -B Tools/workflow.py register`，查询用 `location`。如要解除某一游戏，在其原副本运行 `python -B Studio/art_bridge.py disconnect Forest` 并验证。V1.3 的 `unregister` 只在绑定为零时取消机器定位，仍有绑定则返回 2，保留登记。环境变量 `ART_STUDIO_ROOT` 单独生效。旧版本没有这一保护。
+**本机定位与游戏绑定**　首次在可信工作室根运行 `python -B Tools/workflow.py register`，查询用 `location`。如要解除某一游戏，在其原副本运行 `python -B Studio/art_bridge.py disconnect Forest` 并验证。V1.4 的 `unregister` 只在绑定为零时取消机器定位，仍有绑定则返回 2，保留登记。环境变量 `ART_STUDIO_ROOT` 单独生效。旧版本没有这一保护。
 
 ### 5.2　游戏端命令
 
@@ -1003,7 +1005,7 @@ python -B Studio/test_art_bridge.py
 
 **参考入口**　[开发方法论](Methodology.zh-CN.md)　·　[模板使用手册](Template.zh-CN.md)　·　[调度规则](../Team.zh-CN.md)　·　[简报输入约定](../brief/README.zh-CN.md)　·　[研究依据](Research.zh-CN.md)
 
-### 5.6　V1.3 的隐私和兼容性
+### 5.6　V1.4 的隐私和兼容性
 
 `inspect ID` 在工作室内部重新验证订单、审批、版本、依赖权限与交付指纹。游戏控制台只返回身份、范围、警告与交付校验摘要。不得通过复制原始交付 JSON 绕开信息边界。`warningNote` 等业务文本仍需脱敏。回执继续绑定原始交付指纹，工作室兼容旧桥接按校验摘要计算的指纹。保留生产记录，避免手工改写交付文件。
 
@@ -1011,7 +1013,7 @@ python -B Studio/test_art_bridge.py
 
 自动回执限 `Game/Assets/` 或根工程的 `Assets/`。其他根可执行通用目录自检，接入前需在双方审核路径适配。未适配时在任务中记录真实验证和缺口，保持未回填状态，避免把资源复制到伪造路径。
 
-**V1.3 · 独立道具检查**　在工作室根目录运行 `python -B Tools/portable_asset.py Staging/Lamp/payload --prepare Staging/Lamp/draft.json --out Staging/Lamp/checked.json`，汇总两份已有评审。新样件的草案填写 `preview`、`parts`、`runtime` 和 `authoring`。登记时将生成的规格传给 `register --portable`。工具已登记的成品不得原样重复登记。可选的 `studio-portable-1` 规范沿用 v2 清单与游戏接驳协议。
+**V1.4 · 独立道具检查**　在工作室根目录运行 `python -B Tools/portable_asset.py Staging/Lamp/payload --prepare Staging/Lamp/draft.json --out Staging/Lamp/checked.json`，汇总两份已有评审。新样件的草案填写 `preview`、`parts`、`runtime` 和 `authoring`。登记时将生成的规格传给 `register --portable`。工具已登记的成品不得原样重复登记。可选的 `studio-portable-1` 规范沿用 v2 清单与游戏接驳协议。
 
 **导出核验**　使用登记返回的完整键，例如 `python -B Tools/game_assets.py archive Projects/Forest/3D/Props/Lamp/v001 Lamp.zip`。解压到新的短路径，对包含 `asset.json` 的版本目录运行 `python -B Tools/portable_asset.py <版本目录>`。工具核对清单、包内链接与评审指纹。模型和贴图仍需实际回读。组合件若依赖其他已登记资产，保留精确依赖并使用普通登记方式。
 

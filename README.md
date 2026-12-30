@@ -2,7 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Use this template](https://github.com/ycr217/unity-codex-studio/generate) · [Download V1.3](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.3) · [Template Guide](Guide/Template.md) · [Handbook](Guide/Handbook.md)
+**[Start here · First run](Guide/QuickStart.md)**　Sidebar sections are optional. Open the game root in Codex and ask “Initialize this project locally and help me design one player choice.” Setup preserves existing projects and preferences and installs nothing.
+
+[Use this template](https://github.com/ycr217/unity-codex-studio/generate) · [Download V1.4](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.4) · [Template Guide](Guide/Template.md) · [Handbook](Guide/Handbook.md)
 
 A Unity game development template for solo developers and small teams working with Codex. Start with one player decision, turn it into a playable prototype, and review the results in a local producer brief. Each game has its own repository. Several games can share one optional local Art Studio, which also works independently.
 
@@ -11,7 +13,7 @@ A Unity game development template for solo developers and small teams working wi
 | Goal | First step | What to check |
 |---|---|---|
 | Make a game | Create a repository from this template. Private is recommended. For the offline kit, open `project/`. Start Codex in the directory containing `AGENTS.md` and use the prompt below. | Review the one-page design and experiment scope. Open `brief/Brief.html` for the initial brief. The Unity project comes later. |
-| Make art | Download the standalone Art Studio from the [V1.3 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.3). With Python 3.11+, run `python -B Tools/art_studio.py doctor` in `GameAssets/`. | Check local tool availability. An empty library is valid. Generation services can stay disabled. |
+| Make art | Download the standalone Art Studio from the [V1.4 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.4). With Python 3.11+, run `python -B Tools/art_studio.py doctor` in `GameAssets/`. | Check local tool availability. An empty library is valid. Generation services can stay disabled. |
 | Connect both | Register a trusted studio, then explicitly connect each new game as described below. | Run `python -B Studio/art_bridge.py status` in the game. Look for `connected` and the intended project ID. Connecting sends no orders or uploads. |
 
 Run `node Studio/memory.cjs check` and `node Studio/memory.cjs next` from the game root for read-only checks. GitHub’s source archive contains the game template. The separate game ZIP also includes examples. Supply your own assets, models and editor. The game ZIP includes both handbook languages. The studio ZIP includes English and Simplified Chinese operating guides.
@@ -25,7 +27,7 @@ Start with the **[Template Guide](Guide/Template.md)**. Agree on scope in the ma
 | Volume | What it covers |
 |---|---|
 | [1 · Development Methodology](Guide/Methodology.md) | Design, multiplayer validation, technical decisions, production, delivery, code quality, Git, art responsibilities and worked examples |
-| [2 · Template Guide](Guide/Template.md) | Setup, responsibilities across seven stages, the brief, all 68 files including 15 Chinese companions, 21 record types and two optional art records |
+| [2 · Template Guide](Guide/Template.md) | Setup, responsibilities across seven stages, the brief, all 74 files including 17 Chinese companions, 21 record types and two optional art records |
 | [3 · Technical Reference](Guide/Reference.md) | Rules, commands, reviews, fields for all 23 record types, the art bridge and troubleshooting |
 
 [Handbook](Guide/Handbook.md) · [Research and design decisions](Guide/Research.md) · [Team roles](Team.md) · [Brief maintenance](brief/README.md)
@@ -54,7 +56,7 @@ At Stage 03 or before the first authorized prototype, the lead agent confirms th
 
 **Game only.** Skip this section. Startup, design, the brief and routine checks work without Python or an art library. Create assets in the game or import licensed content.
 
-**First studio setup.** Download Art Studio separately from the [V1.3 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.3). Extract it fully outside the game. Open `GameAssets/` in Codex, verify its source and run `python -B Tools/workflow.py register` once per machine. Recheck after moving it. Standalone use requires no registration.
+**First studio setup.** Download Art Studio separately from the [V1.4 release](https://github.com/ycr217/unity-codex-studio/releases/tag/V1.4). Extract it fully outside the game. Open `GameAssets/` in Codex, verify its source and run `python -B Tools/workflow.py register` once per machine. Recheck after moving it. Standalone use requires no registration.
 
 **Choose tools.** Open the studio’s `Dashboard/Flow.html` to change one order, a game or machine defaults. Hunyuan3D, Tripo and Blender MCP start disabled in the general package. File handoff alone is supported. See the studio’s `Guide/Workflow.html`.
 
@@ -67,7 +69,7 @@ Connect only. Do not place orders, produce assets or import anything.
 Preserve existing records if there is a binding conflict.
 ```
 
-For a temporary location, set `ART_STUDIO_ROOT` in the local session. The bridge requires Python 3.11+ and a compatible local Art Studio V1.3. The studio stores the binding locally. No machine paths need to be committed to the game. The template excludes the studio itself, generation skills, assets and credentials.
+For a temporary location, set `ART_STUDIO_ROOT` in the local session. The bridge requires Python 3.11+ and a compatible local Art Studio V1.4. The studio stores the binding locally. No machine paths need to be committed to the game. The template excludes the studio itself, generation skills, assets and credentials.
 
 **Commission work.** The game lead prepares a request. The studio session receives, evaluates, produces and delivers within the authorization given. The game issues a receipt only after reviewing the result in the game. There is no background watcher or automatic cross-session action. To use the studio alone, open its project directly. See [Template Guide, chapter 9](Guide/Template.md) and [Technical Reference, chapter 5](Guide/Reference.md).
 
@@ -111,13 +113,13 @@ Use `node Studio/memory.cjs finish` to save and synchronize state. Exit code 2 f
 
 This project defines its own conventions. See the [research notes](Guide/Research.md) for upstream projects and platform sources.
 
-## Portable assets in V1.3
+## Portable assets in V1.4
 
 A standalone studio prop can keep its editable source, runtime models, textures, part definitions, art and technical reviews and repair evidence in one version. The studio lead verifies local references and file hashes before archiving. Review remaining risks on the overview page and decide separately when to test in Unity. Assemblies with real external dependencies keep the regular workflow.
 
-[Handoff guide](Guide/Template.md) · [Verification and recovery](Guide/Reference.md) · [Download the standalone studio](https://github.com/ycr217/unity-codex-studio/releases/download/V1.3/Art-Studio-V1.3.zip)
+[Handoff guide](Guide/Template.md) · [Verification and recovery](Guide/Reference.md) · [Download the standalone studio](https://github.com/ycr217/unity-codex-studio/releases/download/V1.4/Art-Studio-V1.4.zip)
 
-### V1.3 migration
+### V1.4 migration
 
 Preserve game decisions, acceptance records, engine layout and asset GUIDs. If connecting a studio, validate orders and receipts on a copy first. The studio rejects workflows with missing dependencies. Disconnect bound games individually before removing machine-wide studio registration. Keep the dashboard private.
 

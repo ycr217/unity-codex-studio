@@ -2,7 +2,7 @@
 
 **English** · [简体中文](Template.zh-CN.md)
 
-Volume 2 · Project operations and file guide · V1.3 · [Development Methodology](Methodology.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
+Volume 2 · Project operations and file guide · V1.4 · [Development Methodology](Methodology.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
 
 **Two places cover daily work.** As producer, use the main Codex conversation to set goals, weigh options and confirm scope. Open `brief/Brief.html` in a local browser to review results. Start with chapters 1 and 2. Return to chapter 3 for your current stage and chapter 4 for acceptance. Search chapters 5–7 by filename. Chapter 8 covers troubleshooting and handoffs. Skip chapter 9 if you only use the game project.
 
@@ -12,11 +12,13 @@ Volume 2 · Project operations and file guide · V1.3 · [Development Methodolog
 | Decide what needs your attention | Chapter 2 | Authorize work while keeping key decisions in your hands |
 | Know what to expect this week | Chapter 3 | Review results for your stage and decide whether to continue |
 | Check progress and plan your time | Chapter 4 | Find test gaps, pending work, estimated effort and external delays in the brief |
-| Look up a file that ships with the repository | Chapter 5 | Identify the purpose of each of the 68 shipped files and 19 specialist roles |
+| Look up a file that ships with the repository | Chapter 5 | Identify the purpose of each of the 74 shipped files and 19 specialist roles |
 | Look up a record created during development | Chapter 6 | Know when to create, reuse, update or retain each of 21 record types |
 | Locate Unity files, models, caches and starter examples | Chapter 7 | Decide what to commit, back up separately or regenerate |
 | Change sessions, change direction or investigate incorrect records | Chapter 8 | Request a check and resume work |
 | Connect to Art Studio, place an order, receive a delivery or disconnect | Section 1.5 and chapter 9 | Choose a workflow and track the two optional record types and in-game acceptance |
+
+**[V1.4 quick start](QuickStart.md)**　First session. Open the directory containing PROJECT.md, keep the hidden folders and ask the agent to initialize the workspace. It checks Node, Git, the project skill, role files, Unity roots and editor candidates. Missing Python affects only optional features. A blank project can begin design immediately. A saved setup records no game decision and never reorganizes your sidebar.
 
 ## 01 Start with a blank template
 
@@ -302,11 +304,11 @@ Whenever possible, include the version, accepted scope, untested or rejected ite
 
 Whenever something actually changes, the lead agent should sync the original source, index and brief. If old and new conclusions conflict, establish which version applies first and retain the evidence behind the earlier judgment.
 
-## 05 The 68 template files
+## 05 The 74 template files
 
 ### 5.1 Nine files at the root
 
-V1.3 ships 53 base files and 15 Simplified Chinese companions, 68 in total. The tables describe base files relative to the game root. The .zh-CN companions cover README, PROJECT, Team, SECURITY and THIRD_PARTY_NOTICES at the root, the brief README, Guide/Research and both Markdown and HTML for the handbook and three volumes. Keep PROJECT.md as the single live index. PROJECT.zh-CN.md is a reading template. Git data, outer packaging, teaching examples and subsequent game files are excluded.
+V1.4 ships 57 base files and 17 Simplified Chinese companions, 74 in total. The tables describe base files relative to the game root. The .zh-CN companions cover README, PROJECT, Team, SECURITY and THIRD_PARTY_NOTICES at the root, the brief README, Guide/Research and both Markdown and HTML for QuickStart, the handbook and three volumes. Keep PROJECT.md as the single live index. PROJECT.zh-CN.md is a reading template. Git data, outer packaging, teaching examples and subsequent game files are excluded.
 
 | File | Purpose and owner | When the producer should read or change it |
 |---|---|---|
@@ -320,7 +322,7 @@ V1.3 ships 53 base files and 15 Simplified Chinese companions, 68 in total. The 
 | `SECURITY.md` | Sensitive local files, redaction requirements for reports and private contact channels | Read before trusting the template or when discovering a leak |
 | `.gitattributes` | Normalizes line endings for selected text files and marks common images, models and sounds as binary | Adjust for cross-platform line endings, asset merges or large-file management. Git LFS is disabled |
 
-### 5.2 Twelve files for rules and tools
+### 5.2 Fourteen files for rules and tools
 
 | File | Responsibility | When it matters |
 |---|---|---|
@@ -331,6 +333,8 @@ V1.3 ships 53 base files and 15 Simplified Chinese companions, 68 in total. The 
 | `Studio/catalog.json` | Requirements for seven stages and formats, triggers, exclusions and examples for 23 record types | The maintainer updates it when customizing documents or stage requirements. No daily input needed |
 | `Studio/memory.cjs` | Command entry point the lead agent uses to read and write tasks and decisions, organize assessments and sync the brief | The lead agent investigates save, recovery and reference errors here. No need to double-click |
 | `Studio/workflow.cjs` | Determines required material, historical validity, multiplayer conditions, version relationships and review gaps | See volume 3 if an assessment disagrees with records. Leaves Unity closed |
+| `Studio/first-run.cjs` | Inspect local setup and Unity versions | First session or machine change |
+| `Studio/first-run.test.cjs` | Local setup tests | Test upgrades on isolated fixtures |
 | `Studio/workflow.test.cjs` | Regression tests for the workflow using isolated examples | Run after template upgrades and tool changes. Test gameplay separately |
 | `Studio/ArtStudio.md` | Game lead’s art handoff procedure covering when to read, place orders and update records | Read only when connecting, disconnecting, commissioning or handling studio orders. Producers can use chapter 9 |
 | `Studio/art.ps1` | Windows bridge entry point that selects local Python and forwards arguments | Optional. If no interpreter is found, the agent checks the local environment. Core game work can continue |
@@ -346,7 +350,7 @@ V1.3 ships 53 base files and 15 Simplified Chinese companions, 68 in total. The 
 | `brief/README.md` | Field conventions, formats and input examples for maintaining the brief | Consult when customizing data. Producers can skip it in daily work |
 | `brief/render.cjs` | Converts checked input into an offline page, including layout and interactions | Adjust only for confirmed presentation changes. Regeneration overwrites manual edits to the finished HTML |
 
-### 5.4 Nine documentation files
+### 5.4 Eleven documentation files
 
 Markdown and HTML present the same content in two formats. Markdown suits GitHub, comparisons and maintenance. HTML supports local search and printing. Update the corresponding offline edition whenever the text changes. `finish` refreshes only the producer brief.
 
@@ -354,6 +358,8 @@ Markdown and HTML present the same content in two formats. Markdown suits GitHub
 |---|---|---|
 | `Guide/Handbook.md` | GitHub overview of all three volumes at the original entry point | Choose where to start |
 | `Guide/Handbook.html` | Local overview of all three volumes at the original handbook address | Open after extraction or from an older bookmark |
+| `Guide/QuickStart.md` | Quick start and optional workspace layout | Before the first request |
+| `Guide/QuickStart.html` | Offline quick start | Copy a first message |
 | `Guide/Methodology.md` | Volume 1, covering decisions from idea to delivery | Set principles for process, code quality and acceptance |
 | `Guide/Methodology.html` | Offline volume 1 | Study chapters, find examples or print |
 | `Guide/Template.md` | Volume 2, this Template Guide | Look up stages, files and responsibilities on GitHub |
@@ -487,7 +493,7 @@ Game/
 
 **Exceptions.** Follow actual requirements for Package Manager dependencies, plugin-specific paths, Unity reserved directories and existing project structures. Keep source artwork in the separate studio or in `ArtSource/` at the repository root. The latter is ignored by default and needs a separate backup. Put only approved runtime assets in the game. Keep archives, service keys and original licensing evidence out of Assets.
 
-The table gives common examples. Actual files depend on the Unity version, creation template, chosen packages and game. They fall outside the 68 shipped files and 21 additional project record types. New projects default to `Game/`. For existing projects, interpret paths relative to the real Unity root.
+The table gives common examples. Actual files depend on the Unity version, creation template, chosen packages and game. They fall outside the 74 shipped files and 21 additional project record types. New projects default to `Game/`. For existing projects, interpret paths relative to the real Unity root.
 
 | Path or type | Origin and purpose | Typical handling |
 |---|---|---|
@@ -695,10 +701,10 @@ Keep all tasks, deliveries and usage records. Leave other games untouched.
 
 ### 9.6 Bindings, evidence and personal settings
 
-- If other games still use the studio, run `python -B Studio/art_bridge.py disconnect Forest` only from the main checkout of the game to disconnect. Replace Forest with the actual ID. Recheck `status` and the binding count reported by `python -B Tools/workflow.py location` in the studio. Run `unregister` only once all sources are disconnected and removal of the local registration is confirmed. With active bindings, V1.3 preserves the location and returns 2.
+- If other games still use the studio, run `python -B Studio/art_bridge.py disconnect Forest` only from the main checkout of the game to disconnect. Replace Forest with the actual ID. Recheck `status` and the binding count reported by `python -B Tools/workflow.py location` in the studio. Run `unregister` only once all sources are disconnected and removal of the local registration is confirmed. With active bindings, V1.4 preserves the location and returns 2.
 - During handoff, use `inspect` to check scope, warnings and file fingerprints. Original studio records stay local. Moving original delivery records, licensing evidence, sign-off text or the local dashboard into the game repository requires permission. For counts alone, run `python -B Tools/art_studio.py summary` in the studio and review the output before sharing.
-- Preview tool selection with `python -B Tools/workflow.py plan prop --use shape=tripo` first. V1.3 refuses to save preferences for an unavailable plan. Verify the required tools or choose another approach once authorized. Adjusting the workflow alone starts no work.
+- Preview tool selection with `python -B Tools/workflow.py plan prop --use shape=tripo` first. V1.4 refuses to save preferences for an unavailable plan. Verify the required tools or choose another approach once authorized. Adjusting the workflow alone starts no work.
 
-**V1.3 · Review one portable asset**　In the local studio dashboard, select the latest version and open `Overview.html` when provided, or read `report.md`. The newest version may still be pending. Clear the latest-only filter to compare versions. Check `QA/Reviews/Art.md` and `QA/Reviews/Technical.md`. When a defect was repaired, review `QA/Revisions/` for the original problem, the change and the retest. A production revision and a library version can have different numbers.
+**V1.4 · Review one portable asset**　In the local studio dashboard, select the latest version and open `Overview.html` when provided, or read `report.md`. The newest version may still be pending. Clear the latest-only filter to compare versions. Check `QA/Reviews/Art.md` and `QA/Reviews/Technical.md`. When a defect was repaired, review `QA/Revisions/` for the original problem, the change and the retest. A production revision and a library version can have different numbers.
 
 **The studio lead** packages source, outputs, parts, textures and evidence. The lead checks the detached export before retiring working files. The producer reviews unresolved risks and selects the version for testing. The game lead checks rights and only imports the selected runtime files and textures in an approved test location. Keep original records and scripts out of the game repository. Find the full studio guide in the separate Art Studio ZIP at `GameAssets/Guide/Portable.en.html`.

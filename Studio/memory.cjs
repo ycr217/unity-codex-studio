@@ -256,7 +256,7 @@ function hook(){
  const e=JSON.parse(fs.readFileSync(0,'utf8'))
  const send=x=>process.stdout.write(JSON.stringify(x))
  if(path.resolve(e.cwd||process.cwd())!==ROOT||e.stop_hook_active)return send({})
- if(e.hook_event_name==='SessionStart')return send({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'For studio project work follow AGENTS.md. Restore via PROJECT.md and only relevant handoffs/decisions. Reconcile unfinished Writing and working changes before resuming. Respect read-only requests.'}})
+ if(e.hook_event_name==='SessionStart')return send({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:'For game work follow AGENTS.md and its first-run check. Sidebar grouping is optional. Restore via PROJECT.md and only relevant handoffs/decisions. Reconcile unfinished Writing and working changes before resuming. Respect read-only requests.'}})
  if(e.hook_event_name!=='Stop')return send({})
  const i=info()
  if(!i.writing.length)return send({})

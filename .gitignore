@@ -52,3 +52,4 @@ Thumbs.db
 /Artifacts/
 /ArtSource/
 # Brief.html is a versioned, offline snapshot. Do not put private data in the brief.
+/.studio-local/

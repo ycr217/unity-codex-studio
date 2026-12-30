@@ -2,11 +2,13 @@
 
 **English** · [简体中文](Methodology.zh-CN.md)
 
-Volume 1 · Production and acceptance · V1.3 · [Template Guide](Template.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
+Volume 1 · Production and acceptance · V1.4 · [Template Guide](Template.md) · [Technical Reference](Reference.md) · [Handbook](Handbook.md)
 
 **Who this is for** Independent developers and small teams managing production from concept to delivery. Start with Chapters 1–4. During implementation, consult Chapters 5–8 as risks arise. Section 7.6 explains when to use Art Studio and how to manage art costs across all seven stages. Chapter 9 uses single-player and multiplayer examples to show how one delivery can inform the next investment decision.
 
 **Three questions guide this volume.** How do you turn an idea into observable gameplay? How can you test the most consequential unknown at the lowest cost? How do you decide whether to continue, cut scope or stop? See Volume 2 for repository operations and file purposes, and Volume 3 for field constraints and troubleshooting.
+
+**[V1.4 quick start](QuickStart.md)**　Before the first experiment, separate design readiness from tool readiness. Identify the primary project and one lead. Create additional chats only for distinct outcomes. Keep existing sidebar sections or use none. A discovered editor has not yet built or tested the game.
 
 ## 01 Production principles and responsibilities
 
@@ -606,7 +608,7 @@ The lead agent first checks dimensions, origin, collisions, rig, materials and c
 | 06 Scope freeze | Which deviations actually affect play or delivery? | Recheck the most visible deviations, memory, loading and presentation on target hardware. Retain a recoverable version |
 | 07 Release and support | Can the game be recovered and used legally outside the studio environment? | A clean copy builds or can be restored by documented steps. Dependencies and licenses are complete, with traceable versions and rollback steps |
 
-**Changing tools** Define delivery requirements for one asset before selecting production steps. Studio V1.3 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.
+**Changing tools** Define delivery requirements for one asset before selecting production steps. Studio V1.4 supports machine, game and single-job choices. When replacing one step, hold the source and camera constant and compare a single item first. Check the scope separately for a provider change, additional external transfers or new costs. Preserve the workflow already in progress in the job history. Game integration, licensing and acceptance standards still apply.
 
 **Four decisions for one sample**
 

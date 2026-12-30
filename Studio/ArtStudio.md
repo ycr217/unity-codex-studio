@@ -1,6 +1,6 @@
-# Game lead · Art Studio handoff V1.3
+# Game lead · Art Studio handoff V1.4
 
-Read this procedure only for a requested bridge operation or a game task using Studio. The provider is a separate local project. Never load its production skills or production instructions in the game. The game works without it. In a full game checkout, see Guide/Template.md (chapter 9) and Guide/Reference.md (chapter 5). The standalone bridge copy can also refer to the [online template guide](https://github.com/ycr217/unity-codex-studio/blob/V1.3/Guide/Template.md) and [technical reference](https://github.com/ycr217/unity-codex-studio/blob/V1.3/Guide/Reference.md).
+Read this procedure only for a requested bridge operation or a game task using Studio. The provider is a separate local project. Never load its production skills or production instructions in the game. The game works without it. In a full game checkout, see Guide/Template.md (chapter 9) and Guide/Reference.md (chapter 5). The standalone bridge copy can also refer to the [online template guide](https://github.com/ycr217/unity-codex-studio/blob/V1.4/Guide/Template.md) and [technical reference](https://github.com/ycr217/unity-codex-studio/blob/V1.4/Guide/Reference.md).
 
 ## Connect once, only on request
 

@@ -5,6 +5,8 @@ description: Run the Unity game's design, experiments, prototypes, architecture,
 
 # Unity studio workflow
 
+Follow the First run section of AGENTS.md for onboarding. Respect read-only requests and existing preferences. Sidebar grouping is always optional. Never create production records just to initialize the workspace.
+
 Work from the repository root. Use Chinese for the producer. Keep technical identifiers literal. Read only what changes the next action. The catalog's stage definitions, not sample games or filenames, define the default record contract.
 
 ## 1. Establish the task

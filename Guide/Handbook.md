@@ -1,14 +1,16 @@
 # Unity × Codex Handbook
 
-**English** · [简体中文](Handbook.zh-CN.md) · V1.3 · [Project home](../README.md)
+**English** · [简体中文](Handbook.zh-CN.md) · V1.4 · [Project home](../README.md)
 
 Start with the [Template Guide](Template.md) if you are new to the template. For daily reviews, open `brief/Brief.html` locally. The lead agent maintains handoffs so the producer can review the game without reading tool source code or filling in forms.
 
 **Reading order.** A private repository is recommended for a new game. Start at volume 2, section 1.1 for game development alone. Before implementation, read volume 1, section 5.6 and volume 2, section 7.1. For directory or commit problems, volume 3, section 4.4 provides reproducible checks and remedies. Art Studio is an optional, separate download.
 
-**V1.3 scope.** The template includes an MIT license, third-party notices and a private reporting procedure. Verify licenses for assets and external tools separately. Upgrade by comparing changes and preserving the existing project, assets and acceptance records.
+**V1.4 scope.** The template includes an MIT license, third-party notices and a private reporting procedure. Verify licenses for assets and external tools separately. Upgrade by comparing changes and preserving the existing project, assets and acceptance records.
 
-**Portable props in V1.3**　Keep editable files, runtime outputs, textures, part definitions, reviews and repair evidence together in one studio version. Start with volume 2, chapter 9 for the handoff and volume 3, chapter 5 for verification. The game template and the optional studio have separate downloads. The game ZIP includes both handbook languages.
+**Portable props in V1.4**　Keep editable files, runtime outputs, textures, part definitions, reviews and repair evidence together in one studio version. Start with volume 2, chapter 9 for the handoff and volume 3, chapter 5 for verification. The game template and the optional studio have separate downloads. The game ZIP includes both handbook languages.
+
+**[V1.4 quick start](QuickStart.md)**　Start here. Open the primary game folder and ask the lead to check local readiness. Missing editors do not block design. Sidebars and folder examples are optional.
 
 ## 01 What each volume covers
 

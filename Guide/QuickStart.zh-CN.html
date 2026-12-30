@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>快速上手 · V1.4</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f5;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:#24342f;overflow-wrap:anywhere}main{max-width:910px;margin:auto;padding:1rem clamp(18px,4vw,50px) 5rem}a{color:#056852;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;border-bottom:1px solid #c8d7d0;padding:14px 0}nav b{margin-right:auto;letter-spacing:.07em;color:#14604c}h1,h2{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(28px,5vw,46px);margin-top:46px}h2{font-size:24px;margin:46px 0 18px}h1+p{color:#465c54}p{margin:14px 0}strong{color:#075d47}pre,.table{overflow:auto}pre{border-radius:12px;padding:20px;background:#142e30;color:#e5f7ec;font:14px/1.7 monospace}table{border-collapse:collapse;background:white;width:100%;font-size:15px}td,th{text-align:left;padding:12px;border:1px solid #cfddd6}th{background:#e3eee9}td:first-child{min-width:110px}td{min-width:160px}footer{margin-top:44px;padding-top:20px;border-top:1px solid #c8d7d0}@media print{pre{white-space:pre-wrap;color:black;background:white}td{min-width:0}h2{break-after:avoid}}</style><main><nav><b>V1.4　/　快速上手</b><a href="QuickStart.html">English</a><a href="Handbook.zh-CN.html">游戏手册</a></nav><h1>第一次使用 Unity × Codex Studio</h1><p>V1.4 · 先选一个入口。你可以只做游戏、只做美术，或在需要时连接两个独立项目。不用先创建分区，也不用先决定所有工具。</p>
+<h2>选择第一步</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>用 Codex 打开的目录</th>
+<th>第一次会话的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>做游戏</td>
+<td>新游戏仓库根。离线包里是 project 的完整副本</td>
+<td>项目检查、第一轮设计问题、后续简报入口</td>
+</tr>
+<tr>
+<td>做美术</td>
+<td>独立美术包里的 GameAssets</td>
+<td>本机工具清单、可用工作流、验证结果和未测项</td>
+</tr>
+<tr>
+<td>两者都用</td>
+<td>分别打开两个项目</td>
+<td>先独立完成检查，等有具体需求再连接</td>
+</tr>
+</tbody></table></div>
+<p>在 <a href="https://github.com/ycr217/unity-codex-studio/releases/tag/V1.4">V1.4 下载页</a> 选择一个或两个 ZIP。也可以<a href="https://github.com/ycr217/unity-codex-studio/generate">从模板创建新游戏</a>，建议使用私有仓库。GitHub 自动生成的源码包只含游戏端。美术工作室是独立附件。</p>
+<p>完整解压，保留隐藏文件。查看 AGENTS.md、本项目的 .agents 和 .codex 设置、脚本及钩子，确认来源可信后再信任项目。已有工作区可继续使用。不要用空包覆盖现有游戏或资产库。</p>
+<h2>侧边栏怎么放</h2>
+<p><strong>以下分区和名称完全可选。</strong> 只有一款游戏时，一个项目和一个主聊天就能开始。分区便于浏览，项目对应工作目录，聊天承接具体成果，专业子 Agent 按需参与。初始化不会整理你的侧边栏。</p>
+<pre><code class="language-text">游戏开发                        可选分区
+  Forest                        游戏项目
+    制作人办公室                长期主聊天
+    双人原型                    有具体任务时再建
+  Harbor                        第二款游戏，按需添加
+
+美术工作室                      可选分区
+  GameAssets                    多款游戏可共用
+    美术总监                    长期主聊天
+    Forest · 宝箱首件           独立交付任务
+
+实验室                          可选分区
+  机制试验                      仅在需要隔离时创建
+</code></pre>
+<p><strong>本地目录示例</strong>　已有目录可以保留。Codex 的主目录选有 AGENTS.md 的那层，Unity Hub 在创建工程后打开实际的 Unity 工程目录。避免把美术库放进游戏仓库或 Assets 目录。</p>
+<pre><code class="language-text">GameDev/
+  Games/
+    Forest/
+      AGENTS.md
+      PROJECT.md
+      Studio/
+      Guide/
+      brief/
+      Docs/                     按需产生
+      Game/                     创建 Unity 工程后出现
+  GameAssets/
+    Config/
+    Library/
+    Projects/
+    Production/
+    Staging/
+  Experiments/                  可选
+</code></pre>
+<h2>复制一句开始</h2>
+<p><strong>游戏主聊天</strong>　用中文带我开始。先按项目说明完成首次初始化，检查环境并保存本机状态。先别创建 Unity 工程。请问我一个有关玩家选择的问题，等我确认方向后再形成一页设计和最小验证方案。</p>
+<p><strong>美术主聊天</strong>　请完成工作室首次初始化。允许用可信的标准安装在临时目录测试 Blender，并保存本机设置。保留已有选择，不安装、不付费、不联网调用服务。告诉我能直接做什么、还缺什么，检查后停下。</p>
+<p><strong>只检查</strong>　如果希望先了解情况，可改发“只读检查首次环境，不保存、不启动编辑器、不制作资产”。首次设置由项目 Agent 在处理请求时执行。仅打开文件夹不会自行运行安装程序。</p>
+<h2>看懂首次结果</h2>
+<p>游戏端只需可用的 Node.js 即可运行自动检查。没有 Node 时先用手册讨论设计。未安装 Git、Python 或 Unity 都不妨碍讨论。遇到多个工程或编辑器版本不匹配，先核实目标，保留原工程版本。游戏端不会自动连接工作室。</p>
+<p>工作室使用 Python 3.11 或以上版本。Agent 会优先利用已有工具。发现 Blender 后会区分可信标准安装与自定义候选。保留已配置位置。没有指定时，优先验证标准安装中版本目录号最高的候选。测试在临时目录创建一个立方体，保存并重开源稿，导出再读回 FBX。成功后全新工作室可直接使用 Blender 制作道具。没有 Blender 也可管理库存与普通文件。此测试不验证复杂材质、所有插件或 Unity 表现。</p>
+<p>找不到便携安装时，告诉 Agent 安装位置，确认来源后再试。多版本下可以明确指定希望使用的版本。不会自动下载或升级软件、启用付费服务、替换自定义工作流或改变全局设置。重复执行会核对本机状态并复用有效结果。</p>
+<h2>推理深度和日常工作</h2>
+<p>主聊天先保留默认档位，或选 Medium。复杂架构和疑难问题可以试 High。模板提供 19 个游戏岗位和 10 个美术岗位的独立预设。实际可用档位取决于模型和客户端。角色文件存在不能证明客户端已经加载全部角色。无需手动创建每个岗位的聊天。</p>
+<p>建议按独立成果开新聊天。同一项目里的聊天可能修改同一批文件。并行时分配互不重叠的目录，由一位主 Agent 统一维护交接和简报。重要决策落到项目记录后，再按需归档旧聊天。游戏看 brief/Brief.html，美术看刷新后的 Dashboard/Studio.html。</p>
+<h2>需要时再连接</h2>
+<p>第一次联动时，分别确认可信工作室与真实游戏主副本，再请 Agent 做本机登记与单游戏绑定，核验状态后停止。无需为每款游戏复制一份工作室。绑定、提交订单、使用付费工具、导入 Unity 和确认验收分别决定。</p>
+<footer><a href="Handbook.zh-CN.html">游戏手册 →</a></footer></main></html>
