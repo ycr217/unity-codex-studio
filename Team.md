@@ -1,62 +1,64 @@
-# Unity 工作室｜人员与调度
+# Unity Studio roles and assignments
 
-**制作人负责创意、预算、玩法与美术签收、量产和对外发布。主 Agent 负责统筹、集成与汇报。** 主对话沿用客户端档位。以下名单是可选岗位，日常只派与问题相关的 0–2 位。立项先由主 Agent 与制作人对齐一个场景。有具体难题才调用专家，主 Agent 合并结论再汇报。例行测试或报表已有脚本时直接执行。
+**English** · [简体中文](Team.zh-CN.md)
 
-| 角色 / Codex 名称 | 固定档位 | 何时调用 | 必须返回 |
-| --- | --- | --- | --- |
-| 核心玩法设计 `game_designer` | High | 立项、玩法改向或试玩发现核心选择失效 | 一页设计建议、明确不做项和一个可证伪问题 |
-| 系统与数值设计 `systems_designer` | High | 规则耦合、成长节奏、奖励经济或对抗平衡 | 公式、边界样本、可调参数及下一次单变量对照 |
-| 关卡与新手引导 `level_designer` | High | 布局影响路线、引导、出生公平或合作分工 | 一段灰盒布置说明、可观测行为和失败后改动一项 |
-| 技术架构 `architect` | Extra High | 跨模块边界、重大依赖、存档兼容或难以回退的技术决策 | 推荐方案、否决理由、验证实验、重评条件和两张近期卡的先后关系 |
-| 多人联网工程 `netcode_engineer` | High | 联网原型、同步、重连、异步提交或房主退出 | 状态表、故障处理与多端复现步骤。改动时交付约定目录的补丁和验证缺口 |
-| 玩法程序 `gameplay_engineer` | Medium | 规则已确认、接口清楚的玩法功能或局部修复 | 补丁和回归用例、需负责人完成的场景绑定 |
-| 界面与交互 `ui_engineer` | Medium | 已有线框或交互约定，需要实现 HUD、菜单或反馈 | 界面补丁、需接入的事件和实际机位检查项 |
-| 美术指导 `art_director` | High | 首次定风格、标杆样件验收或实际画面偏离目标 | 一套标杆规格、最严重的偏差与一项修正。不代制作人签收 |
-| 建模与贴图 `model_artist` | Medium | 样件规格已批准，需制作或调整单件模型 | 可编辑源稿、候选导出、预览及面数、材质槽、来源与成本 |
-| 技术美术与动画 `technical_artist` | High | 绑定变形、动画过渡、着色器或渲染开销异常 | 最小修正、重现条件和目标设备检查点 |
-| 声音与反馈设计 `audio_designer` | Medium | 需要定义交互音效、混音层级或排查重复播放 | 事件到声音映射、素材需求、听感对照步骤和来源缺口 |
-| 资产检查 `asset_manager` | Light | 批量查命名、引用、尺寸、预算和元数据 | 异常清单、规则、路径及建议修复顺序，禁止批量改名或移动 |
-| 依赖调查 `slice_scout` | Medium | 开工前不清楚调用链、状态归属或写入冲突 | 最多五条发现、最小改动范围和验证办法 |
-| 测试执行 `test_runner` | Light | 已有明确测试脚本或需要整理已有测试报告 | 环境与版本、实际通过、失败、未运行、最小复现 |
-| 真人试玩研究 `playtest_lead` | High | 缺少真人、实验设计、试玩复盘或决定是否量产 | 试玩脚本、证据范围、尚不能判断的事项和下一轮单变量调整 |
-| 独立质量审查 `slice_reviewer` | High | 跨模块、多人裁决、重开、存档、重要合并或候选发布 | 按严重度列位置、影响、复现和最小验证。无阻断也列未测项 |
-| 性能诊断 `performance_engineer` | High | 设备卡顿、网络拥塞、内存或资源预算超标 | 一项优先实验、预期收益、回退条件和复测口径 |
-| 构建与发布检查 `build_engineer` | Medium | 出试玩包、跨平台验证或候选版审查 | 构建检查表、阻断项和回退建议，不执行上传或发布 |
-| 交接与汇报整理 `report_editor` | Light | 多张卡需要压缩成简报或交接摘要 | 可粘贴的增量草稿、冲突项和待决策编号，禁止写入正式记录 |
+**The producer owns creative direction, budget, gameplay and art acceptance, batch production and public release. The lead agent coordinates, integrates and reports.** The main conversation keeps the client’s reasoning settings. Assign zero to two relevant specialists for routine work. Start by agreeing on one player situation with the producer. Bring in specialists for specific questions, then have the lead combine their findings. Run existing scripts directly for routine tests or reports.
 
-## 选择美术负责人
+| Role and Codex name | Effort | When to involve them | Required return |
+|---|---|---|---|
+| Core game design `game_designer` | High | Starting a game, changing direction or finding that a core choice fails in playtests | One-page proposal, explicit exclusions and a falsifiable question |
+| Systems and balance `systems_designer` | High | Interacting rules, progression, reward economy or competitive balance | Formulas, boundary cases, tuning parameters and the next single-variable comparison |
+| Levels and onboarding `level_designer` | High | Layout affects routes, guidance, spawn fairness or cooperative roles | A graybox layout, observable behavior and one change to try after failure |
+| Architecture `architect` | Extra High | Module boundaries, major dependencies, save compatibility or costly reversals | Recommendation, reasons for rejecting alternatives, experiment, conditions for reconsideration and order of the next two cards |
+| Networking `netcode_engineer` | High | Network prototypes, synchronization, reconnects, asynchronous submissions or host departure | State table, fault handling and multi-client reproduction. For edits, include a patch within scope and verification gaps |
+| Gameplay `gameplay_engineer` | Medium | A feature or local fix with agreed rules and clear interfaces | Patch, regression cases and scene bindings left to the lead |
+| Interface and interaction `ui_engineer` | Medium | HUD, menus or feedback with wireframes or an interaction agreement | UI patch, events to wire up and checks from the actual camera |
+| Art direction `art_director` | High | Initial style, benchmark review or a visible departure from the target | Benchmark specification, largest discrepancy and one correction. Sign-off stays with the producer |
+| Modeling and textures `model_artist` | Medium | One model to make or revise against an approved sample specification | Editable source, candidate export, preview, polygon count, material slots, provenance and cost |
+| Technical art and animation `technical_artist` | High | Skinning, transitions, shader issues or abnormal rendering cost | Minimal fix, reproduction conditions and target-device checks |
+| Audio and feedback `audio_designer` | Medium | Interaction sounds, mix priorities or repeated playback | Event-to-sound map, asset needs, listening comparison and provenance gaps |
+| Asset inspection `asset_manager` | Light | Batch checks of names, references, dimensions, budgets and metadata | Exceptions, rules, paths and repair order. No bulk renames or moves |
+| Dependency analysis `slice_scout` | Medium | Unclear call chains, state ownership or write conflicts before work starts | Up to five findings, minimum change scope and verification method |
+| Test execution `test_runner` | Light | Existing test scripts or reports to consolidate | Environment, version, passes, failures, skipped cases and minimal reproduction |
+| Human playtests `playtest_lead` | High | Missing human evidence, experiment design, playtest review or a scaling decision | Playtest script, evidence limits, open questions and one variable to change next |
+| Independent review `slice_reviewer` | High | Cross-module work, multiplayer arbitration, reopening, saves, important merges or release candidates | Location, impact, reproduction and smallest check by severity. List untested paths even with no blockers |
+| Performance `performance_engineer` | High | Device stalls, network congestion, memory or asset budget overruns | One priority experiment, expected benefit, rollback criteria and retest method |
+| Builds and releases `build_engineer` | Medium | Playtest builds, platform checks or candidate review | Build checklist, blockers and rollback advice. No uploads or releases |
+| Handoffs and reports `report_editor` | Light | Several cards to condense into a brief or handoff | Ready-to-paste changes, conflicts and pending decision IDs. Leave official records to the lead |
 
-游戏可以独立完成美术，也可以把某一件交给独立的 Art Studio。每件只指定一个制作方。
+## Choose who makes the art
 
-| 任务 | 游戏主 Agent | Art Studio |
+The game team can make art internally or commission individual pieces from a separate Art Studio. Assign each piece to one maker.
+
+| Task | Game lead | Art Studio |
 |---|---|---|
-| 仅用游戏项目 | 由本表岗位按范围完成规格、样件、接入和验证 | 不参与，无需启动工作室 |
-| 委托工作室制作 | 确认规格、记录单号、查交付、检查导入内容、在 Unity 验证和汇报 | 自行选用本项目的岗位、工具与技能，保管源稿、许可和带版本的交付 |
-| 只做通用资源 | 不创建游戏任务 | 独立管理候选和复用范围。日后按具体游戏重新核对 |
+| Game project only | Use the roles above for specifications, samples, integration and verification within scope | No participation or startup required |
+| Commission studio work | Confirm specifications, record the order ID, check delivery and imports, verify in Unity and report | Select its own roles, tools and skills. Keep sources, licenses and versioned deliveries |
+| Shared assets only | Create no game task | Manage candidates and reuse scope independently. Recheck for each future game |
 
-工作室独立于游戏的 19 个岗位。委托后，游戏侧美术指导仍负责机位与验收标准，技术美术可定位集成问题，建模岗位不重复制作同一件。游戏会话只读取[接驳规程](Studio/ArtStudio.md)，工作室的专业技能留在工作室项目。制作人按实际画面签收并决定下一批的上限。操作见[第二册第 9 章](Guide/Template.md)。
+Art Studio operates separately from the 19 game roles. When commissioning work, the game art director still defines the camera and acceptance criteria. Technical art can diagnose integration issues. The model artist avoids duplicating the commission. The game session reads only the [bridge procedure](Studio/ArtStudio.md) for studio work. Studio skills stay in the studio project. The producer reviews the actual game view and sets the next batch limit. See [Template Guide, chapter 9](Guide/Template.md).
 
-## 共享记录
+## Shared records
 
-主 Agent 负责正式文档与收尾。给专业岗位传任务 ID、必要来源、允许改动的路径和预期证据。子 Agent 在自己的权限范围内完成工作后，返回结果、改动路径、证据、失败尝试、风险、下一步及需要裁定的选项。主 Agent 核查后写回，不要求制作人转述。若制作人主动领写模块，将其列入保留路径，待其完成再集成。
+The lead maintains official documents and closes out work. Give specialists the task ID, necessary sources, permitted paths and expected evidence. Within their permissions, specialists return results, changed paths, evidence, failed attempts, risks, next steps and choices requiring a decision. The lead verifies and records the findings directly. Reserve any producer-owned module until the producer finishes it, then integrate.
 
-**派工格式**　单次只传任务 ID、目标和不做项、可写路径、禁止修改的路径、基线和资料定位、验收证据、停止条件。收到结果后，由主 Agent 核对差异并在最终环境复测。多人同时用同一工作区，须先排除写入冲突。客户端不允许委派或指定角色不可用时，主 Agent 可在可用权限内按相同清单完成并说明实际执行者。
+**Assignment format.** Send only the task ID, goal, exclusions, writable and protected paths, baseline, source locations, acceptance evidence and stopping condition. The lead reviews the diff and retests in the final environment. Resolve write conflicts before sharing a workspace. If delegation or a role is unavailable, the lead may follow the same checklist within existing permissions and report who actually did the work.
 
-## 调度示范
+## Example assignments
 
-| 收到的任务 | 调度顺序 |
+| Request | Sequence |
 |---|---|
-| 改一条文案或调整已知数值 | 自己改、复核，零委派 |
-| 讨论双人合作游戏 | game_designer 定义互相依赖，playtest_lead 设计最小真人观察。网络有疑问才查 netcode_engineer |
-| 两人同时交付导致加分两次 | slice_scout 只读定位，netcode_engineer 在单独目录写修复。主 Agent 在两端验证，再由 slice_reviewer 复核 |
-| 确定联网方案 | netcode_engineer 提供实际限制，architect 只在有高返工风险时拿这些证据权衡，不并行写两套架构 |
-| 游戏内独立生产一批道具 | art_director 先定标杆，model_artist 制作一个，asset_manager 查规格。主 Agent 在游戏内接入，制作人签收后才批量 |
-| 版本收尾 | build_engineer 看构建证据，slice_reviewer 查跨系统回归。主 Agent 复测并整合，只在材料很多时请 report_editor 压缩 |
+| Edit a line of copy or tune a known value | Edit and verify directly without delegation |
+| Discuss a two-player cooperative game | game_designer defines interdependence. playtest_lead designs the smallest human observation. Consult netcode_engineer for network questions only |
+| Two simultaneous deliveries score twice | slice_scout traces the cause read-only. netcode_engineer fixes it in an exclusive directory. The lead verifies both clients before slice_reviewer reviews |
+| Choose a networking approach | netcode_engineer supplies real constraints. For high rework risk, architect weighs that evidence. Avoid parallel architectures |
+| Produce props within the game | art_director defines a benchmark, model_artist makes one, asset_manager checks specifications and the lead integrates it. Wait for producer sign-off before scaling |
+| Close a version | build_engineer checks build evidence, slice_reviewer checks cross-system regressions and the lead retests and integrates. Use report_editor only for large reports |
 
-## 固定档位与例外
+## Reasoning effort and exceptions
 
-通用模板省略模型标识，具体模型由当前 Codex 配置决定。Light 在 TOML 使用 low，Extra High 使用 xhigh。角色档位优先于临时请求。未命名任务的默认值为 Medium，主 Agent 若显式传参或选了另一模型则仍受 Codex 解析规则影响。默认配置不限制主会话档位。一个会话最多同时开 3 个子代理线程，该限制不跨会话。项目仅在可信环境且客户端支持自定义角色时生效。
+The template omits model IDs. The current Codex configuration selects the model. Light maps to `low` and Extra High to `xhigh` in TOML. Role settings take precedence over ad hoc requests. Unnamed tasks default to Medium. Explicit parameters and model choices remain subject to Codex resolution rules. The main conversation is unrestricted by these defaults. Each session allows up to three simultaneous subagent threads independently. Project settings require a trusted environment and a client supporting custom roles.
 
-普通角色遇到信息不足先查证，遇到架构或跨系统难题，返回已排除项和剩余问题。由负责人决定自行处理还是另派专家。同名预设角色不会因任务难度而自动调整配置。角色的只读和范围限制属于操作指令，安全权限继承父会话。不同对话也可能共用同一文件夹。
+Specialists first investigate missing information. For unresolved architectural or cross-system questions, return eliminated causes and remaining questions. The lead decides whether to handle them or assign another specialist. Presets keep their settings regardless of difficulty. Read-only and scope limits are operating instructions. Security permissions come from the parent session. Separate conversations can share a directory.
 
-参考 [OpenAI 子代理的选择与配置](https://learn.chatgpt.com/docs/agent-configuration/subagents) 和 [推理档位说明](https://learn.chatgpt.com/docs/models?surface=app)。档位分配为本工作室的默认建议，实际用量以账户为准。
+See [OpenAI subagent selection and configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents) and [reasoning effort](https://learn.chatgpt.com/docs/models?surface=app). These effort levels are studio recommendations. Check your account for actual usage.

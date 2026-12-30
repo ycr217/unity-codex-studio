@@ -1,15 +1,17 @@
-# 安全与隐私反馈
+# Security and privacy
 
-当前维护版本为 V1.2。下载时核对 Release 附件名称和 SHA-256。审阅项目内的脚本与钩子后再决定是否信任。配置只描述工作方式。运行权限、外发、收费和发布均需按实际环境确认。
+**English** · [简体中文](SECURITY.zh-CN.md)
 
-## 私下报告
+V1.2 is the maintained version. Verify release asset names and SHA-256 checksums when downloading. Review scripts and hooks before trusting them. Configuration describes the workflow. Check execution permissions, external transfers, charges and publication separately in the actual environment.
 
-若 GitHub 的 Security 页面提供 Report a vulnerability，请使用该私密入口。若入口未启用，请通过有权限的维护者私密渠道联系。找不到私密渠道时，只询问如何联系并等待回复。不要在公开 Issue、PR、截图或评论中披露问题细节。
+## Report privately
 
-提交版本、平台、最小虚构样例、复现过程、实际与预期结果。去掉用户目录、合同原件、令牌、账户标识和未公开游戏资料。意外暴露凭据时，先在对应服务撤销或轮换，再清理副本。
+If GitHub’s Security tab offers **Report a vulnerability**, use that private channel. Otherwise, contact an authorized maintainer privately. If you cannot find a private channel, ask only how to reach a maintainer and wait for a reply. Never disclose details in public issues, pull requests, screenshots or comments.
 
-## 本机资料
+Include the version, platform, smallest fictional example, reproduction steps, actual result and expected result. Remove user directories, original contracts, tokens, account identifiers and unreleased game information. If credentials leak, revoke or rotate them at the service first, then clean up copies.
 
-- 新游戏默认建议私有。`PROJECT.md`、`Docs/` 和 `brief/` 可受版本控制。使用证据代号与摘要。
-- 工作室 `Config/tools.json`、`Config/workflows.local.json`、`Production/`、`Dashboard/` 和素材库视作本机数据。调试日志、缓存、样件和绑定文件不随模板发布。
-- 需要对外说明数量时，使用工作室 `python -B Tools/art_studio.py summary` 生成汇总，复核后再决定是否分享。汇总也可能反映业务规模。
+## Local data
+
+- Keep new games private by default. You can version `PROJECT.md`, `Docs/` and `brief/`. Use evidence IDs and summaries.
+- Treat the studio’s `Config/tools.json`, `Config/workflows.local.json`, `Production/`, `Dashboard/` and asset library as local data. Exclude debug logs, caches, samples and binding files from template releases.
+- To report counts externally, run `python -B Tools/art_studio.py summary` in the studio. Review the aggregate before deciding whether to share it. Even totals may reveal business scale.
